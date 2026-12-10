@@ -3,28 +3,20 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>Form Input BBM KRP</title>
-  <link rel="stylesheet" href="style.css">
-
-  <!-- ✅ Favicon untuk Browser, Mobile, dan Desktop -->
-  <link rel="icon" type="image/png" sizes="16x16" href="https://i.postimg.cc/3rVQZSTb/Logo-pertamina-emd.jpg">
-  <link rel="icon" type="image/png" sizes="32x32" href="https://i.postimg.cc/3rVQZSTb/Logo-pertamina-emd.jpg">
-  <link rel="icon" type="image/png" sizes="48x48" href="https://i.postimg.cc/3rVQZSTb/Logo-pertamina-emd.jpg">
-  <link rel="icon" type="image/png" sizes="64x64" href="https://i.postimg.cc/3rVQZSTb/Logo-pertamina-emd.jpg">
-  <link rel="icon" type="image/png" sizes="180x180" href="https://i.postimg.cc/3rVQZSTb/Logo-pertamina-emd.jpg">
-  <link rel="shortcut icon" href="https://i.postimg.cc/3rVQZSTb/Logo-pertamina-emd.jpg" type="image/png">
-</head>
-<head>
-  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Form Input BBM KRP</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
 
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive-override.css">
+
+  <!-- Favicon -->
   <link rel="icon" type="image/png" sizes="32x32" href="https://i.postimg.cc/3rVQZSTb/Logo-pertamina-emd.jpg">
+  <link rel="icon" type="image/png" sizes="180x180" href="https://i.postimg.cc/3rVQZSTb/Logo-pertamina-emd.jpg">
+  <link rel="shortcut icon" href="https://i.postimg.cc/3rVQZSTb/Logo-pertamina-emd.jpg" type="image/png">
 </head>
 
 <body>
@@ -689,7 +681,6 @@
 
               <!-- TOMBOL AKSI TETAP DI SINI -->
               <div class="submit-container">
-                <!-- KUNCI PERBAIKAN: Tambahan atribut form="myForm" agar terhubung ke tag form di atas -->
                 <button type="submit" id="submitBtn" form="myForm">Submit</button>
                 <button type="button" id="editBtn">Edit</button>
                 <button type="button" id="updateBtn">Update</button>
@@ -702,8 +693,8 @@
       </div>
 
       <!-- ==========================================
-     FRAME KANAN
-========================================== -->
+           FRAME KANAN
+      ========================================== -->
 
       <div class="frame-right">
 
@@ -805,7 +796,6 @@
 
     <!-- ==========================================
          SLIDE PANEL ANALISA PENGISIAN BBM DRIVER
-         (DIPINDAH KE LUAR WRAPPER 3D AGAR TOMBOL TETAP DI KANAN)
     ========================================== -->
 
     <div id="bbmAnalysisDrawer" class="bbm-analysis-drawer">
@@ -927,8 +917,8 @@
     <!-- /.bbm-analysis-drawer -->
 
     <!-- ==========================================
-     PANEL NOTIFIKASI
-========================================== -->
+         PANEL NOTIFIKASI
+    ========================================== -->
 
     <div id="messagePanel" class="message-panel hidden">
 
@@ -943,16 +933,57 @@
     <div id="loading" style="display:none;" class="loading-overlay">
       Loading...
     </div>
+
     <footer>
       &copy; 2025 (EMD)GS.Dispatcher@djambi. All rights reserved.
     </footer>
+
   </div>
   <!-- /.app-wrapper -->
+
+  <!-- ==========================================
+       SCRIPT UTAMA
+  ========================================== -->
+  <script src="./script.js"></script>
+
+  <!-- ==========================================
+       AUTO-FIT DASHBOARD (Responsive Tuning)
+  ========================================== -->
+  <script>
+  (function () {
+    const wrapper = document.getElementById("dashboardWrapper");
+    if (!wrapper) return;
+
+    const BASE_W = 1680;
+    const BASE_H = 880;
+    const PADDING = 40;
+
+    function fitScreen() {
+      // Jangan jalankan auto-fit di HP/tablet (biarkan CSS fluid yang atur)
+      if (window.innerWidth < 1200) {
+        wrapper.style.transform = "";
+        wrapper.style.transformOrigin = "";
+        wrapper.style.width  = "";
+        wrapper.style.height = "";
+        return;
+      }
+
+      const vw = window.innerWidth  - PADDING;
+      const vh = window.innerHeight - PADDING;
+      const scale = Math.min(vw / BASE_W, vh / BASE_H);
+
+      wrapper.style.transform = "scale(" + scale + ")";
+      wrapper.style.transformOrigin = "center center";
+      wrapper.style.width  = BASE_W + "px";
+      wrapper.style.height = BASE_H + "px";
+    }
+
+    window.addEventListener("resize", fitScreen);
+    window.addEventListener("orientationchange", fitScreen);
+    window.addEventListener("load", fitScreen);
+    fitScreen();
+  })();
+  </script>
+
 </body>
-
-</html>
-    <script  src="./script.js"></script>
-
-  </body>
-  
 </html>
