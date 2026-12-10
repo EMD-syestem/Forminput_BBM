@@ -1,0 +1,3359 @@
+/* =========================================
+   LOGIN PAGE - MONITORING BBM KRP
+========================================= */
+
+.login-page {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+  overflow-y: auto;
+
+  background:
+    linear-gradient(135deg,
+      rgba(0, 35, 75, 0.94),
+      rgba(0, 91, 130, 0.88),
+      rgba(0, 35, 75, 0.96)),
+    url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab")
+    center/cover no-repeat;
+}
+
+.login-page.hidden {
+  display: none !important;
+}
+
+.login-card {
+  position: relative;
+  width: 100%;
+  max-width: 410px;
+  padding: 32px;
+  box-sizing: border-box;
+
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 22px;
+
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.3);
+
+  color: white;
+  animation: loginAppear 0.7s ease;
+}
+
+@keyframes loginAppear {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.login-logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.login-logo img {
+  width: 78px;
+  height: 78px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid rgba(255,255,255,0.85);
+  box-shadow: 0 5px 18px rgba(0,0,0,0.3);
+}
+
+.login-heading {
+  text-align: center;
+}
+
+.login-heading h1 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.login-heading p {
+  margin: 7px 0;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #d8edff;
+}
+
+.login-divider {
+  width: 65px;
+  height: 3px;
+  margin: 20px auto;
+  border-radius: 10px;
+  background: #ffcc00;
+}
+
+.login-card h2 {
+  text-align: center;
+  margin: 0;
+  font-size: 22px;
+}
+
+.login-description {
+  text-align: center;
+  color: #dcecff;
+  font-size: 12px;
+  margin: 9px 0 25px;
+}
+
+.login-input-group {
+  margin-bottom: 17px;
+}
+
+.login-input-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+.login-input-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 13px;
+  height: 47px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.95);
+  color: #174267;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.08);
+}
+
+.login-input-box input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #17344d;
+  font-size: 13px;
+}
+
+.login-input-box input::placeholder {
+  color: #8999a8;
+}
+
+.toggle-password {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+.login-submit {
+  width: 100%;
+  height: 48px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 10px;
+  color: #17344d;
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 1px;
+  cursor: pointer;
+
+  background: linear-gradient(145deg, #ffe680, #ffbd00);
+
+  box-shadow:
+    0 5px 0 #b78300,
+    0 9px 18px rgba(0,0,0,0.25);
+
+  transition: 0.2s ease;
+}
+
+.login-submit:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.login-submit:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #b78300;
+}
+
+.login-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
+
+.login-error {
+  min-height: 17px;
+  margin: 5px 0;
+  color: #ffd4d4;
+  font-size: 12px;
+  text-align: center;
+}
+
+.login-footer {
+  text-align: center;
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+.login-footer span {
+  display: block;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.login-footer small {
+  display: block;
+  margin-top: 6px;
+  font-size: 10px;
+  color: #d4e8f7;
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 25px 20px;
+  }
+
+  .login-heading h1 {
+    font-size: 18px;
+  }
+}
+
+
+/* ==========================================
+   TOMBOL LOGOUT - SUDUT KANAN ATAS
+========================================== */
+
+/* Jadikan header sebagai acuan posisi */
+.top-header {
+  position: relative !important;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Jangan jadikan header-content acuan posisi */
+.header-content {
+  position: static !important;
+}
+
+/* Tombol logout */
+.header-logout-btn {
+  position: absolute !important;
+
+  top: 5px !important;
+  right: 8px !important;
+  left: auto !important;
+
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  min-width: 95px;
+  height: 31px;
+  padding: 0 12px;
+
+  color: #eaf6ff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+
+  background: linear-gradient(
+    145deg,
+    #607d91 0%,
+    #233f59 35%,
+    #10263c 70%,
+    #071727 100%
+  );
+
+  border: 1px solid rgba(190,225,255,0.8);
+  border-radius: 8px;
+
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,0.45),
+    inset 0 -3px 4px rgba(0,0,0,0.55),
+    0 4px 0 #06111d,
+    0 6px 10px rgba(0,0,0,0.55),
+    0 0 8px rgba(100,190,255,0.3);
+
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.header-logout-btn .logout-icon {
+  font-size: 16px;
+  line-height: 1;
+  color: #ff7777;
+  text-shadow: 0 0 6px rgba(255,80,80,0.7);
+}
+
+.header-logout-btn:hover {
+  transform: translateY(-2px);
+
+  background: linear-gradient(
+    145deg,
+    #829eb2,
+    #315674,
+    #102a43
+  );
+}
+
+.header-logout-btn:active {
+  transform: translateY(2px);
+}
+
+.header-logout-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+  .header-logout-btn {
+    top: 5px !important;
+    right: 5px !important;
+    min-width: 75px;
+    height: 27px;
+    font-size: 9px;
+  }
+
+  .header-logout-btn .logout-icon {
+    font-size: 14px;
+  }
+
+  .header-title {
+    padding-top: 30px;
+  }
+}
+
+/* =========================================================
+   MONITORING BBM KRP
+   FUTURISTIC 3D GLASS DASHBOARD
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap");
+
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.25);
+  --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.5),
+    0 0 30px rgba(100, 200, 255, 0.1);
+  --text-primary: #e0f0ff;
+  --text-secondary: #a0c0e0;
+  --accent-blue: #4aa8ff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+/* ==================================================
+   FUTURISTIC FULL SCREEN WALLPAPER
+   RESPONSIVE DESKTOP / LAPTOP / MOBILE
+================================================== */
+
+html {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+
+  font-family: "Inter", sans-serif;
+  color: var(--text-primary);
+
+  /* Wallpaper + efek pencahayaan futuristik */
+  background:
+    linear-gradient(
+      180deg,
+      rgba(3, 9, 20, 0.48) 0%,
+      rgba(5, 12, 25, 0.30) 45%,
+      rgba(3, 8, 18, 0.68) 100%
+    ),
+
+    radial-gradient(
+      ellipse at 50% 15%,
+      rgba(30, 110, 190, 0.25),
+      transparent 65%
+    ),
+
+    radial-gradient(
+      ellipse at 50% 90%,
+      rgba(40, 150, 220, 0.22),
+      transparent 60%
+    ),
+
+    url("https://raw.githubusercontent.com/EMD-syestem/MNT-Projek--indoper/main/web.jpg");
+
+  background-color: #070d18;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  background-attachment: fixed;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* ==================================================
+   REFLEKSI CAHAYA DI LANTAI
+================================================== */
+
+body::after {
+  content: "";
+  position: fixed;
+
+  left: 0;
+  bottom: 0;
+
+  width: 100%;
+  height: 22vh;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(40, 150, 230, 0.18),
+      rgba(40, 120, 200, 0.06) 40%,
+      transparent 100%
+    );
+
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ==================================================
+   DASHBOARD DI ATAS WALLPAPER
+================================================== */
+
+.main,
+.dashboard-wrapper,
+.center-column,
+.frame-left,
+.frame-right,
+.top-header {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==================================================
+   UKURAN LAYAR DESKTOP BESAR
+================================================== */
+
+@media (min-width: 1600px) {
+  body {
+    background-position: center center;
+    background-size: cover;
+  }
+}
+
+/* ==================================================
+   LAPTOP DAN MONITOR STANDAR
+================================================== */
+
+@media (min-width: 769px) and (max-width: 1599px) {
+  body {
+    background-position: center center;
+    background-size: cover;
+  }
+}
+
+/* ==================================================
+   TABLET
+================================================== */
+
+@media (max-width: 768px) {
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    background-position: center center;
+    background-size: cover;
+    background-attachment: scroll;
+  }
+
+  body::after {
+    height: 15vh;
+  }
+}
+
+/* ==================================================
+   HP
+================================================== */
+
+@media (max-width: 480px) {
+  body {
+    background-position: center center;
+    background-size: cover;
+  }
+}
+
+/* ================= APP WRAPPER ================= */
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center; /* Memusatkan secara vertikal */
+  width: 100vw;
+  height: 100vh;
+  padding: 20px;
+  position: relative;
+  z-index: 10;
+}
+
+/* ================= WRAPPER UTAMA 3D ================= */
+.dashboard-wrapper {
+  display: flex;
+  align-items: stretch; /* KUNCI: Membuat frame kiri/kanan memanjang mengikuti tinggi kolom tengah */
+  justify-content: center;
+  width: 100%;
+  height: 88vh; /* Mengatur tinggi keseluruhan panel */
+  perspective: 1200px;
+  position: relative;
+}
+
+/* ================= KOLOM TENGAH (HEADER + FORM) ================= */
+.center-column {
+  flex: 1;
+  max-width: 1100px;
+  display: flex;
+  flex-direction: column;
+  z-index: 30;
+}
+
+/* HEADER (Nempel di atas form) */
+.top-header {
+  width: 100%;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(100, 200, 255, 0.05),
+    rgba(0, 50, 80, 0.1)
+  );
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 24px 24px 0 0; /* Hanya sudut atas yang melengkung */
+  border-bottom: none; /* Menghilangkan garis pemisah dengan form */
+  padding: 15px 20px;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(20px);
+  flex-shrink: 0;
+}
+
+.header-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.header-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px rgba(100, 200, 255, 0.3);
+}
+
+.header-whatsapp {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.header-whatsapp span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.header-whatsapp img {
+  width: 14px;
+  height: 14px;
+}
+.header-whatsapp a {
+  color: var(--accent-blue);
+  text-decoration: none;
+  font-weight: 600;
+}
+.header-whatsapp a:hover {
+  text-decoration: underline;
+}
+
+/* ================= PANEL TENGAH (FORM CONTAINER) ================= */
+.center-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0; /* Penting agar konten di dalamnya bisa di-scroll */
+}
+
+.main {
+  flex: 1;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(100, 200, 255, 0.03),
+    rgba(0, 50, 80, 0.1)
+  );
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top: none; /* Menghilangkan garis pemisah dengan header */
+  border-radius: 0 0 24px 24px; /* Hanya sudut bawah yang melengkung */
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(20px);
+  overflow-y: auto;
+  padding: 25px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+/* ================= FRAME KIRI & KANAN (EFEK 3D DIPERTEBAL) ================= */
+.frame-left,
+.frame-right {
+  position: relative;
+  width: 280px;
+  height: 100%;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(100, 200, 255, 0.05),
+    rgba(0, 50, 80, 0.15)
+  );
+  border-radius: 24px;
+  backdrop-filter: blur(20px);
+  overflow: hidden;
+  z-index: 20;
+
+  /* Border dasar */
+  border: 2px solid rgba(255, 255, 255, 0.2);
+
+  /* Membuat ketebalan 3D pada sisi atas dan bawah */
+  border-top: 4px solid rgba(255, 255, 255, 0.5); /* Kilauan cahaya di atas */
+  border-bottom: 12px solid rgba(0, 50, 80, 0.8); /* Ketebalan kaca di bawah */
+
+  box-shadow: inset 0 15px 20px -10px rgba(255, 255, 255, 0.2); /* Pantulan cahaya atas */
+}
+
+/* FRAME KIRI */
+.frame-left {
+  transform-origin: right center;
+  transform: rotateY(25deg);
+  display: flex;
+  flex-direction: column;
+
+  /* Menambah ketebalan ekstra di sisi kiri luar */
+  border-left: 12px solid rgba(150, 220, 255, 0.35);
+
+  box-shadow: inset 20px 0 30px -15px rgba(150, 220, 255, 0.5),
+    /* Pantulan kaca dari dalam */ -15px 15px 40px rgba(0, 0, 0, 0.7),
+    /* Bayangan jatuh yang lebih tajam dan jauh */ var(--glass-shadow);
+}
+
+/* FRAME KANAN */
+.frame-right {
+  transform-origin: left center;
+  transform: rotateY(-25deg);
+  width: 320px;
+  border-left: none; /* Hapus border kiri */
+
+  /* Menambah ketebalan ekstra di sisi kanan luar */
+  border-right: 12px solid rgba(150, 220, 255, 0.35);
+
+  box-shadow: inset -20px 0 30px -15px rgba(150, 220, 255, 0.5),
+    /* Pantulan kaca dari dalam */ 15px 15px 40px rgba(0, 0, 0, 0.7),
+    /* Bayangan jatuh yang lebih tajam dan jauh */ var(--glass-shadow);
+}
+
+/* ================= KOMPONEN DALAM ================= */
+.frame-left-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+.frame-left-content::-webkit-scrollbar,
+.main::-webkit-scrollbar {
+  width: 6px;
+}
+.frame-left-content::-webkit-scrollbar-thumb,
+.main::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+/* Sidebar Header */
+.sidebar-header {
+  text-align: center;
+  padding-bottom: 15px;
+  flex-shrink: 0;
+}
+.sidebar-logo {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 20px rgba(100, 200, 255, 0.3);
+  margin-bottom: 10px;
+}
+.sidebar-header h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 1px;
+}
+.frame-subtitle {
+  display: block;
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* Online users */
+.online-users {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+.online-users h3 {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+.user-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+}
+.user-name {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.user-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #5cb85c;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  background: #5cb85c;
+  border-radius: 50%;
+  box-shadow: 0 0 5px #5cb85c;
+}
+
+/* Message Button */
+.message-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(255, 255, 255, 0.02)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  cursor: pointer;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+.message-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(100, 200, 255, 0.4);
+}
+.notif-badge {
+  background: #ff4d4d;
+  color: white;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* =========================================
+   PANEL NOTIFIKASI GLASSMORPHISM
+   ========================================= */
+.message-panel {
+  position: fixed;
+  top: 25vh; /* Posisi dari atas layar */
+  left: 310px; /* Posisi dari kiri (setelah frame sidebar) */
+  width: 340px;
+
+  /* Efek Kaca Gelap */
+  background: rgba(15, 30, 50, 0.75);
+  backdrop-filter: blur(25px) saturate(150%);
+  -webkit-backdrop-filter: blur(25px) saturate(150%);
+
+  border: 1px solid rgba(150, 220, 255, 0.4);
+  border-radius: 16px;
+  padding: 15px;
+  z-index: 9999;
+
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.message-panel h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  text-shadow: 0 0 10px rgba(100, 200, 255, 0.3);
+}
+
+.message-panel ul {
+  list-style: none;
+  max-height: 350px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+/* Scrollbar kustom untuk list */
+.message-panel ul::-webkit-scrollbar {
+  width: 5px;
+}
+.message-panel ul::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+.message-panel li {
+  font-size: 11px;
+  color: var(--text-primary);
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  line-height: 1.5;
+}
+
+.message-panel li:last-child {
+  border-bottom: none;
+}
+
+.message-panel.hidden {
+  display: none;
+}
+
+/* =====================================================
+   NAVIGASI BUTTON - 3D THICK GLASS CRYSTAL
+   ===================================================== */
+
+.frame-left-content > button:not(.message-btn) {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 43px;
+  padding: 11px 14px;
+  margin-bottom: 12px;
+
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.25px;
+  text-align: left;
+  color: #eaf7ff;
+
+  /* Kaca transparan */
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(160, 220, 255, 0.12) 18%,
+    rgba(20, 65, 100, 0.48) 55%,
+    rgba(5, 20, 40, 0.85) 100%
+  );
+
+  /* Bingkai kaca */
+  border: 1px solid rgba(210, 240, 255, 0.55);
+  border-top: 2px solid rgba(255, 255, 255, 0.8);
+  border-left: 3px solid rgba(180, 230, 255, 0.65);
+  border-right: 2px solid rgba(100, 190, 255, 0.3);
+  border-bottom: 5px solid rgba(0, 15, 35, 0.9);
+
+  border-radius: 10px;
+
+  /* Ketebalan dan pantulan 3D */
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.45),
+    inset 2px 0 5px rgba(160, 220, 255, 0.2),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.35), 0 5px 0 rgba(0, 15, 35, 0.9),
+    0 8px 12px rgba(0, 0, 0, 0.45), 0 0 8px rgba(100, 200, 255, 0.12);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  cursor: pointer;
+  flex-shrink: 0;
+
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease,
+    border-color 0.18s ease;
+
+  overflow: hidden;
+}
+
+/* Pantulan cahaya pada permukaan tombol */
+.frame-left-content > button:not(.message-btn)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.25),
+    transparent 35%,
+    transparent 70%,
+    rgba(100, 200, 255, 0.12)
+  );
+
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Kilauan kaca pada sudut atas */
+.frame-left-content > button:not(.message-btn)::after {
+  content: "";
+  position: absolute;
+
+  top: 2px;
+  left: 12px;
+  right: 12px;
+
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.9),
+    transparent
+  );
+
+  box-shadow: 0 0 7px rgba(150, 220, 255, 0.8);
+  pointer-events: none;
+}
+
+/* HOVER - Tombol terangkat */
+.frame-left-content > button:not(.message-btn):hover {
+  transform: translateY(-3px) translateX(2px);
+
+  color: #ffffff;
+
+  background: linear-gradient(
+    145deg,
+    rgba(190, 235, 255, 0.38),
+    rgba(50, 140, 210, 0.3),
+    rgba(5, 35, 70, 0.85)
+  );
+
+  border-color: rgba(140, 220, 255, 0.9);
+
+  box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.65),
+    inset 2px 0 8px rgba(120, 210, 255, 0.4), 0 7px 0 rgba(0, 35, 75, 0.95),
+    0 12px 22px rgba(0, 0, 0, 0.55), 0 0 15px rgba(70, 180, 255, 0.45);
+}
+
+/* ACTIVE - Tombol ditekan masuk */
+.frame-left-content > button:not(.message-btn):active {
+  transform: translateY(4px) translateX(1px);
+
+  border-bottom-width: 1px;
+
+  box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.55),
+    inset 0 1px 3px rgba(255, 255, 255, 0.25), 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* IKON NAVIGASI 3D */
+.nav-icon {
+  position: relative;
+  display: inline-block;
+
+  width: 15px;
+  height: 15px;
+
+  flex-shrink: 0;
+  border-radius: 4px;
+
+  background: linear-gradient(
+    145deg,
+    #ffffff 0%,
+    #9ddcff 35%,
+    #3195d5 70%,
+    #07518c 100%
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.85);
+
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.9), 0 2px 0 #06416f,
+    0 4px 6px rgba(0, 0, 0, 0.5), 0 0 7px rgba(100, 200, 255, 0.4);
+}
+
+/* Cahaya ikon ketika hover */
+.frame-left-content > button:hover .nav-icon {
+  background: linear-gradient(145deg, #ffffff, #b5edff, #38aaff);
+
+  box-shadow: inset 0 2px 3px white, 0 2px 0 #0865a0,
+    0 0 12px rgba(100, 200, 255, 0.9);
+}
+
+/* ==========================================
+   FRAME KANAN - DRIVER & KENDARAAN
+   ========================================== */
+
+@media (min-width: 1200px) {
+  /* AREA FRAME KANAN */
+  .frame-right {
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  /* MENGHILANGKAN GARIS UNGU LAMA */
+  .frame-right::before,
+  .frame-right::after {
+    border-color: rgba(255, 255, 255, 0.85) !important;
+  }
+
+  /* AREA ISI FRAME */
+  .right-frame-content {
+    position: absolute;
+    inset: 5% 8% 6% 8%;
+
+    display: grid;
+    grid-template-rows: 1fr 1.25fr;
+    gap: 12px;
+
+    min-height: 0;
+    z-index: 2;
+  }
+
+  /* PANEL DRIVER DAN KENDARAAN */
+  .right-info-card {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 9px;
+
+    background: linear-gradient(
+      145deg,
+      rgba(35, 49, 68, 0.92),
+      rgba(8, 22, 39, 0.96)
+    );
+
+    border: 1.5px solid rgba(255, 255, 255, 0.9);
+    border-radius: 9px;
+
+    box-shadow: 0 0 7px rgba(255, 255, 255, 0.35),
+      inset 0 0 12px rgba(255, 255, 255, 0.08), 0 5px 15px rgba(0, 0, 0, 0.3);
+
+    box-sizing: border-box;
+  }
+
+  /* JUDUL PANEL */
+  .right-card-title {
+    color: #ffffff;
+    font-size: clamp(8px, 0.7vw, 11px);
+    font-weight: 800;
+    letter-spacing: 0.5px;
+
+    padding-bottom: 7px;
+    margin-bottom: 8px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+
+    text-shadow: 0 0 7px rgba(255, 255, 255, 0.4);
+  }
+
+  /* SUSUNAN FOTO DAN BIODATA */
+  .right-card-body {
+    flex: 1;
+    min-height: 0;
+
+    display: grid;
+    grid-template-columns: 40% 1fr;
+    gap: 9px;
+  }
+
+  /* KOTAK FOTO */
+  .right-photo-box {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(145deg, #263c53, #101d30);
+
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 7px;
+
+    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.12),
+      0 0 6px rgba(255, 255, 255, 0.2);
+  }
+
+  .right-photo-box img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    border-radius: 6px;
+    z-index: 2;
+  }
+
+  .photo-placeholder {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 8px;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  /* BIODATA */
+  .right-biodata {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    overflow: hidden;
+  }
+
+  .info-heading {
+    font-size: clamp(8px, 0.65vw, 10px);
+    font-weight: 800;
+    color: #ffffff;
+
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+
+    min-width: 0;
+  }
+
+  .info-item span {
+    color: #a9c4dc;
+    font-size: clamp(7px, 0.55vw, 9px);
+  }
+
+  .info-item strong {
+    color: #ffffff;
+    font-size: clamp(8px, 0.65vw, 10px);
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ==========================================
+   EFEK BINGKAI PUTIH
+   ========================================== */
+
+.right-info-card:hover {
+  border-color: #ffffff;
+
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.5),
+    inset 0 0 15px rgba(255, 255, 255, 0.12);
+}
+
+/* ==========================================
+   PANEL KENDARAAN - FOTO ATAS DATA BAWAH
+   ========================================== */
+
+@media (min-width: 1200px) {
+  .vehicle-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* FOTO MOBIL */
+  .vehicle-photo-box {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(145deg, #263c53, #101d30);
+
+    border: 1.5px solid rgba(255, 255, 255, 0.9);
+    border-radius: 7px;
+
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.3),
+      inset 0 0 12px rgba(255, 255, 255, 0.1);
+  }
+
+  .vehicle-photo-box img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    border-radius: 6px;
+    z-index: 2;
+  }
+
+  /* DATA KENDARAAN */
+  .vehicle-data {
+    flex: 0 0 auto;
+    padding: 5px 3px 2px;
+  }
+
+  .vehicle-data .info-heading {
+    margin-bottom: 7px;
+    color: #ffffff;
+  }
+
+  .vehicle-data-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 10px;
+  }
+
+  .vehicle-data-grid .info-item {
+    min-width: 0;
+    padding-bottom: 5px;
+  }
+
+  .vehicle-data-grid .info-item span {
+    font-size: 8px;
+  }
+
+  .vehicle-data-grid .info-item strong {
+    font-size: 9px;
+  }
+}
+
+/* =========================================
+   WADAH FOTO KENDARAAN RESPONSIVE
+   ========================================= */
+
+.vehicle-photo-container {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.45 / 1;
+
+  padding: 0;
+  margin: 0;
+
+  overflow: hidden;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* FOTO KENDARAAN */
+#vehiclePhoto {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  max-width: 100%;
+  max-height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  margin: 0;
+  padding: 0;
+  border-radius: inherit;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   RESPONSIVE TABLET
+   ========================================= */
+
+@media (max-width: 1024px) {
+  .vehicle-photo-container {
+    aspect-ratio: 1.4 / 1;
+  }
+}
+
+/* =========================================
+   RESPONSIVE HP
+   ========================================= */
+
+@media (max-width: 600px) {
+  .vehicle-photo-container {
+    aspect-ratio: 1.5 / 1;
+  }
+}
+/* ================= FORM STYLES ================= */
+#formSection {
+  background: transparent;
+}
+#rasioBox {
+  margin-bottom: 20px;
+}
+#rasioBox h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+.rasio-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.rasio-cell {
+  padding: 10px 4px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 600;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  opacity: 0.9;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+.nilai-rasio {
+  font-size: 12px;
+  font-weight: 800;
+  margin-top: 2px;
+}
+.rasio-result {
+  font-size: 12px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.rasio-result strong {
+  color: var(--accent-blue);
+}
+
+#myForm {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.form-column {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+.form-group label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+}
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: var(--text-primary);
+  background: rgba(15, 30, 50, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  outline: none;
+  transition: 0.3s;
+}
+.form-group input:focus,
+.form-group select:focus {
+  border-color: rgba(100, 200, 255, 0.5);
+  box-shadow: 0 0 10px rgba(100, 200, 255, 0.15);
+}
+.form-group select option {
+  background: #1a2a3a;
+}
+
+.foto-wrapper {
+  display: flex;
+  gap: 20px;
+  margin-top: 15px;
+}
+.foto-wrapper .form-group {
+  flex: 1;
+}
+.foto-wrapper small {
+  font-size: 10px;
+  color: var(--text-secondary);
+  opacity: 0.7;
+  margin-top: 4px;
+}
+
+/* ================= TOMBOL AKSI ================= */
+.submit-container {
+  display: flex;
+  gap: 15px;
+  margin-top: 25px;
+}
+.submit-container button {
+  flex: 1;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #000000;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  border: 1px solid rgba(0, 0, 0, 0.4);
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+#submitBtn {
+  background: linear-gradient(to bottom, #d2ebff 0%, #4db8ff 40%, #0066cc 100%);
+  box-shadow: 0 5px 0 #004c99, 0 8px 15px rgba(0, 0, 0, 0.4),
+    inset 0 2px 5px rgba(255, 255, 255, 0.9);
+}
+#submitBtn:active {
+  transform: translateY(5px);
+  box-shadow: 0 0px 0 #004c99, 0 2px 5px rgba(0, 0, 0, 0.4),
+    inset 0 2px 5px rgba(255, 255, 255, 0.9);
+}
+#editBtn {
+  background: linear-gradient(to bottom, #fff7b3 0%, #ffd700 40%, #d4a017 100%);
+  box-shadow: 0 5px 0 #a67c00, 0 8px 15px rgba(0, 0, 0, 0.4),
+    inset 0 2px 5px rgba(255, 255, 255, 0.9);
+}
+#editBtn:active {
+  transform: translateY(5px);
+  box-shadow: 0 0px 0 #a67c00, 0 2px 5px rgba(0, 0, 0, 0.4),
+    inset 0 2px 5px rgba(255, 255, 255, 0.9);
+}
+#updateBtn {
+  background: linear-gradient(to bottom, #c2ffc2 0%, #33cc33 40%, #008800 100%);
+  box-shadow: 0 5px 0 #006600, 0 8px 15px rgba(0, 0, 0, 0.4),
+    inset 0 2px 5px rgba(255, 255, 255, 0.9);
+}
+#updateBtn:active {
+  transform: translateY(5px);
+  box-shadow: 0 0px 0 #006600, 0 2px 5px rgba(0, 0, 0, 0.4),
+    inset 0 2px 5px rgba(255, 255, 255, 0.9);
+}
+.submit-container button:hover {
+  filter: brightness(1.1);
+}
+
+#status {
+  margin-top: 15px;
+  font-size: 12px;
+  color: var(--accent-blue);
+  text-align: center;
+}
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  color: #fff;
+}
+.hidden {
+  display: none;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1300px) {
+  .frame-left {
+    width: 250px;
+  }
+  .frame-right {
+    width: 250px;
+  }
+  .center-column {
+    max-width: 800px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .frame-left,
+  .frame-right {
+    display: none;
+  }
+  .center-column {
+    width: 100%;
+    max-width: 100%;
+    height: 90vh;
+  }
+  #myForm {
+    grid-template-columns: 1fr;
+  }
+  .rasio-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .foto-wrapper {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 600px) {
+  .rasio-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .header-whatsapp {
+    flex-direction: column;
+    gap: 5px;
+  }
+  .submit-container {
+    flex-direction: column;
+  }
+}
+
+
+/* =========================================================
+   GENERAL SERVICE BBM KRP
+   WHITE CRYSTAL GLASS 3D DESIGN
+   FRAME KANAN + SLIDING ANALYSIS PANEL
+========================================================= */
+
+:root {
+  --crystal-white: rgba(245, 252, 255, .85);
+  --crystal-border: rgba(225, 248, 255, .75);
+  --crystal-light: rgba(255, 255, 255, .22);
+  --crystal-blue: rgba(130, 215, 255, .25);
+  --crystal-shadow: rgba(0, 0, 0, .45);
+  --crystal-text: #f2faff;
+  --crystal-muted: #c8dce9;
+}
+
+/* =========================================================
+   1. FRAME KIRI - OUTER THICK GLASS
+========================================================= */
+
+.frame-left {
+
+  border: 2px solid rgba(225, 248, 255, .55);
+
+  border-left: 12px solid rgba(220, 245, 255, .65);
+
+  border-top: 4px solid rgba(255, 255, 255, .88);
+
+  border-bottom: 12px solid rgba(100, 150, 180, .45);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, .13),
+      rgba(180, 220, 245, .07),
+      rgba(5, 25, 45, .35)
+    );
+
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+
+  box-shadow:
+
+    inset 5px 0 15px rgba(255, 255, 255, .35),
+
+    inset -5px 0 15px rgba(160, 220, 255, .18),
+
+    inset 0 8px 15px rgba(255, 255, 255, .25),
+
+    inset 0 -8px 15px rgba(0, 35, 65, .35),
+
+    -12px 15px 25px rgba(0, 0, 0, .65),
+
+    -3px 0 12px rgba(180, 235, 255, .35),
+
+    0 0 20px rgba(150, 220, 255, .2),
+
+    var(--glass-shadow);
+}
+
+/* =========================================================
+   2. FRAME KANAN - OUTER WHITE CRYSTAL GLASS
+========================================================= */
+
+.frame-right {
+
+  position: relative;
+
+  box-sizing: border-box;
+
+  border: 2px solid rgba(225, 245, 255, .65);
+
+  border-left: 5px solid rgba(230, 250, 255, .75);
+
+  border-top: 4px solid rgba(255, 255, 255, .88);
+
+  border-right: 7px solid rgba(190, 230, 250, .6);
+
+  border-bottom: 10px solid rgba(100, 155, 190, .45);
+
+  border-radius: 24px 20px 18px 22px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, .20),
+      rgba(220, 245, 255, .09) 35%,
+      rgba(15, 45, 70, .30) 75%,
+      rgba(180, 230, 255, .13)
+    );
+
+  backdrop-filter: blur(20px) saturate(155%);
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+
+  box-shadow:
+
+    inset 5px 4px 12px rgba(255, 255, 255, .42),
+
+    inset -5px -5px 15px rgba(120, 195, 235, .2),
+
+    inset 0 0 25px rgba(255, 255, 255, .10),
+
+    0 0 10px rgba(220, 245, 255, .3),
+
+    0 12px 25px rgba(0, 0, 0, .55),
+
+    0 0 25px rgba(130, 210, 255, .2);
+
+  overflow: hidden;
+}
+
+/* LAPISAN PANTULAN FRAME KANAN */
+
+.frame-right::before {
+
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  z-index: 5;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      125deg,
+      rgba(255,255,255,.22),
+      transparent 22%,
+      transparent 75%,
+      rgba(180,230,255,.10)
+    );
+}
+
+/* =========================================================
+   3. KONTEN FRAME KANAN
+========================================================= */
+
+.right-frame-content {
+
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  box-sizing: border-box;
+
+  padding: 12px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 12px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  scrollbar-width: thin;
+
+  scrollbar-color:
+    rgba(220, 245, 255, .65)
+    rgba(10, 30, 50, .25);
+}
+
+.right-frame-content::-webkit-scrollbar {
+  width: 5px;
+}
+
+.right-frame-content::-webkit-scrollbar-thumb {
+
+  background:
+    linear-gradient(
+      180deg,
+      #ffffff,
+      #9edcf5
+    );
+
+  border-radius: 10px;
+}
+
+/* =========================================================
+   4. KARTU IDENTITAS DRIVER & KENDARAAN
+========================================================= */
+
+.right-info-card {
+
+  position: relative;
+
+  flex-shrink: 0;
+
+  box-sizing: border-box;
+
+  padding: 12px;
+
+  border: 1.5px solid rgba(230, 248, 255, .65);
+
+  border-radius: 13px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, .20),
+      rgba(205, 235, 250, .09) 40%,
+      rgba(10, 35, 60, .25)
+    );
+
+  backdrop-filter: blur(15px) saturate(145%);
+  -webkit-backdrop-filter: blur(15px) saturate(145%);
+
+  box-shadow:
+
+    inset 0 2px 3px rgba(255, 255, 255, .45),
+
+    inset 2px 0 8px rgba(255, 255, 255, .16),
+
+    inset -2px -3px 8px rgba(100, 180, 220, .18),
+
+    0 5px 12px rgba(0, 0, 0, .25),
+
+    0 0 9px rgba(210, 245, 255, .18);
+
+  overflow: hidden;
+}
+
+/* EFEK SUDUT TEBAL */
+
+.right-info-card::before {
+
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  border-radius: inherit;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,255,255,.22),
+      transparent 18%,
+      transparent 82%,
+      rgba(160,220,255,.13)
+    );
+
+  z-index: 0;
+}
+
+.right-info-card > * {
+
+  position: relative;
+
+  z-index: 1;
+}
+
+/* =========================================================
+   5. JUDUL IDENTITAS
+========================================================= */
+
+.right-card-title {
+
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  padding-bottom: 8px;
+
+  margin-bottom: 10px;
+
+  border-bottom: 1px solid rgba(230, 248, 255, .45);
+
+  color: #ffffff;
+
+  font-size: 11px;
+
+  font-weight: 900;
+
+  letter-spacing: .6px;
+
+  text-shadow:
+    0 1px 5px rgba(0, 0, 0, .55),
+    0 0 8px rgba(200, 240, 255, .3);
+}
+
+.right-card-title span {
+
+  display: inline-block;
+
+  width: 7px;
+  height: 7px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #b9efff;
+
+  box-shadow:
+    0 0 5px #ffffff,
+    0 0 10px #80dfff;
+}
+
+/* =========================================================
+   6. BIODATA DRIVER
+========================================================= */
+
+.right-card-body {
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(80px, 38%)
+    minmax(0, 1fr);
+
+  gap: 10px;
+
+  align-items: stretch;
+
+  min-width: 0;
+}
+
+/* FOTO DRIVER */
+
+.right-photo-box {
+
+  position: relative;
+
+  width: 100%;
+
+  min-height: 150px;
+
+  overflow: hidden;
+
+  border-radius: 9px;
+
+  border: 2px solid rgba(255, 255, 255, .85);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,.95),
+      rgba(205,230,245,.8)
+    );
+
+  box-shadow:
+
+    0 0 7px rgba(255,255,255,.4),
+
+    inset 0 2px 5px rgba(255,255,255,.8),
+
+    inset 0 -3px 8px rgba(100,160,190,.2),
+
+    0 5px 12px rgba(0,0,0,.3);
+}
+
+.right-photo-box img {
+
+  position: relative;
+
+  z-index: 2;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  min-height: 150px;
+
+  object-fit: cover;
+
+  object-position: center top;
+}
+
+.right-photo-box .photo-placeholder {
+
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  color: #71899a;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing: .5px;
+}
+
+/* BIODATA */
+
+.right-biodata {
+
+  min-width: 0;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 6px;
+}
+
+/* JUDUL BIODATA */
+
+.info-heading {
+
+  padding-bottom: 6px;
+
+  margin-bottom: 2px;
+
+  border-bottom: 1px solid rgba(230, 248, 255, .4);
+
+  color: #ffffff;
+
+  font-size: 10px;
+
+  font-weight: 900;
+
+  text-shadow:
+    0 1px 4px rgba(0,0,0,.5);
+}
+
+/* ITEM INFORMASI */
+
+.right-frame-content .info-item {
+
+  min-width: 0;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 3px;
+
+  padding: 3px 0 5px;
+
+  border-bottom: 1px solid rgba(220, 245, 255, .18);
+}
+
+.right-frame-content .info-item span {
+
+  color: #c7dce9;
+
+  font-size: 8px;
+
+  font-weight: 600;
+}
+
+.right-frame-content .info-item strong {
+
+  color: #ffffff;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  line-height: 1.35;
+
+  overflow-wrap: anywhere;
+
+  text-shadow:
+    0 1px 4px rgba(0,0,0,.5);
+}
+
+/* =========================================================
+   7. IDENTITAS KENDARAAN
+========================================================= */
+
+.vehicle-photo-box {
+
+  position: relative;
+
+  width: 100%;
+
+  height: clamp(125px, 19vh, 190px);
+
+  overflow: hidden;
+
+  border: 2px solid rgba(255, 255, 255, .9);
+
+  border-radius: 9px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,.98),
+      rgba(220,240,250,.85)
+    );
+
+  box-shadow:
+
+    0 0 9px rgba(255,255,255,.45),
+
+    inset 0 2px 7px rgba(255,255,255,.85),
+
+    inset 0 -4px 8px rgba(120,170,200,.2),
+
+    0 5px 14px rgba(0,0,0,.3);
+}
+
+.vehicle-photo-box img {
+
+  position: relative;
+
+  z-index: 2;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  object-position: center;
+
+  padding: 3px;
+
+  box-sizing: border-box;
+}
+
+.vehicle-photo-box .photo-placeholder {
+
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  color: #71899a;
+
+  font-size: 9px;
+
+  font-weight: 800;
+}
+
+/* =========================================================
+   8. DATA KENDARAAN
+========================================================= */
+
+.vehicle-data {
+
+  margin-top: 10px;
+}
+
+.vehicle-data .info-heading {
+
+  margin-bottom: 7px;
+}
+
+.vehicle-data-grid {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  column-gap: 12px;
+
+  row-gap: 5px;
+}
+
+.vehicle-data-grid .info-item:last-child {
+
+  grid-column: 1 / -1;
+}
+
+
+/* =========================================================
+   9. FUTURISTIC WHITE GLASS SLIDING DRAWER
+========================================================= */
+
+.bbm-analysis-drawer {
+
+  position: fixed;
+
+  top: 50%;
+  right: 0;
+
+  width: min(68vw, 1120px);
+
+  height: min(82vh, 860px);
+
+  min-height: 460px;
+
+  z-index: 999999;
+
+  box-sizing: border-box;
+
+  background: transparent;
+
+  border: none;
+
+  box-shadow: none;
+
+  /* HANYA TOMBOL 28PX YANG TERLIHAT */
+
+  transform:
+    translate3d(calc(100% - 28px), -50%, 0);
+
+  transition:
+    transform .75s cubic-bezier(.22,.8,.25,1);
+
+  overflow: visible;
+
+  pointer-events: none;
+
+  isolation: isolate;
+}
+
+/* =========================================================
+   10. OUTER FRAME - WHITE CRYSTAL GLASS
+========================================================= */
+
+.bbm-analysis-drawer::before {
+
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: -2;
+
+  border: 2px solid rgba(255, 255, 255, .78);
+
+  border-left: 5px solid rgba(235, 250, 255, .92);
+
+  border-top: 5px solid rgba(255, 255, 255, .95);
+
+  border-right: 2px solid rgba(210, 240, 255, .7);
+
+  border-bottom: 8px solid rgba(160, 205, 230, .55);
+
+  border-radius: 24px 0 0 22px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,255,255,.30),
+      rgba(220,245,255,.15) 25%,
+      rgba(90,150,190,.13) 60%,
+      rgba(255,255,255,.20)
+    );
+
+  backdrop-filter:
+    blur(25px) saturate(170%) brightness(1.12);
+
+  -webkit-backdrop-filter:
+    blur(25px) saturate(170%) brightness(1.12);
+
+  box-shadow:
+
+    inset 5px 4px 12px rgba(255,255,255,.65),
+
+    inset -5px -5px 15px rgba(200,235,255,.35),
+
+    inset 0 0 30px rgba(255,255,255,.16),
+
+    0 0 12px rgba(255,255,255,.35),
+
+    0 0 28px rgba(150,220,255,.2),
+
+    0 20px 55px rgba(0,0,0,.48);
+
+  opacity: 0;
+
+  visibility: hidden;
+
+  transition:
+    opacity .4s ease,
+    visibility .4s;
+}
+
+/* =========================================================
+   11. PANTULAN CAHAYA PADA FRAME
+========================================================= */
+
+.bbm-analysis-drawer::after {
+
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: -1;
+
+  border-radius: 24px 0 0 22px;
+
+  background:
+    linear-gradient(
+      125deg,
+      rgba(255,255,255,.22) 0%,
+      transparent 22%,
+      transparent 65%,
+      rgba(210,245,255,.16) 100%
+    );
+
+  box-shadow:
+    inset 0 2px 2px rgba(255,255,255,.3);
+
+  pointer-events: none;
+
+  opacity: 0;
+
+  visibility: hidden;
+
+  transition: .4s;
+}
+
+/* =========================================================
+   12. PANEL TERBUKA
+========================================================= */
+
+.bbm-analysis-drawer.is-open {
+  transform: translate3d(0, -50%, 0);
+  pointer-events: auto;
+}
+
+.bbm-analysis-drawer.is-open::before,
+.bbm-analysis-drawer.is-open::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* =========================================================
+   13. TOMBOL SLIDE WHITE CRYSTAL
+   POSISI NAIK 50PX DARI TENGAH
+========================================================= */
+
+.bbm-analysis-toggle {
+  position: absolute;
+  left: 0;
+  top: calc(50% - 50px);
+  transform: translateY(-50%);
+  width: 28px;
+  height: 58px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+      145deg,
+      rgba(255,255,255,.96),
+      rgba(215,242,255,.86) 45%,
+      rgba(120,190,225,.85)
+    );
+  border: 1.5px solid rgba(255,255,255,.98);
+  border-radius: 8px 0 0 8px;
+  color: #286080;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  z-index: 10;
+  pointer-events: auto;
+  box-shadow:
+    0 0 8px rgba(255,255,255,.7),
+    0 0 18px rgba(130,220,255,.55),
+    inset 0 2px 5px rgba(255,255,255,.95),
+    inset 0 -4px 7px rgba(100,165,205,.35),
+    3px 4px 8px rgba(0,0,0,.35);
+  transition: background .3s ease, box-shadow .3s ease;
+}
+
+.bbm-analysis-toggle:hover {
+  background: linear-gradient(
+      145deg,
+      #ffffff,
+      #e0f8ff,
+      #9edfff
+    );
+  box-shadow:
+    0 0 12px rgba(255,255,255,.95),
+    0 0 25px rgba(120,220,255,.8),
+    inset 0 0 10px rgba(255,255,255,1);
+}
+
+/* PANAH SLIDE */
+.slide-arrow {
+  display: inline-block;
+  line-height: 1;
+  transition: transform .5s ease;
+}
+
+.bbm-analysis-drawer.is-open .slide-arrow {
+  transform: rotate(180deg);
+}
+
+/* =========================================================
+   14. AREA KONTEN ANALISA
+========================================================= */
+
+.bbm-analysis-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 0 20px 18px 48px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .35s ease .15s, visibility .35s;
+}
+
+.bbm-analysis-drawer.is-open .bbm-analysis-content {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* =========================================================
+   15. HEADER ANALISA WHITE GLASS
+========================================================= */
+
+.bbm-analysis-header {
+  position: relative;
+  flex-shrink: 0;
+  min-height: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+      110deg,
+      rgba(255,255,255,.22),
+      rgba(205,240,255,.13),
+      rgba(255,255,255,.18)
+    );
+  border-bottom: 2px solid rgba(255,255,255,.55);
+  border-radius: 16px 0 0 0;
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,.5),
+    inset 0 -2px 5px rgba(180,220,245,.15),
+    0 5px 18px rgba(0,0,0,.12);
+  margin-bottom: 15px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.bbm-analysis-header h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+  text-align: center;
+  text-shadow: 0 1px 5px rgba(0,35,65,.7), 0 0 10px rgba(255,255,255,.3);
+}
+
+.analysis-header-subtitle {
+  margin-top: 5px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  color: #e5f8ff;
+  text-shadow: 0 1px 4px rgba(0,40,70,.55);
+}
+
+/* =========================================================
+   16. BODY SCROLL
+========================================================= */
+
+.bbm-analysis-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: auto;
+  padding: 8px 10px 20px;
+  box-sizing: border-box;
+  color: #f2faff;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(230,250,255,.8) rgba(80,120,150,.18);
+}
+
+.bbm-analysis-body::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.bbm-analysis-body::-webkit-scrollbar-track {
+  background: rgba(255,255,255,.10);
+  border-radius: 10px;
+}
+
+.bbm-analysis-body::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+      180deg,
+      #ffffff,
+      #a9dff5
+    );
+  border-radius: 10px;
+  box-shadow: 0 0 7px rgba(255,255,255,.45);
+}
+
+/* =========================================================
+   17. WELCOME GLASS
+========================================================= */
+
+.analysis-welcome {
+  padding: 15px 18px;
+  background: linear-gradient(
+      135deg,
+      rgba(255,255,255,.20),
+      rgba(190,225,245,.09)
+    );
+  border: 1px solid rgba(255,255,255,.4);
+  border-left: 4px solid rgba(255,255,255,.85);
+  border-radius: 11px;
+  margin-bottom: 16px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 2px 4px rgba(255,255,255,.3),
+    0 5px 15px rgba(0,0,0,.16);
+}
+
+.analysis-welcome h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: #ffffff;
+  text-shadow: 0 1px 5px rgba(0,35,65,.65);
+}
+
+.analysis-welcome p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #e3f4ff;
+}
+
+/* =========================================================
+   18. KPI GLASS CARDS
+========================================================= */
+
+.analysis-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.analysis-kpi {
+  min-height: 90px;
+  padding: 14px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: linear-gradient(
+      145deg,
+      rgba(255,255,255,.25),
+      rgba(195,230,250,.10) 55%,
+      rgba(120,180,215,.12)
+    );
+  border: 1.5px solid rgba(255,255,255,.48);
+  border-radius: 12px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 2px 4px rgba(255,255,255,.42),
+    inset 0 -3px 7px rgba(160,210,240,.15),
+    0 5px 15px rgba(0,0,0,.18);
+  transition: .3s;
+}
+
+.analysis-kpi:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255,255,255,.9);
+  box-shadow:
+    0 0 16px rgba(220,245,255,.35),
+    inset 0 2px 5px rgba(255,255,255,.5),
+    0 7px 18px rgba(0,0,0,.2);
+}
+
+.analysis-kpi span {
+  color: #d9efff;
+  font-size: 10px;
+  margin-bottom: 9px;
+}
+
+.analysis-kpi strong {
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 900;
+  text-shadow: 0 1px 5px rgba(0,35,65,.7), 0 0 10px rgba(255,255,255,.35);
+}
+
+/* =========================================================
+   19. GRAFIK DAN TABEL GLASS
+========================================================= */
+
+.analysis-chart-box,
+.analysis-table-box {
+  padding: 16px;
+  margin-bottom: 15px;
+  /* PERUBAHAN: Background dipertebal/gelap agar teks kontras */
+  background: linear-gradient(
+      135deg,
+      rgba(15, 35, 55, 0.65),  /* Warna biru gelap transparan */
+      rgba(5, 20, 35, 0.75)   /* Warna lebih gelap */
+    );
+  border: 1.5px solid rgba(255,255,255,.42);
+  border-radius: 12px;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow:
+    inset 0 2px 4px rgba(255,255,255,.3),
+    inset 0 -3px 7px rgba(160,210,240,.12),
+    0 5px 16px rgba(0,0,0,.18);
+}
+
+.analysis-chart-box h3,
+.analysis-table-box h3 {
+  font-size: 12px;
+  margin: 0 0 14px;
+  color: #ffffff;
+  font-weight: 900;
+  text-shadow: 0 1px 5px rgba(0,35,65,.65);
+}
+
+/* CONTAINER GRAFIK */
+#analysisChartContainer {
+  width: 100%;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e7f7ff;
+  font-size: 11px;
+}
+
+/* =========================================================
+   20. TABEL ANALISA DRIVER
+========================================================= */
+
+.analysis-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+#analysisDriverTable {
+  width: 100%;
+  min-width: 950px;
+  border-collapse: collapse;
+  font-size: 10px;
+}
+
+#analysisDriverTable th {
+  padding: 11px 9px;
+  /* PERUBAHAN: Header tabel dibuat lebih gelap */
+  background: linear-gradient(
+      135deg,
+      rgba(50, 80, 110, 0.8),
+      rgba(30, 55, 85, 0.9)
+    );
+  color: #ffffff;
+  font-weight: 800;
+  white-space: nowrap;
+  border: 1px solid rgba(255,255,255,.38);
+  text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+}
+
+#analysisDriverTable td {
+  padding: 9px 8px;
+  color: #effaff;
+  text-align: center;
+  white-space: nowrap;
+  border: 1px solid rgba(255,255,255,.2);
+  /* PERUBAHAN: Memberikan latar gelap pada tiap sel agar teks putih terbaca */
+  background-color: rgba(10, 25, 40, 0.4); 
+  /* PERUBAHAN: Mempertegas bayangan teks */
+  text-shadow: 0 1px 3px rgba(0,0,0,0.9); 
+}
+
+#analysisDriverTable tbody tr {
+  transition: background .2s ease;
+}
+
+#analysisDriverTable tbody tr:hover {
+  background: rgba(255,255,255,.15);
+}
+
+/* =========================================================
+   21. FOTO DRIVER DI DALAM TABEL (DIPERBESAR)
+========================================================= */
+
+#analysisDriverTable img {
+  display: block;
+  width: 100%;
+  max-width: 80px;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  margin: auto;
+  object-fit: cover;
+  object-position: center top;
+  border: 2px solid rgba(255,255,255,.9);
+  border-radius: 10px;
+  background: rgba(255,255,255,.85);
+  box-shadow:
+    0 0 8px rgba(255,255,255,.3),
+    0 3px 8px rgba(0,0,0,.25);
+}
+
+/* =========================================================
+   23. RESPONSIVE TABLET
+========================================================= */
+
+@media(max-width: 1100px) {
+  .bbm-analysis-drawer {
+    width: 84vw;
+    height: 80vh;
+  }
+
+  .analysis-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .right-frame-content {
+    padding: 9px;
+    gap: 9px;
+  }
+
+  .right-info-card {
+    padding: 9px;
+  }
+}
+
+/* =========================================================
+   24. RESPONSIVE MOBILE
+========================================================= */
+
+@media(max-width: 600px) {
+  .bbm-analysis-drawer {
+    width: 94vw;
+    height: 84vh;
+    min-height: 400px;
+    transform: translate3d(calc(100% - 25px), -50%, 0);
+  }
+
+  .bbm-analysis-drawer.is-open {
+    transform: translate3d(0, -50%, 0);
+  }
+
+  .bbm-analysis-toggle {
+    width: 25px;
+    height: 52px;
+    font-size: 13px;
+  }
+
+  .bbm-analysis-content {
+    padding: 0 10px 12px 38px;
+  }
+
+  .bbm-analysis-header {
+    min-height: 62px;
+  }
+
+  .bbm-analysis-header h2 {
+    font-size: 11px;
+  }
+
+  .analysis-header-subtitle {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .analysis-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .analysis-kpi {
+    min-height: 72px;
+    padding: 10px;
+  }
+
+  .analysis-kpi strong {
+    font-size: 17px;
+  }
+
+  .analysis-welcome,
+  .analysis-chart-box,
+  .analysis-table-box {
+    padding: 11px;
+  }
+
+  .right-frame-content {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .right-card-body {
+    grid-template-columns: minmax(75px, 36%) minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .right-photo-box {
+    min-height: 120px;
+  }
+
+  .right-photo-box img {
+    min-height: 120px;
+  }
+
+  .vehicle-photo-box {
+    height: 130px;
+  }
+
+  .right-info-card {
+    padding: 9px;
+  }
+
+  .right-card-title {
+    font-size: 10px;
+  }
+
+  .vehicle-data-grid {
+    column-gap: 7px;
+  }
+}
+
+/* =========================================================
+   25. ACCESSIBILITY - REDUCE MOTION
+========================================================= */
+
+@media(prefers-reduced-motion: reduce) {
+  .bbm-analysis-drawer,
+  .bbm-analysis-toggle,
+  .slide-arrow,
+  .analysis-kpi,
+  .analysis-kpi:hover {
+    transition: none;
+    transform: none;
+  }
+
+  .bbm-analysis-drawer {
+    transform: translate3d(calc(100% - 28px), -50%, 0);
+  }
+
+  .bbm-analysis-drawer.is-open {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+/* ==========================================
+   FOTO DRIVER PADA TABEL ANALISA (CLASS)
+========================================== */
+
+.analysis-driver-photo {
+  width: 100%;
+  max-width: 80px;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid rgba(160, 220, 255, 0.6);
+  background: rgba(255, 255, 255, 0.08);
+  display: block;
+  margin: auto;
+}
+
+.analysis-no-photo {
+  width: 100%;
+  max-width: 80px;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #e0f2fe;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px dashed rgba(160, 220, 255, 0.5);
+}
+
+
+/* =================================================
+   PROFESSIONAL FUEL LINE CHART
+================================================= */
+
+.professional-line-chart {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 18px 20px;
+  position: relative; /* Penting untuk posisi tooltip */
+  border: 1px solid rgba(91, 190, 255, 0.24);
+  border-radius: 14px;
+  background: linear-gradient(
+      145deg,
+      rgba(15, 34, 57, 0.96),
+      rgba(5, 17, 34, 0.98)
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.05),
+    0 8px 25px rgba(0,0,0,0.2);
+  overflow: hidden; /* Mencegah tooltip keluar jalur */
+}
+
+/* HEADER */
+.line-chart-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 15px;
+  position: relative;
+  z-index: 10;
+}
+
+.line-chart-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #91b9d9;
+}
+
+.line-chart-latest {
+  margin-top: 5px;
+  font-size: 26px; /* Diperbesar sedikit */
+  font-weight: 800;
+  color: #55dcff;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 15px rgba(85, 220, 255, 0.4);
+}
+
+.line-chart-latest span {
+  font-size: 12px;
+  color: #b5d1e8;
+  font-weight: 600;
+}
+
+.line-chart-period {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border-radius: 20px;
+  background: rgba(43, 175, 226, 0.12);
+  border: 1px solid rgba(65, 196, 255, 0.25);
+  color: #a9e9ff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.line-chart-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #39e6b0;
+  box-shadow: 0 0 9px #39e6b0;
+  animation: pulseDot 2s infinite;
+}
+
+@keyframes pulseDot {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(57, 230, 176, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(57, 230, 176, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(57, 230, 176, 0); }
+}
+
+/* SVG CONTAINER */
+.line-chart-canvas {
+  width: 100%;
+  height: 260px;
+  max-height: 260px;
+  overflow: visible;
+  position: relative;
+}
+
+.line-chart-canvas svg {
+  display: block;
+  width: 100%;
+  height: 260px;
+  max-height: 260px;
+  overflow: visible;
+}
+
+/* GRID & AXIS */
+.line-chart-grid {
+  stroke: rgba(163, 204, 235, 0.1);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.line-chart-grid-vertical {
+  stroke: rgba(163, 204, 235, 0.05);
+  stroke-width: 1;
+}
+
+.line-chart-axis-text {
+  fill: #7fa8c9;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: monospace; /* Membuat angka lebih rapi */
+}
+
+.line-chart-unit {
+  fill: #8eb5d6;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* AREA & LINE */
+.line-chart-area {
+  fill: url(#fuelAreaGradient);
+}
+
+.line-chart-line-glow {
+  fill: none;
+  stroke: #25bfff;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.15;
+  filter: url(#fuelLineGlow);
+  transition: all 0.3s ease;
+}
+
+.line-chart-line {
+  fill: none;
+  stroke: #45d9ff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: all 0.3s ease;
+}
+
+/* POINT & INTERAKSI */
+.line-chart-point-glow {
+  fill: #32caff;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.line-chart-point {
+  fill: #0f2239; /* Warna dalam titik */
+  stroke: #45d9ff;
+  stroke-width: 3;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Efek Hover pada Titik */
+.line-chart-point-group:hover .line-chart-point {
+  r: 7;
+  fill: #45d9ff;
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+.line-chart-point-group:hover .line-chart-point-glow {
+  opacity: 0.3;
+  r: 16;
+}
+
+/* DATE LABEL */
+.line-chart-date {
+  fill: #9ebbd4;
+  font-size: 10px;
+  font-weight: 600;
+  font-family: monospace;
+}
+
+/* CUSTOM TOOLTIP (HTML) */
+.chart-tooltip {
+  position: absolute;
+  background: rgba(10, 25, 45, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(85, 220, 255, 0.4);
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: #fff;
+  font-size: 11px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -100%) translateY(-15px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 100;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5), 0 0 10px rgba(85, 220, 255, 0.2);
+  min-width: 130px;
+}
+
+.chart-tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px 6px 0;
+  border-style: solid;
+  border-color: rgba(85, 220, 255, 0.4) transparent transparent transparent;
+}
+
+.tooltip-date {
+  color: #a9e9ff;
+  font-weight: 700;
+  margin-bottom: 4px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding-bottom: 4px;
+}
+
+.tooltip-val {
+  font-size: 16px;
+  font-weight: 900;
+  color: #45d9ff;
+  margin-bottom: 4px;
+}
+
+.tooltip-val span {
+  font-size: 10px;
+  color: #b5d1e8;
+}
+
+.tooltip-info {
+  color: #cbd5e1;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+/* LEGEND */
+.line-chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  color: #b7d1e7;
+  font-size: 10px;
+}
+
+.line-chart-legend-line {
+  width: 22px;
+  height: 3px;
+  border-radius: 5px;
+  background: #45d9ff;
+  box-shadow: 0 0 8px #45d9ff;
+}
+
+/* EMPTY STATE */
+.analysis-chart-empty {
+  padding: 40px 12px;
+  text-align: center;
+  color: #b9d5ed;
+  font-size: 12px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .professional-line-chart { padding: 12px; }
+  .line-chart-canvas, .line-chart-canvas svg { height: 220px; max-height: 220px; }
+  .line-chart-latest { font-size: 20px; }
+  .line-chart-axis-text { font-size: 9px; }
+  .line-chart-date { font-size: 8px; }
+  .chart-tooltip { padding: 8px 10px; min-width: 110px; }
+}
+
+/* =====================================================
+   FOOTER - WHITE GLASSMORPHISM 3D
+===================================================== */
+
+footer {
+  position: fixed;
+
+  right: 50%;
+  bottom: 20px;
+
+  transform: translateX(50%);
+
+  padding: 9px 20px;
+
+  /* WHITE FROSTED GLASS */
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.82),
+      rgba(220, 245, 255, 0.55),
+      rgba(255, 255, 255, 0.72)
+    );
+
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+
+  /* BORDER KACA */
+  border: 1px solid rgba(255, 255, 255, 0.85);
+
+  border-radius: 10px;
+
+  /* TEKS */
+  color: #263c50;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  letter-spacing: 0.3px;
+
+  white-space: nowrap;
+
+  /* EFEK KACA TEBAL */
+  box-shadow:
+    0 5px 15px rgba(0, 0, 0, 0.25),
+    0 0 12px rgba(180, 235, 255, 0.35),
+
+    inset 0 2px 3px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 4px rgba(100, 160, 200, 0.18);
+
+  z-index: 100000;
+
+  transition:
+    all 0.35s ease;
+}
+
+/* HOVER GLOW */
+footer:hover {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.95),
+      rgba(210, 240, 255, 0.78)
+    );
+
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(120, 220, 255, 0.5),
+    inset 0 2px 5px rgba(255, 255, 255, 1);
+
+  transform: translate(50%, -3px);
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  footer {
+    bottom: 10px;
+    padding: 7px 12px;
+    font-size: 10px;
+    max-width: 90vw;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+/* =========================================
+   EFEK BUKU 3D - MEMBUKA & MENUTUP KE TENGAH
+   ANIMASI 3 DETIK
+========================================= */
+
+/* PERSIAPAN FRAME 3D */
+.dashboard-wrapper {
+  perspective: 1800px !important;
+  perspective-origin: center center !important;
+  transform-style: preserve-3d !important;
+  overflow: visible !important;
+  position: relative !important;
+}
+
+.frame-left,
+.frame-right {
+  transition:
+    transform 3s cubic-bezier(0.25, 1, 0.5, 1),
+    border-radius 3s ease !important;
+
+  transform-style: preserve-3d !important;
+  backface-visibility: visible !important;
+  -webkit-backface-visibility: visible !important;
+  will-change: transform;
+}
+
+
+
+/* =========================================
+   STATE TERTUTUP - BERTEMU PRESISI DI TENGAH
+========================================= */
+
+.dashboard-wrapper.closed .frame-left {
+  transform:
+    rotateY(165deg)
+    scaleX(var(--close-left-scale, 1))
+    !important;
+
+  transform-origin: right center !important;
+  border-radius: 30px 0 0 30px !important;
+  z-index: 9998 !important;
+}
+
+.dashboard-wrapper.closed .frame-right {
+  transform:
+    rotateY(-165deg)
+    scaleX(var(--close-right-scale, 1))
+    !important;
+
+  transform-origin: left center !important;
+  border-radius: 0 30px 30px 0 !important;
+  z-index: 9999 !important;
+}
+
+/* FORM TENGAH TIDAK BERGESER */
+.dashboard-wrapper.closed .center-column {
+  opacity: 1 !important;
+  transform: none !important;
+  max-width: none !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* =========================================
+   STATE TERBUKA
+   KEDUA FRAME MEMBUKA KE LUAR
+========================================= */
+
+.dashboard-wrapper:not(.closed) .frame-left {
+  transform:
+    rotateY(35deg)
+    translateX(0)
+    !important;
+
+  transform-origin: right center !important;
+  border-radius: 24px !important;
+  z-index: 20 !important;
+}
+
+.dashboard-wrapper:not(.closed) .frame-right {
+  transform:
+    rotateY(-35deg)
+    translateX(0)
+    !important;
+
+  transform-origin: left center !important;
+  border-radius: 24px !important;
+  z-index: 20 !important;
+}
+
+.dashboard-wrapper:not(.closed) .center-column {
+  opacity: 1 !important;
+  transform: none !important;
+  z-index: 1 !important;
+}
+
+/* =========================================
+   OPTIMASI ANIMASI
+========================================= */
+
+.frame-left,
+.frame-right {
+  backface-visibility: visible !important;
+  -webkit-backface-visibility: visible !important;
+}
+
+.center-column {
+  transition: opacity 3s ease !important;
+  flex-shrink: 0 !important;
+}

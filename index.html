@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Form 2027</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Input BBM KRP</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="https://i.postimg.cc/3rVQZSTb/Logo-pertamina-emd.jpg">
+</head>
+
+<body>
+
+  <!-- =========================================
+     HALAMAN LOGIN
+========================================= -->
+  <div id="loginPage" class="login-page">
+    <div class="login-background"></div>
+
+    <div class="login-card">
+
+      <div class="login-logo">
+        <img src="https://i.postimg.cc/NMRDPgT5/GS-dispacer.jpg" alt="Logo Pertamina">
+      </div>
+
+      <div class="login-heading">
+        <h1>MONITORING BBM KRP</h1>
+        <p>PERTAMINA FIELD & KRP ZONA JAMBI</p>
+      </div>
+
+      <div class="login-divider"></div>
+
+      <h2>Selamat Datang</h2>
+      <p class="login-description">
+        Silakan login untuk mengakses Dashboard Monitoring BBM.
+      </p>
+
+      <form id="loginForm">
+
+        <div class="login-input-group">
+          <label for="loginEmail">Email Pengguna</label>
+          <div class="login-input-box">
+            <span>✉</span>
+            <input type="email" id="loginEmail" placeholder="Masukkan email" autocomplete="username" required>
+          </div>
+        </div>
+
+        <div class="login-input-group">
+          <label for="loginPassword">Password</label>
+          <div class="login-input-box">
+            <span>🔒</span>
+            <input type="password" id="loginPassword" placeholder="Masukkan password" autocomplete="current-password" required>
+            <button type="button" id="togglePassword" class="toggle-password" aria-label="Tampilkan password">👁</button>
+          </div>
+        </div>
+
+        <div id="loginError" class="login-error"></div>
+
+        <button type="submit" id="loginBtn" class="login-submit">
+          <span id="loginBtnText">LOGIN DASHBOARD</span>
+        </button>
+
+      </form>
+
+      <div class="login-footer">
+        <span>FUEL EFFICIENCY MONITORING SYSTEM</span>
+        <small>General Service • Pertamina Field Jambi</small>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="app-wrapper">
+
+    <!-- WRAPPER 3D -->
+    <div class="dashboard-wrapper" id="dashboardWrapper">
+
+      <!-- FRAME KIRI -->
+      <div class="frame-left" id="sidebar">
+        <div class="frame-left-content">
+          <div class="sidebar-header">
+            <img src="https://i.postimg.cc/NMRDPgT5/GS-dispacer.jpg" alt="Logo" class="sidebar-logo">
+            <h2>MONITORING BBM</h2>
+            <span class="frame-subtitle">PERTAMINA FIELD JAMBI</span>
+          </div>
+
+          <div class="online-users">
+            <h3>👤 Pengguna Online</h3>
+            <div id="onlineUsers">
+              <div class="user-item">
+                <span class="user-name">MR.X</span>
+                <span class="user-status"><span class="dot"></span> online</span>
+              </div>
+            </div>
+            <div id="noteBox" style="display:none; margin-top:8px; padding-top:6px; border-top:1px solid rgba(255,255,255,.35);">
+              <div id="noteTargetName" style="font-size:10px;color:#fff;margin-bottom:4px">💬 Kirim pesan</div>
+              <textarea id="noteInput" placeholder="Tulis pesan..." style="width:100%;height:45px;font-size:10px;resize:none;border-radius:6px;padding:5px;border:none;outline:none;"></textarea>
+              <button id="btnSendNote" onclick="sendNote()">Kirim</button>
+              <div class="note-actions">
+                <button onclick="cancelNote()">Batal</button>
+                <button onclick="deleteNote()">Hapus</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TOMBOL NOTIFIKASI -->
+          <button class="message-btn" onclick="toggleMessagePanel()">
+            <span>📩 Notifikasi</span>
+            <span id="notifBadge" class="notif-badge"></span>
+          </button>
+
+          <div class="frame-menu-title">NAVIGASI APLIKASI</div>
+
+          <button onclick="showSection('dashboardBBMSection', true)"><span class="nav-icon"></span><span>Dashboard BBM</span></button>
+
+          <button type="button" onclick="window.open('https://emd-syestem.github.io/Report.BBM/', '_blank')">
+            <span class="nav-icon"></span>
+            <span>Report Submit/Update Data</span>
+          </button>
+
+          <button onclick="window.open('https://emd-syestem.github.io/BBM_perkendaraan/', '_blank')">
+            <span class="nav-icon"></span>
+            <span>Report BBM per Kendaraan</span>
+          </button>
+
+          <button type="button" onclick="window.open('https://emd-syestem.github.io/Report_PernamaDriver/', '_blank')">
+            <span class="nav-icon"></span>
+            <span>Report BBM per Driver</span>
+          </button>
+
+          <button type="button" onclick="window.open('https://emd-syestem.github.io/Reportanalisa_BBM.Driver-_10-5/', '_blank')">
+            <span class="nav-icon"></span>
+            <span>Report analisa BBM 10:5</span>
+          </button>
+
+          <button type="button" onclick="window.open('https://emd-syestem.github.io/Report_Real-perjalanan/', '_blank')">
+            <span class="nav-icon"></span>
+            <span>Report Total Real Perjalanan</span>
+          </button>
+
+          <button type="button" onclick="window.open('https://emd-syestem.github.io/Job_Report.VTS/', '_blank')">
+            <span class="nav-icon"></span>
+            <span>Job Report VTS</span>
+          </button>
+
+          <button onclick="showSection('vehicleChartSection', true)"><span class="nav-icon"></span><span>Report Grafik per Kendaraan</span></button>
+          <button onclick="showSection('driverChartSection', true)"><span class="nav-icon"></span><span>Report Grafik per Driver</span></button>
+        </div>
+      </div>
+
+      <!-- KOLOM TENGAH (Header + Form digabung) -->
+      <div class="center-column">
+        <!-- HEADER -->
+        <header class="top-header">
+          <div class="header-content">
+            <!-- TOMBOL LOGOUT HEADER -->
+            <button type="button" class="header-logout-btn" onclick="logout()">
+              <span class="logout-icon">⏻</span>
+              <span>LOGOUT</span>
+            </button>
+            <div class="header-title">MONITORING BBM KRP FIELD & KRP ZONA PERTAMINA JAMBI</div>
+            <div class="header-whatsapp">
+              <span><img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WA"> Dispatcher: <a href="https://wa.me/628117481338" target="_blank">+62 811-7481-338</a></span>
+              <span><img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WA"> HSE DV Field: <a href="https://wa.me/6281368880205" target="_blank">+62 813-6888-0205</a></span>
+              <span><img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WA"> HSE DV Zona: <a href="https://wa.me/6289988776655" target="_blank">+62 899-8877-6655</a></span>
+              <span><img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WA"> Teknisi VTS: <a href="https://wa.me/62895382281515" target="_blank">+62 895-3822-81515</a></span>
+            </div>
+          </div>
+        </header>
+
+        <!-- PANEL TENGAH (Form Input) -->
+        <div class="center-panel">
+          <div class="main">
+            <div id="formSection" class="card main-content">
+
+              <!-- === PARAMETER RASIO SECTION === -->
+              <div id="rasioBox">
+                <h3> Parameter Rasio BBM</h3>
+
+                <div class="rasio-grid">
+
+                  <div class="rasio-cell" style="background:#ff8080;">
+                    1:7
+                    <div id="rasioCalc_7" class="nilai-rasio">0</div>
+                  </div>
+
+                  <div class="rasio-cell" style="background:#ffcc00;">
+                    1:8
+                    <div id="rasioCalc_8" class="nilai-rasio">0</div>
+                  </div>
+
+                  <div class="rasio-cell" style="background:#ffdb4d;">
+                    1:9
+                    <div id="rasioCalc_9" class="nilai-rasio">0</div>
+                  </div>
+
+                  <div class="rasio-cell" style="background:#ffe680;">
+                    1:10
+                    <div id="rasioCalc_10" class="nilai-rasio">0</div>
+                  </div>
+
+                  <div class="rasio-cell" style="background:#8cd98c;">
+                    1:11
+                    <div id="rasioCalc_11" class="nilai-rasio">0</div>
+                  </div>
+
+                  <div class="rasio-cell" style="background:#66cc66;">
+                    1:12
+                    <div id="rasioCalc_12" class="nilai-rasio">0</div>
+                  </div>
+
+                  <div class="rasio-cell" style="background:#66cc66;">
+                    1:13
+                    <div id="rasioCalc_13" class="nilai-rasio">0</div>
+                  </div>
+                </div>
+                <div class="rasio-result">
+                  <strong>Rasio Aktual:</strong> <span id="rasioDisplay">1:0</span>
+                </div>
+              </div>
+              <h2 style="font-size:16px; margin-bottom:15px; color:var(--text-primary);">Form Input Data BBM KRP</h2>
+
+              <form id="myForm">
+                <div class="form-column">
+                  <div class="form-group">
+                    <label for="Date">Tanggal:</label>
+                    <input type="date" id="Date" name="Date" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Fungsi:</label>
+                    <select name="Fungsi" required>
+                      <option value="">-- Pilih Fungsi --</option>
+                      <option>Ambulance K.A.S</option>
+                      <option>Ambulance Tempino</option>
+                      <option>Ambulance SGC</option>
+                      <option>Ambulance KTT</option>
+                      <option>HSE KAS</option>
+                      <option>HSE Tempino</option>
+                      <option>Produksi</option>
+                      <option>RAM</option>
+                      <option>SCM-POOL</option>
+                      <option>Security</option>
+                      <option>WOWS</option>
+                      <option>SCM-Zona 1 jambi</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>WKP:</label>
+                    <select name="WKP" required>
+                      <option value="">-- Pilih WKP --</option>
+                      <option>Tempino</option>
+                      <option>SGC</option>
+                      <option>Petaling</option>
+                      <option>Kenali</option>
+                      <option>Bajubang</option>
+                      <option>Betung</option>
+                      <option>PPS</option>
+                      <option>SKB</option>
+                      <option>B.A.U-Ramba</option>
+                      <option>B.A.U-Prabumulih</option>
+                      <option>B.A.U-Pendopo</option>
+                      <option>B.A.U-Pangsu</option>
+                      <option>B.A.U-Lirik</option>
+                      <option>B.A.U-Limau</option>
+                      <option>B.A.U-Adera</option>
+                      <option>B.A.U-Jamer</option>
+                      <option>B.A.U SKK</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Discription:</label>
+                    <input type="text" name="Discription" value="">
+                  </div>
+                  <div class="form-group">
+                    <label>Driver:</label>
+                    <select name="Driver" required>
+                      <option value="">-- Pilih Driver --</option>
+                      <option>Aan Suharyana</option>
+                      <option>Aan Septiansyah</option>
+                      <option>Ade Trio Saputra</option>
+                      <option>Ade Lutfi</option>
+                      <option>Ade Satya Rhamadani</option>
+                      <option>Adi Suwarno</option>
+                      <option>Adi Subroto</option>
+                      <option>Agil Oktafiani</option>
+                      <option>Agung Sedayu</option>
+                      <option>Agung Pratama</option>
+                      <option>MK Angga</option>
+                      <option>Ahmad Saf'i</option>
+                      <option>Al amin adelta</option>
+                      <option>Alfranto</option>
+                      <option>Ali Akbar</option>
+                      <option>Andi Jasa</option>
+                      <option>Andi Susilo</option>
+                      <option>Andika Saputra</option>
+                      <option>Agung Pratama</option>
+                      <option>Andre Nova</option>
+                      <option>Andrean Rudi</option>
+                      <option>Andrian Abel Pratama</option>
+                      <option>Angga Saputra</option>
+                      <option>Angga Syaputra</option>
+                      <option>Aprinal Andri</option>
+                      <option>Ardesta</option>
+                      <option>Ardiansyah</option>
+                      <option>Ariadi</option>
+                      <option>Aris Saputra</option>
+                      <option>Ardi Surya</option>
+                      <option>Audi Muhar Sakti</option>
+                      <option>Bayu Firdaus</option>
+                      <option>Bayu Hermansyah</option>
+                      <option>Budi Sulistyo</option>
+                      <option>Budiyanto.R</option>
+                      <option>Chaerudin</option>
+                      <option>Cristiandi Saputra</option>
+                      <option>Dedek Rahma P</option>
+                      <option>Deden Krisna</option>
+                      <option>Dedi Firmansyah</option>
+                      <option>Dedi Hamdani</option>
+                      <option>Dedi Kurniawan.(zona)</option>
+                      <option>Dedi Kurniawan.(Field)</option>
+                      <option>Deni Suanto</option>
+                      <option>Dian syahruli</option>
+                      <option>Didi Ardiansyah</option>
+                      <option>Didi Rosadi</option>
+                      <option>Diki Ferdiono</option>
+                      <option>Dimas Anggriawan</option>
+                      <option>Dimas kurnia pamungkas</option>
+                      <option>Dodi Friady</option>
+                      <option>Ebri Alfandi</option>
+                      <option>Edi Junaidi</option>
+                      <option>Edi Nofrizal</option>
+                      <option>Edo Irfan Nugraha</option>
+                      <option>Edra Wanedi</option>
+                      <option>Egi Pradanaputra</option>
+                      <option>Eko Feriyanto</option>
+                      <option>Fadli Apri</option>
+                      <option>Febri Yenita Pratama</option>
+                      <option>Ferdi Novriansyah</option>
+                      <option>Fery Gagarin</option>
+                      <option>Fikriyudi Ashrofi</option>
+                      <option>Frans Manulu</option>
+                      <option>Gusepriadi</option>
+                      <option>Hadi Rusmono</option>
+                      <option>Hafid</option>
+                      <option>Hamdani</option>
+                      <option>Hari Bowo</option>
+                      <option>Hariza Jepri</option>
+                      <option>Hartaji</option>
+                      <option>Hendra Saputra</option>
+                      <option>Hendri</option>
+                      <option>Hendriyanto</option>
+                      <option>Heriyadi(GS)</option>
+                      <option>Ilham Kholik</option>
+                      <option>Indra Lesmana</option>
+                      <option>Iman Surya Priyatna</option>
+                      <option>Iriandi</option>
+                      <option>Irwanto</option>
+                      <option>Iwan Kurniawan</option>
+                      <option>Iwan Nugraha</option>
+                      <option>Iwan Saputra</option>
+                      <option>Iwan Gunawan</option>
+                      <option>Jaswadi</option>
+                      <option>Jonson Sarimin</option>
+                      <option>Junianto</option>
+                      <option>Khevin Haryono</option>
+                      <option>Kodin</option>
+                      <option>Kuswara</option>
+                      <option>Latif</option>
+                      <option>Leriansyah</option>
+                      <option>Madelian harianto</option>
+                      <option>M Abriadi</option>
+                      <option>M Iqbal</option>
+                      <option>M Ridwan</option>
+                      <option>M Wahyudi</option>
+                      <option>M Hafiz</option>
+                      <option>Marjoni</option>
+                      <option>Mayudi Supratman</option>
+                      <option>Muhammad Reza</option>
+                      <option>Muhammad Rivaldi</option>
+                      <option>Musriyanto</option>
+                      <option>Niko Nirwana</option>
+                      <option>Nofrie Firmansyah</option>
+                      <option>Nopi Maulana</option>
+                      <option>Nurhidayattullah</option>
+                      <option>Nur Fathonah</option>
+                      <option>Oki Wirahandi</option>
+                      <option>Pahrudin</option>
+                      <option>Piko Dela Pratama</option>
+                      <option>Primulyadi</option>
+                      <option>Priyantoro</option>
+                      <option>Purwadi</option>
+                      <option>Putra maulana</option>
+                      <option>R Agus cik</option>
+                      <option>Rahmadani</option>
+                      <option>Rahmat Syukur Pratama</option>
+                      <option>Ramli Situmorang</option>
+                      <option>Ravi Anggara</option>
+                      <option>Rendi Gustiawan</option>
+                      <option>Rendi Setirianto</option>
+                      <option>Restu Satrio</option>
+                      <option>Reza Kurniadi</option>
+                      <option>Riko Fristian</option>
+                      <option>Riko Permana</option>
+                      <option>Rio</option>
+                      <option>Rizkho Fajar Mulyawan</option>
+                      <option>Rudi Heriadi</option>
+                      <option>Rudi Winarno</option>
+                      <option>Ruli Edimulya</option>
+                      <option>Said Ahmad Taufik</option>
+                      <option>Sandro Hanspramana</option>
+                      <option>Satri Maulana</option>
+                      <option>Satria Ariansyah</option>
+                      <option>Satria Pratama</option>
+                      <option>Setiawan</option>
+                      <option>Sigit Wibowo</option>
+                      <option>Sunarto</option>
+                      <option>Suryadi</option>
+                      <option>Sutrisno</option>
+                      <option>Suyadi</option>
+                      <option>Syafarudin</option>
+                      <option>Taufik Hidayat</option>
+                      <option>Teguh Rahmat</option>
+                      <option>Thomas Oka</option>
+                      <option>Tridarsak</option>
+                      <option>Trisnanto</option>
+                      <option>Trisno Sumadi</option>
+                      <option>Usman Deva</option>
+                      <option>Wagiono</option>
+                      <option>Wahyu ilham</option>
+                      <option>Wahyudi Saputra</option>
+                      <option>Wilfridus Krisna Priadika</option>
+                      <option>windy (SW-01)</option>
+                      <option>Yopi Delvira</option>
+                      <option>Yuda Priyatna</option>
+                      <option>Yudi Sunandi</option>
+                      <option>Yuligus</option>
+                      <option>Zulkifli</option>
+                      <option>GS Fasum</option>
+                      <option>Yudis Pramana</option>
+                      <option>Driver Bantuan Antar unit</option>
+                      <option>Driver Bantuan Antar unit SKK</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>KRP-Nopol:</label>
+                    <select name="KRP-Nopol" required>
+                      <option value="">-- Pilih KRP-Nopol --</option>
+                      <option>JBI-01 BH 1216 YV </option>
+                      <option>JBI-02 BH 1127 YV </option>
+                      <option>JBI-03 BH 1126 YV</option>
+                      <option>JBI-04 BH 1125 YV</option>
+                      <option>JBI-05 BH 8578 NA</option>
+                      <option>JBI-06 BH 8589 NA</option>
+                      <option>JBI-07 BH 8582 NA</option>
+                      <option>JBI-08 BH 8629 NA</option>
+                      <option>JBI-09 BH 8610 NA</option>
+                      <option>JBI-10 BH 8587 NA</option>
+                      <option>JBI-11 BH 8583 NA</option>
+                      <option>JBI-12 BH 8632 NA</option>
+                      <option>JBI-13 BH 8602 NA</option>
+                      <option>JBI-14 BH 8590 NA</option>
+                      <option>JBI-15 BH 8577 NA</option>
+                      <option>JBI-16 BH 8566 NA</option>
+                      <option>JBI-17 BH 8634 NA</option>
+                      <option>JBI-18 BH 8607 NA</option>
+                      <option>JBI-19 BH 8603 NA</option>
+                      <option>JBI-20 BH 8618 NA</option>
+                      <option>JBI-21 BH 8621 NA</option>
+                      <option>JBI-22 BH 8619 NA</option>
+                      <option>JBI-23 BH 8627 NA</option>
+                      <option>JBI-24 BH 8620 NA</option>
+                      <option>JBI-25 BH 8579 NA</option>
+                      <option>JBI-26 BH 8576 NA</option>
+                      <option>JBI-27 BH 8586 NA</option>
+                      <option>JBI-28 BH 8574 NA</option>
+                      <option>JBI-29 BH 8622 NA</option>
+                      <option>JBI-30 BH 8605 NA</option>
+                      <option>JBI-31 BH 8612 NA</option>
+                      <option>JBI-32 BH 8615 NA</option>
+                      <option>JBI-33 BH 8606 NA</option>
+                      <option>JBI-34 BH 8613 NA</option>
+                      <option>JBI-35 BH 8604 NA</option>
+                      <option>JBI-36 BH 8611 NA</option>
+                      <option>JBI-37 BH 8630 NA</option>
+                      <option>JBI-38 BH 8614 NA</option>
+                      <option>JBI-39 BH 8570 NA</option>
+                      <option>JBI-40 BH 8567 NA</option>
+                      <option>JBI-41 BH 8626 NA</option>
+                      <option>JBI-42 BH 8571 NA</option>
+                      <option>JBI-43 BH 8568 NA</option>
+                      <option>JBI-44 BH 8617 NA</option>
+                      <option>JBI-45 BH 8633 NA</option>
+                      <option>JBI-46 BH 8628 NA</option>
+                      <option>JBI-47 BH 8635 NA</option>
+                      <option>JBI-48 BH 8625 NA</option>
+                      <option>JBI-49 BH 8608 NA</option>
+                      <option>JBI-50 BH 8623 NA</option>
+                      <option>JBI-51 BH 8609 NA</option>
+                      <option>JBI-52 BH 8565 NA</option>
+                      <option>JBI-53 BH 8581 NA</option>
+                      <option>JBI-54 BH 8575 NA</option>
+                      <option>JBI-55 BH 8564 NA</option>
+                      <option>JBI-56 BH 8580 NA</option>
+                      <option>JBI-57 BH 8573 NA</option>
+                      <option>JBI-58 BH 8569 NA</option>
+                      <option>JBI-59 BH 8624 NA</option>
+                      <option>JBI-60 BH 8616 NA</option>
+                      <option>JBI-61 BH 8584 NA</option>
+                      <option>JBI-62 BH 8631 NA</option>
+                      <option>JBI-63 BH 8592 NA</option>
+                      <option>JBI-64 BH 8572 NA</option>
+                      <option>PHR1-01 BH 1294 YR </option>
+                      <option>PHR1-02 BH 1290 YR </option>
+                      <option>PHR1-03 BH 1292 YR</option>
+                      <option>PHR1-04 BH 1289 YR </option>
+                      <option>PHR1-05 BH 1291 YR </option>
+                      <option>PHR1-06 BH 1293 YR </option>
+                      <option>PHR1-07 BH 1275 YR </option>
+                      <option>PHR1-08 BH 1274 YR </option>
+                      <option>PHR1-09 BH 1270 YR </option>
+                      <option>PHR1-10 BH 1269 YR </option>
+                      <option>PHR1-11 BH 1273 YR </option>
+                      <option>PHR1-12 BH 1277 YR </option>
+                      <option>PHR1-13 BH 1278 YR </option>
+                      <option>PHR1-14 BH 1279 YR </option>
+                      <option>PHR1-15 BH 1272 YR </option>
+                      <option>PHR1-16 BH 1276 YR </option>
+                      <option>PHR1-17 BH 1271 YR </option>
+                      <option>PHR1-18 BH 1860 YQ </option>
+                      <option>PHR1-19 BH 8706 MZ </option>
+                      <option>PHR1-20 BH 8708 MZ </option>
+                      <option>PHR1-21 BH 8707 MZ </option>
+                      <option>PHR1-22 BH 7419 AI </option>
+                      <option>PHR1-23 BH 7420 AI </option>
+                      <option>PHR1-24 BH 9176 AE </option>
+                      <option>PHR1-25 BH 9175 AE </option>
+                      <option>PHR1-26 BH 9174 AE </option>
+                      <option>PHR1-27 BH 1393 YT </option>
+                      <option>PHR1-28 BH 1392 YT </option>
+                      <option>PSU-11 BK 1076 PZ </option>
+                      <option>SW-01 Phanter</option>
+                      <option>GS-B 9807 SBM</option>
+                      <option>FASUM-BH 8239 KO</option>
+                      <option>B 9385 SBN (Spare DM-01)</option>
+                      <option>BG 1841 BP (Spare DM-02)</option>
+                      <option>BG 8332 BL (Spare DM-03)</option>
+                      <option>BH 1813 YW (Spare DM-04)</option>
+                      <option>F 7213 UA Spare Hiace</option>
+                      <option>Supra X (Motor)</option>
+                      <option>B.A.U-Jamer 1</option>
+                      <option>B.A.U-Jamer 2</option>
+                      <option>B.A.U-Jamer 3</option>
+                      <option>B.A.U-Jamer 4</option>
+                      <option>B.A.U-Ramba 1</option>
+                      <option>B.A.U-Ramba 2</option>
+                      <option>B.A.U-Ramba 3</option>
+                      <option>B.A.U-Ramba 4</option>
+                      <option>B.A.U-Prabumulih 1</option>
+                      <option>B.A.U-Prabumulih 2</option>
+                      <option>B.A.U-Prabumulih 3</option>
+                      <option>B.A.U-Prabumulih 4</option>
+                      <option>B.A.U-Pendopo 1</option>
+                      <option>B.A.U-Pendopo 2</option>
+                      <option>B.A.U-Pendopo 3</option>
+                      <option>B.A.U-Pendopo 4</option>
+                      <option>B.A.U-Pangsu 1</option>
+                      <option>B.A.U-Pangsu 2</option>
+                      <option>B.A.U-Pangsu 3</option>
+                      <option>B.A.U-Pangsu 4</option>
+                      <option>B.A.U-Lirik 1</option>
+                      <option>B.A.U-Lirik 2</option>
+                      <option>B.A.U-Lirik 3</option>
+                      <option>B.A.U-Lirik 4</option>
+                      <option>B.A.U-Limau 1</option>
+                      <option>B.A.U-Limau 2</option>
+                      <option>B.A.U-Limau 3</option>
+                      <option>B.A.U-Limau 4</option>
+                      <option>B.A.U-Adera 1</option>
+                      <option>B.A.U-Adera 2</option>
+                      <option>B.A.U-Adera 3</option>
+                      <option>B.A.U-Adera 4</option>
+                      <option>B.A.U-SKK</option>
+                      <option>Mesin Rumput & chaiNsaw Gudang</option>
+
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>KM awal:</label>
+                    <input type="number" id="kmAwal" name="KM awal">
+                  </div>
+                </div>
+
+                <div class="form-column">
+                  <div class="form-group">
+                    <label>KM akhir:</label>
+                    <input type="number" id="kmAkhir" name="KM akhir">
+                  </div>
+                  <div class="form-group">
+                    <label>Real perjalanan:</label>
+                    <input type="number" id="realPerjalanan" name="Real perjalanan" readonly>
+                  </div>
+                  <div class="form-group">
+                    <label>Rasio BBM (L):</label>
+                    <input type="number" id="rasioBBM" name="Rasio BBM (L)" readonly>
+                  </div>
+                  <div class="form-group">
+                    <label>QTY (L):</label>
+                    <input type="number" name="QTY (L)">
+                  </div>
+                  <div class="form-group">
+                    <label for="createReservation">Create Reservation:</label>
+                    <input type="text" id="createReservation" name="Create reservation" value="derihanggar86" />
+                  </div>
+                  <div class="form-group">
+                    <label>Rasio BBM terinput:</label>
+                    <input type="number" name="Rasio BBM terinput">
+                  </div>
+                  <div class="form-group">
+                    <label>Tempat Pengisian:</label>
+                    <select name="Tempat Pengisian" required>
+                      <option value="">Tempat Pengisian </option>
+                      <option>SPBI-KAS</option>
+                      <option>SPBI-KTT</option>
+                      <option>SPBI-Tempino</option>
+                      <option>SPBI-Bajubang</option>
+                      <option>SPBU-Umum</option>
+                    </select>
+                  </div>
+
+                </div>
+              </form>
+
+              <!-- FOTO WRAPPER TETAP DI SINI -->
+              <div class="foto-wrapper">
+
+                <!-- FOTO KM -->
+                <div class="form-group foto-km">
+                  <label>📷 Upload / Paste Foto KM (saat Submit):</label>
+
+                  <input type="file" id="submitPhotoKM" accept="image/*">
+
+                  <input type="text" id="linkPhotoKM" placeholder="Link foto KM (Drive atau lainnya)" style="margin-top:8px;">
+
+                  <small style="color:gray;">
+                    Upload file / paste link / klik area ini lalu Ctrl+V
+                  </small>
+
+                  <div id="previewKMContainer" style="display:none;margin-top:10px;">
+                    <img id="previewKM" style="max-width:120px;border-radius:8px;">
+                  </div>
+                </div>
+
+                <!-- FOTO BUKTI -->
+                <div class="form-group foto-bukti">
+                  <label>📷 Upload / Paste Foto Bukti (saat Update):</label>
+
+                  <input type="file" id="updatePhotoBukti" accept="image/*">
+
+                  <input type="text" id="linkPhotoBukti" placeholder="Link foto Bukti (Drive atau lainnya)" style="margin-top:8px;">
+
+                  <small style="color:gray;">
+                    Upload file / paste link / klik area ini lalu Ctrl+V
+                  </small>
+
+                  <div id="previewBuktiContainer" style="display:none;margin-top:10px;">
+                    <img id="previewBukti" style="max-width:120px;border-radius:8px;">
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- TOMBOL AKSI TETAP DI SINI -->
+              <div class="submit-container">
+                <!-- KUNCI PERBAIKAN: Tambahan atribut form="myForm" agar terhubung ke tag form di atas -->
+                <button type="submit" id="submitBtn" form="myForm">Submit</button>
+                <button type="button" id="editBtn">Edit</button>
+                <button type="button" id="updateBtn">Update</button>
+              </div>
+              <p id="status"></p>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==========================================
+     FRAME KANAN
+========================================== -->
+
+      <div class="frame-right">
+
+        <div class="right-frame-content">
+
+          <!-- PANEL ATAS: BIODATA DRIVER -->
+          <div class="right-info-card driver-card">
+
+            <div class="right-card-title">
+              <span></span> IDENTITAS DRIVER
+            </div>
+
+            <div class="right-card-body">
+
+              <div class="right-photo-box">
+                <img id="driverPhoto" src="" alt="Foto Driver" onerror="this.style.display='none'">
+                <div class="photo-placeholder">
+                  FOTO DRIVER
+                </div>
+              </div>
+
+              <div class="right-biodata">
+                <div class="info-heading">BIODATA DRIVER</div>
+
+                <div class="info-item">
+                  <span>Nama Driver</span>
+                  <strong id="driverName">-</strong>
+                </div>
+
+                <div class="info-item">
+                  <span>Departement</span>
+                  <strong id="driverBadge">-</strong>
+                </div>
+
+                <div class="info-item">
+                  <span>lokasi</span>
+                  <strong id="driverFunction">-</strong>
+                </div>
+
+                <div class="info-item">
+                  <span>Scedul</span>
+                  <strong id="driverStatus">-</strong>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- PANEL BAWAH: IDENTITAS KENDARAAN -->
+          <div class="right-info-card vehicle-card">
+
+            <div class="right-card-title">
+              IDENTITAS KENDARAAN
+            </div>
+
+            <div class="vehicle-photo-box">
+              <img id="vehiclePhoto" src="" alt="Foto Kendaraan" onerror="this.style.display='none'">
+
+              <div class="photo-placeholder">
+                FOTO KENDARAAN
+              </div>
+            </div>
+
+            <div class="vehicle-data">
+
+              <div class="info-heading">
+                DATA IDENTITAS KENDARAAN
+              </div>
+
+              <div class="vehicle-data-grid">
+
+                <div class="info-item">
+                  <span>Fleet Code</span>
+                  <strong id="vehicleNumber">-</strong>
+                </div>
+
+                <div class="info-item">
+                  <span>Jenis Kendaraan</span>
+                  <strong id="vehiclePlate">-</strong>
+                </div>
+
+                <div class="info-item">
+                  <span>Kapasitas Tanki BBM</span>
+                  <strong id="vehicleType">-</strong>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <!-- /.right-frame-content -->
+
+      </div>
+      <!-- /.frame-right -->
+
+    </div>
+    <!-- /.dashboard-wrapper -->
+
+    <!-- ==========================================
+         SLIDE PANEL ANALISA PENGISIAN BBM DRIVER
+         (DIPINDAH KE LUAR WRAPPER 3D AGAR TOMBOL TETAP DI KANAN)
+    ========================================== -->
+
+    <div id="bbmAnalysisDrawer" class="bbm-analysis-drawer">
+
+      <!-- TOMBOL SLIDE -->
+      <button type="button" id="bbmAnalysisToggle" class="bbm-analysis-toggle" onclick="toggleBBMAnalysis()" aria-expanded="false" aria-controls="bbmAnalysisContent" title="Buka Analisa Pengisian BBM">
+
+        <span class="slide-arrow">◀</span>
+
+      </button>
+
+      <!-- KONTEN PANEL -->
+      <div class="bbm-analysis-content" id="bbmAnalysisContent">
+
+        <!-- HEADER ANALISA -->
+        <div class="bbm-analysis-header">
+
+          <h2>ANALISA PENGISIAN BBM DRIVER</h2>
+
+          <span class="analysis-header-subtitle">
+            FUEL EFFICIENCY MONITORING SYSTEM
+          </span>
+
+        </div>
+
+        <div class="bbm-analysis-body">
+
+          <!-- INFORMASI -->
+          <div class="analysis-welcome">
+
+            <h3>ANALISA PENGISIAN BBM</h3>
+
+            <p>
+              Monitoring dan evaluasi konsumsi BBM kendaraan
+              berdasarkan data perjalanan dan pengisian BBM.
+            </p>
+
+          </div>
+
+          <!-- KPI ANALISA -->
+          <div class="analysis-kpi-grid">
+
+            <div class="analysis-kpi">
+              <span>Total Pengisian</span>
+              <strong id="analysisTotalPengisian">0</strong>
+            </div>
+
+            <div class="analysis-kpi">
+              <span>Total BBM (Liter)</span>
+              <strong id="analysisTotalBBM">0</strong>
+            </div>
+
+            <div class="analysis-kpi">
+              <span>Total Perjalanan (KM)</span>
+              <strong id="analysisTotalKM">0</strong>
+            </div>
+
+            <div class="analysis-kpi">
+              <span>Rata-rata Rasio BBM</span>
+              <strong id="analysisRasioBBM">0</strong>
+            </div>
+
+          </div>
+
+          <!-- GRAFIK ANALISA -->
+          <div class="analysis-chart-box">
+
+            <h3>GRAFIK ANALISA PENGISIAN BBM</h3>
+
+            <div id="analysisChartContainer">
+              <p>Grafik analisa akan ditampilkan di sini.</p>
+            </div>
+
+          </div>
+
+          <!-- TABEL ANALISA -->
+          <div class="analysis-table-box">
+
+            <h3>DETAIL ANALISA PENGISIAN DRIVER</h3>
+
+            <div class="analysis-table-scroll">
+
+              <table id="analysisDriverTable">
+
+                <thead>
+                  <tr>
+                    <th>Photo Driver</th>
+                    <th>Date</th>
+                    <th>Driver</th>
+                    <th>KRP-Nopol</th>
+                    <th>KM awal</th>
+                    <th>KM akhir</th>
+                    <th>Real perjalanan</th>
+                    <th>QTY (L)</th>
+                    <th>Rasio BBM terinput</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr>
+                    <td colspan="9">
+                      Menunggu data analisa...
+                    </td>
+                  </tr>
+                </tbody>
+
+              </table>
+
+            </div>
+          </div>
+
+        </div>
+        <!-- /.bbm-analysis-body -->
+
+      </div>
+      <!-- /.bbm-analysis-content -->
+
+    </div>
+    <!-- /.bbm-analysis-drawer -->
+
+    <!-- ==========================================
+     PANEL NOTIFIKASI
+========================================== -->
+
+    <div id="messagePanel" class="message-panel hidden">
+
+      <h3>Data Belum Diperbarui</h3>
+
+      <ul id="messageList">
+        <!-- Isi ini akan di-generate oleh JS -->
+      </ul>
+
+    </div>
+
+    <div id="loading" style="display:none;" class="loading-overlay">
+      Loading...
+    </div>
+    <footer>
+      &copy; 2025 (EMD)GS.Dispatcher@djambi. All rights reserved.
+    </footer>
+  </div>
+  <!-- /.app-wrapper -->
+</body>
+
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
