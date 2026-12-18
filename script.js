@@ -17,8 +17,36 @@ window.__REALTIME_LOADED__ = true;
 const scriptURL =
   "https://script.google.com/macros/s/AKfycbwjtytxeYgaHbdowGoX7FpgBHheFt5jM-jP5N71CUdFgK74PoY68gepkZQx2rvHnRiNUw/exec";
 
+const API_UPLOAD_PHOTO_BBM =
+  "https://script.google.com/macros/s/AKfycbxos5m-urCokOpHRVdwaWtYie5EDklQmbY_2rQ9-jXrtAg7geK3eF60sB2XBrfDVQoMHg/exec";
+
 const LOGIN_API_URL = scriptURL;
 const BIODATA_API_URL = scriptURL;
+
+/* =================================================
+   FORMAT WAKTU INDONESIA BARAT (WIB)
+================================================= */
+
+function getWIBTimestamp() {
+  const now = new Date(Date.now() + 7 * 60 * 60 * 1000);
+
+  return now.toISOString().slice(0, 19).replace("T", " ");
+}
+
+/* ===============================
+   SUPABASE CLIENT
+================================ */
+
+const SUPABASE_URL = "https://nwtwluzbgsjdobjywest.supabase.co";
+
+const SUPABASE_ANON_KEY = "sb_publishable_Xtwe8a9UKmcNNTfZin1-rw_eSU39rEY";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+console.log("Supabase Client aktif:", !!supabaseClient);
 
 /* ===============================
    GLOBAL STATE
@@ -29,7 +57,9 @@ var lastChecksum = "";
 var noteTargetEmail = null;
 var lastNoteText = "";
 var loggedUser = localStorage.getItem("loggedUser") || null;
-var editRowIndex = null;
+// STATE EDIT TRANSAKSI SUPABASE
+var editSupabaseId = null;
+var editSupabaseData = null;
 var unupdatedDataList = [];
 var databaseBiodata = [];
 
@@ -47,7 +77,10 @@ var updatedPhotoLink = "";
 ================================================= */
 function resetUIBlocker() {
   const loader = document.getElementById("loader");
-  if (loader) { loader.style.display = "none"; loader.style.pointerEvents = "none"; }
+  if (loader) {
+    loader.style.display = "none";
+    loader.style.pointerEvents = "none";
+  }
 
   const logoutLoader = document.getElementById("logoutLoader");
   if (logoutLoader) {
@@ -58,14 +91,16 @@ function resetUIBlocker() {
   document.body.style.pointerEvents = "auto";
   document.body.style.overflow = "auto";
 
-  [".sidebar", "#sidebar", ".main", ".frame-left", ".center-column"].forEach((sel) => {
-    const el = document.querySelector(sel);
-    if (el) {
-      el.style.opacity = "1";
-      el.style.pointerEvents = "auto";
-      el.style.filter = "none";
+  [".sidebar", "#sidebar", ".main", ".frame-left", ".center-column"].forEach(
+    (sel) => {
+      const el = document.querySelector(sel);
+      if (el) {
+        el.style.opacity = "1";
+        el.style.pointerEvents = "auto";
+        el.style.filter = "none";
+      }
     }
-  });
+  );
 }
 
 /* =================================================
@@ -113,31 +148,43 @@ function renderOnlineUsers(users = []) {
     return;
   }
 
-  container.innerHTML = users.map((u) => {
-    const noteRaw = u.note || u.pesan || u.message || u.status || "";
-    const note = noteRaw.trim();
-    const hasNote = note !== "";
-    const isOwner = u.email === loggedUser;
-    const safeNote = encodeURIComponent(note);
-    const safeName = (u.nama || "-").replace(/'/g, "\\'");
-    const safeEmail = (u.email || "").replace(/'/g, "\\'");
+  container.innerHTML = users
+    .map((u) => {
+      const noteRaw = u.note || u.pesan || u.message || u.status || "";
+      const note = noteRaw.trim();
+      const hasNote = note !== "";
+      const isOwner = u.email === loggedUser;
+      const safeNote = encodeURIComponent(note);
+      const safeName = (u.nama || "-").replace(/'/g, "\\'");
+      const safeEmail = (u.email || "").replace(/'/g, "\\'");
 
-    return `
+      return `
       <div class="user-online"
-        ${isOwner ? `onclick="openNote('${safeEmail}','${safeName}','${safeEmail}',decodeURIComponent('${safeNote}'))"` : ""}
-        style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;cursor:${isOwner ? "pointer" : "default"};opacity:${isOwner ? "1" : "0.9"};">
-        <img src="${u.foto || 'default.png'}"
+        ${
+          isOwner
+            ? `onclick="openNote('${safeEmail}','${safeName}','${safeEmail}',decodeURIComponent('${safeNote}'))"`
+            : ""
+        }
+        style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;cursor:${
+          isOwner ? "pointer" : "default"
+        };opacity:${isOwner ? "1" : "0.9"};">
+        <img src="${u.foto || "default.png"}"
              onerror="this.src='default.png'"
              style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0;">
         <div style="line-height:1.3;max-width:200px;">
-          <div style="font-size:13px;font-weight:600;color:#fff;">${u.nama || "-"}</div>
-          ${hasNote
-            ? `<div style="font-size:12.5px;line-height:1.4;background:#f1f1f1;padding:8px 10px;border-radius:10px;margin-top:6px;color:#333;word-break:break-word;">💬 ${note}</div>`
-            : `<div style="font-size:11px;color:#4caf50;margin-top:4px;">🟢 online</div>`}
+          <div style="font-size:13px;font-weight:600;color:#fff;">${
+            u.nama || "-"
+          }</div>
+          ${
+            hasNote
+              ? `<div style="font-size:12.5px;line-height:1.4;background:#f1f1f1;padding:8px 10px;border-radius:10px;margin-top:6px;color:#333;word-break:break-word;">💬 ${note}</div>`
+              : `<div style="font-size:11px;color:#4caf50;margin-top:4px;">🟢 online</div>`
+          }
         </div>
       </div>
     `;
-  }).join("");
+    })
+    .join("");
 }
 
 /* =================================================
@@ -178,7 +225,10 @@ function sendNote() {
   })
     .then((res) => res.json())
     .then((r) => {
-      if (!r.success) { alert(r.message || "Gagal mengirim pesan"); return; }
+      if (!r.success) {
+        alert(r.message || "Gagal mengirim pesan");
+        return;
+      }
       cancelNote();
     })
     .catch((e) => alert("Error: " + e.message));
@@ -206,7 +256,10 @@ function deleteNote() {
   })
     .then((res) => res.json())
     .then((r) => {
-      if (!r.success) { alert(r.message); return; }
+      if (!r.success) {
+        alert(r.message);
+        return;
+      }
       cancelNote();
     })
     .catch((e) => alert("Error: " + e.message));
@@ -242,7 +295,8 @@ function showDashboard(user) {
     document.getElementById("userPhoto") ||
     document.querySelector(".user-info img");
   if (userImg) {
-    userImg.src = user.foto || "https://cdn-icons-png.flaticon.com/512/149/149071.png";
+    userImg.src =
+      user.foto || "https://cdn-icons-png.flaticon.com/512/149/149071.png";
   }
 
   resetUIBlocker();
@@ -253,10 +307,10 @@ function showDashboard(user) {
 }
 
 /* =================================================
-   PROSES LOGIN (FIXED - HANDLE 404)
+   PROSES LOGIN - SUPABASE AUTH
 ================================================= */
 async function prosesLogin(event) {
-  if (event && event.preventDefault) event.preventDefault();
+  if (event) event.preventDefault();
 
   const emailInput = document.getElementById("loginEmail");
   const passwordInput = document.getElementById("loginPassword");
@@ -264,174 +318,233 @@ async function prosesLogin(event) {
   const loginBtn = document.getElementById("loginBtn");
   const loginBtnText = document.getElementById("loginBtnText");
 
-  const email = emailInput ? emailInput.value.trim() : "";
-  const password = passwordInput ? passwordInput.value.trim() : "";
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
 
   if (errorBox) errorBox.textContent = "";
 
   if (!email || !password) {
-    if (errorBox) errorBox.textContent = "Email dan password wajib diisi.";
+    if (errorBox) {
+      errorBox.textContent = "Email dan password wajib diisi.";
+    }
     return;
   }
 
   if (loginBtn) loginBtn.disabled = true;
-  if (loginBtnText) loginBtnText.textContent = "MEMERIKSA LOGIN...";
+  if (loginBtnText) {
+    loginBtnText.textContent = "MEMERIKSA LOGIN...";
+  }
 
   try {
-    const response = await fetch(LOGIN_API_URL, {
-      method: "POST",
-      body: new URLSearchParams({
-        action: "login",
+    // 1. Pastikan Supabase Client tersedia
+    if (
+      typeof supabaseClient === "undefined" ||
+      !supabaseClient.auth ||
+      typeof supabaseClient.from !== "function"
+    ) {
+      throw new Error(
+        "Supabase Client belum siap. Periksa konfigurasi Supabase."
+      );
+    }
+
+    // 2. Verifikasi akun melalui Supabase Auth
+    const { data: authData, error: authError } =
+      await supabaseClient.auth.signInWithPassword({
         email: email,
         password: password
-      })
-    });
+      });
 
-    if (response.status === 404) {
-      throw new Error("URL Google Apps Script tidak ditemukan (404). Periksa ulang URL deployment.");
-    }
-    if (!response.ok) {
-      throw new Error("Server error: HTTP " + response.status);
-    }
+    if (authError) throw authError;
 
-    const text = await response.text();
-    let result;
-    try {
-      result = JSON.parse(text);
-    } catch (e) {
-      console.error("Respon bukan JSON:", text.substring(0, 300));
-      throw new Error("Respon server tidak valid. Cek Apps Script.");
-    }
+    // 3. Ambil profil berdasarkan ID Auth
+    const { data: profile, error: profileError } = await supabaseClient
+      .from("profiles")
+      .select("*")
+      .eq("id", authData.user.id)
+      .single();
 
-    console.log("LOGIN RESPONSE:", result);
+    if (profileError) {
+      await supabaseClient.auth.signOut();
 
-    if (!result.success || !result.user) {
-      throw new Error(result.message || "Email atau password salah.");
+      throw new Error(
+        "Profil pengguna tidak ditemukan: " + profileError.message
+      );
     }
 
-    showDashboard(result.user);
-    if (passwordInput) passwordInput.value = "";
+    // 4. Siapkan data pengguna
+    const user = {
+      email: authData.user.email,
+      nama: profile.nama || authData.user.email.split("@")[0],
+      foto: profile.foto || "",
+      role: profile.role || "user"
+    };
 
+    // 5. Buka dashboard
+    showDashboard(user);
+
+    // 6. Jalankan animasi buka dashboard
+    setTimeout(() => {
+      const loginPage = document.getElementById("loginPage");
+      const wrapper = document.getElementById("dashboardWrapper");
+
+      if (loginPage) {
+        loginPage.classList.add("hidden");
+      }
+
+      if (wrapper) {
+        prepareBookClosing();
+
+        wrapper.classList.add("closed");
+
+        void wrapper.offsetWidth;
+
+        setTimeout(() => {
+          wrapper.classList.remove("closed");
+        }, 100);
+      }
+    }, 500);
+
+    // 7. Kosongkan password
+    if (passwordInput) {
+      passwordInput.value = "";
+    }
   } catch (error) {
-    console.error("Login error:", error);
-    if (errorBox) errorBox.textContent = error.message || "Login gagal.";
+    console.error("Login Supabase error detail:", error);
+    console.error("Nama error:", error?.name);
+    console.error("Pesan error:", error?.message);
+    console.error("Stack error:", error?.stack);
+
+    if (errorBox) {
+      errorBox.textContent =
+        error?.message || "Terjadi kesalahan saat login Supabase.";
+    }
   } finally {
     if (loginBtn) loginBtn.disabled = false;
-    if (loginBtnText) loginBtnText.textContent = "LOGIN DASHBOARD";
+
+    if (loginBtnText) {
+      loginBtnText.textContent = "LOGIN DASHBOARD";
+    }
   }
 }
 
-
-
 /* =================================================
-   1. CEK STATUS SAAT HALAMAN DIMUAT
+   CEK SESSION SUPABASE SAAT HALAMAN DIMUAT
 ================================================= */
 
-document.addEventListener("DOMContentLoaded", () => {
-
+document.addEventListener("DOMContentLoaded", async () => {
   const wrapper = document.getElementById("dashboardWrapper");
   const loginPage = document.getElementById("loginPage");
 
-  const isLoggedIn =
-    localStorage.getItem("loggedUser") ||
-    localStorage.getItem("reservationName");
-
-  if (isLoggedIn) {
-
-    if (loginPage) loginPage.classList.add("hidden");
-
-    if (wrapper) {
-      wrapper.classList.remove("closed");
+  try {
+    // 1. Pastikan Supabase Client tersedia
+    if (
+      typeof supabaseClient === "undefined" ||
+      !supabaseClient.auth ||
+      typeof supabaseClient.from !== "function"
+    ) {
+      throw new Error("Supabase Client belum siap.");
     }
 
-  } else {
+    // 2. Periksa session login
+    const { data, error } = await supabaseClient.auth.getSession();
 
-    if (loginPage) loginPage.classList.remove("hidden");
+    if (error) throw error;
+
+    const session = data.session;
+
+    if (session) {
+      console.log("SESSION USER ID:", session.user.id);
+      console.log("SESSION EMAIL:", session.user.email);
+
+      // 3. Ambil profil berdasarkan ID Auth
+      const { data: profile, error: profileError } = await supabaseClient
+        .from("profiles")
+        .select("*")
+        .eq("id", session.user.id)
+        .single();
+
+      // 4. Tampilkan hasil pemeriksaan
+      console.log("SESSION PROFILE DATA:", profile);
+      console.log("SESSION PROFILE ERROR:", profileError);
+
+      if (profileError) {
+        throw new Error(
+          "Gagal mengambil profil pengguna: " + profileError.message
+        );
+      }
+
+      if (!profile) {
+        throw new Error("Profil pengguna tidak ditemukan.");
+      }
+
+      // 5. Siapkan data pengguna
+      const user = {
+        email: session.user.email,
+        nama: profile.nama || session.user.email.split("@")[0],
+        foto: profile.foto || "",
+        role: profile.role || "user"
+      };
+
+      // 6. Buka dashboard
+      showDashboard(user);
+
+      if (wrapper) {
+        wrapper.classList.remove("closed");
+      }
+
+      if (loginPage) {
+        loginPage.classList.add("hidden");
+      }
+    } else {
+      // 7. Jika belum login, tampilkan halaman login
+      if (loginPage) {
+        loginPage.classList.remove("hidden");
+      }
+
+      if (wrapper) {
+        wrapper.classList.add("closed");
+      }
+    }
+  } catch (error) {
+    console.error("Pemeriksaan session gagal:", error);
+    console.error("Nama error:", error?.name);
+    console.error("Pesan error:", error?.message);
+
+    // 8. Hapus session jika pemeriksaan gagal
+    try {
+      await supabaseClient.auth.signOut();
+    } catch (signOutError) {
+      console.error("Gagal menghapus session:", signOutError);
+    }
+
+    if (loginPage) {
+      loginPage.classList.remove("hidden");
+    }
 
     if (wrapper) {
       wrapper.classList.add("closed");
     }
-
   }
-
 });
 
-
 /* =================================================
-   2. PROSES LOGIN - BUKA BUKU 3 DETIK
+   ANIMASI BUKA DASHBOARD
 ================================================= */
+function prepareBookClosing() {
+  const wrapper = document.getElementById("dashboardWrapper");
+  const left = wrapper?.querySelector(".frame-left");
+  const right = wrapper?.querySelector(".frame-right");
 
-const loginForm = document.getElementById("loginForm");
+  if (!wrapper) return;
 
-if (loginForm) {
-
-  loginForm.addEventListener("submit", function(e) {
-
-    e.preventDefault();
-
-    const email = document.getElementById("loginEmail").value;
-    const password = document.getElementById("loginPassword").value;
-
-    if (!email || !password) {
-
-      document.getElementById("loginError").innerText =
-        "Email dan Password wajib diisi!";
-
-      return;
-    }
-
-    const loginBtn = document.getElementById("loginBtn");
-    const loginBtnText = document.getElementById("loginBtnText");
-
-    if (loginBtn) loginBtn.disabled = true;
-
-    if (loginBtnText) {
-      loginBtnText.innerText = "MEMPROSES...";
-    }
-
-    setTimeout(() => {
-
-      const loginPage = document.getElementById("loginPage");
-      const wrapper = document.getElementById("dashboardWrapper");
-
-      if (loginPage) loginPage.classList.add("hidden");
-
-      if (wrapper) {
-
-        // Tutup terlebih dahulu
-        wrapper.classList.add("closed");
-
-        // Paksa browser membaca posisi awal
-        void wrapper.offsetWidth;
-
-        // Buka buku setelah frame siap
-        setTimeout(() => {
-
-          wrapper.classList.remove("closed");
-
-        }, 100);
-
-      }
-
-      if (loginBtn) loginBtn.disabled = false;
-
-      if (loginBtnText) {
-        loginBtnText.innerText = "LOGIN DASHBOARD";
-      }
-
-    }, 500);
-
-  });
-
+  // Menghitung skala frame kiri dan kanan
+  // Tambahkan perhitungan skala frame di sini
 }
-
-
 /* =====================================================
    HITUNG SKALA PENUTUP BUKU OTOMATIS
 ===================================================== */
 
 function prepareBookClosing() {
-
   const wrapper = document.getElementById("dashboardWrapper");
   const left = wrapper?.querySelector(".frame-left");
   const right = wrapper?.querySelector(".frame-right");
@@ -448,15 +561,9 @@ function prepareBookClosing() {
   const leftScale = halfWidth / leftWidth;
   const rightScale = halfWidth / rightWidth;
 
-  wrapper.style.setProperty(
-    "--close-left-scale",
-    leftScale
-  );
+  wrapper.style.setProperty("--close-left-scale", leftScale);
 
-  wrapper.style.setProperty(
-    "--close-right-scale",
-    rightScale
-  );
+  wrapper.style.setProperty("--close-right-scale", rightScale);
 }
 
 // Hitung saat halaman dimuat
@@ -464,7 +571,6 @@ window.addEventListener("load", prepareBookClosing);
 
 // Hitung ulang saat ukuran layar berubah
 window.addEventListener("resize", prepareBookClosing);
-
 
 /* =================================================
    3. PROSES LOGOUT
@@ -474,7 +580,6 @@ window.addEventListener("resize", prepareBookClosing);
 let isLoggingOut = false;
 
 function logout() {
-
   if (isLoggingOut) return;
 
   if (!confirm("Apakah Anda yakin ingin keluar?")) return;
@@ -483,7 +588,6 @@ function logout() {
 
   // BUAT CSS LOADING
   if (!document.getElementById("logoutLoadingStyle")) {
-
     const style = document.createElement("style");
 
     style.id = "logoutLoadingStyle";
@@ -583,7 +687,6 @@ function logout() {
     document.head.appendChild(style);
   }
 
-
   // TAMPILKAN LOADING
   const loading = document.createElement("div");
 
@@ -617,38 +720,26 @@ function logout() {
 
   document.body.appendChild(loading);
 
-
   // HENTIKAN HEARTBEAT
   if (window.heartbeatTimer) {
-
     clearInterval(window.heartbeatTimer);
 
     window.heartbeatTimer = null;
-
   }
-
 
   // TUNGGU LOADING 3 DETIK
   setTimeout(() => {
-
     loading.remove();
 
-    const dashboardWrapper =
-      document.getElementById("dashboardWrapper");
-
+    const dashboardWrapper = document.getElementById("dashboardWrapper");
 
     // MULAI ANIMASI MENUTUP BUKU
     if (dashboardWrapper) {
-
       dashboardWrapper.classList.add("closed");
-
     }
-
 
     // TUNGGU ANIMASI 3 DETIK SELESAI
     setTimeout(() => {
-
-
       // HAPUS SESSION
       localStorage.removeItem("loggedUser");
       localStorage.removeItem("reservationName");
@@ -660,32 +751,23 @@ function logout() {
       currentUserEmail = null;
       loggedUser = null;
 
-
       // TAMPILKAN LOGIN
-      const loginPage =
-        document.getElementById("loginPage");
+      const loginPage = document.getElementById("loginPage");
 
       if (loginPage) {
         loginPage.classList.remove("hidden");
       }
 
-
       // RESET FORM LOGIN
-      const emailEl =
-        document.getElementById("loginEmail");
+      const emailEl = document.getElementById("loginEmail");
 
-      const passEl =
-        document.getElementById("loginPassword");
+      const passEl = document.getElementById("loginPassword");
 
-      const errorEl =
-        document.getElementById("loginError");
+      const errorEl = document.getElementById("loginError");
 
-      const loginBtn =
-        document.getElementById("loginBtn");
+      const loginBtn = document.getElementById("loginBtn");
 
-      const loginBtnText =
-        document.getElementById("loginBtnText");
-
+      const loginBtnText = document.getElementById("loginBtnText");
 
       if (emailEl) emailEl.value = "";
 
@@ -699,15 +781,11 @@ function logout() {
         loginBtnText.innerText = "LOGIN DASHBOARD";
       }
 
-
       isLoggingOut = false;
 
       console.log("Pengguna telah logout.");
-
     }, 3000);
-
   }, 3000);
-
 }
 
 /* =================================================
@@ -718,27 +796,21 @@ function showAppForUserFromSheet(user) {
   showDashboard(user);
 }
 
-
 /* =================================================
    TOGGLE & NAV
 ================================================= */
 
 function toggleMessagePanel() {
-
   const panel = document.getElementById("messagePanel");
 
   if (panel) {
     panel.classList.toggle("hidden");
   }
-
 }
 
-
 function toggleSidebar() {
-
   const sidebar =
-    document.querySelector(".sidebar") ||
-    document.getElementById("sidebar");
+    document.querySelector(".sidebar") || document.getElementById("sidebar");
 
   const icon = document.getElementById("toggleIcon");
 
@@ -747,23 +819,16 @@ function toggleSidebar() {
   sidebar.classList.toggle("collapsed");
 
   if (icon) {
-
-    icon.style.transform =
-      sidebar.classList.contains("collapsed")
-        ? "rotate(180deg)"
-        : "rotate(0deg)";
-
+    icon.style.transform = sidebar.classList.contains("collapsed")
+      ? "rotate(180deg)"
+      : "rotate(0deg)";
   }
-
 }
 
-
 function showSection(sectionId) {
-
   const target = document.getElementById(sectionId);
 
   if (target) {
-
     target.style.display = "block";
 
     target.scrollIntoView({
@@ -775,74 +840,97 @@ function showSection(sectionId) {
   }
 
   console.warn("Section belum tersedia:", sectionId);
-
 }
 
-
 /* =================================================
-   NOTIF: DATA BELUM UPDATE
+   NOTIF: DATA BELUM UPDATE - SUPABASE
 ================================================= */
 
-function checkUnupdatedData() {
+async function checkUnupdatedData() {
+  try {
+    console.log("Memeriksa transaksi BBM yang belum di-update...");
 
-  fetch(scriptURL + "?action=getAllData")
+    const { data, error } = await supabaseClient
+      .from("transaksi_bbm")
+      .select("id, tanggal, driver, krp_nopol, jam_update_data")
+      .is("jam_update_data", null)
+      .order("tanggal", { ascending: false });
 
-    .then((res) => res.json())
-
-    .then((data) => {
-
-      unupdatedDataList = [];
-
-      if (!Array.isArray(data)) return;
-
-      data.forEach((row) => {
-
-        const jamUpdate = row["Jam update data"];
-        const driver = row["Driver"];
-        const kendaraan = row["KRP-Nopol"];
-        const tanggal = row["Date"];
-
-        if (!jamUpdate || String(jamUpdate).trim() === "") {
-
-          unupdatedDataList.push({
-
-            driver: driver || "Tidak diketahui",
-            kendaraan: kendaraan || "-",
-            tanggal: tanggal || "-"
-
-          });
-
-        }
-
+    if (error) {
+      console.error("ERROR SUPABASE:", {
+        message: error.message,
+        code: error.code,
+        details: error.details,
+        hint: error.hint
       });
+      return;
+    }
 
-      updateNotifUI();
+    unupdatedDataList = (data || []).map((row) => ({
+      id: row.id,
+      driver: row.driver || "Tidak diketahui",
+      kendaraan: row.krp_nopol || "-",
+      tanggal: row.tanggal || "-",
+      jamUpdate: row.jam_update_data
+    }));
 
-    })
+    console.log("TOTAL BELUM UPDATE:", unupdatedDataList.length);
+    console.table(unupdatedDataList);
 
-    .catch((err) => {
-      console.error("Gagal memuat data:", err);
-    });
-
+    updateNotifUI();
+  } catch (err) {
+    console.error("ERROR PROSES NOTIFIKASI:", err);
+    console.error("PESAN ERROR:", err?.message);
+    console.error("STACK ERROR:", err?.stack);
+  }
 }
 
 function updateNotifUI() {
   const badge = document.getElementById("notifBadge");
   const messageList = document.getElementById("messageList");
+
   if (!badge || !messageList) return;
 
   if (unupdatedDataList.length > 0) {
     badge.style.display = "inline-block";
     badge.textContent = unupdatedDataList.length;
+
     messageList.innerHTML = unupdatedDataList
-      .map((item) => `<li style="margin-bottom:5px;">🚨 <b>${item.driver}</b> (${item.kendaraan}) - ${formatDateTime(item.tanggal)}</li>`)
+      .map(
+        (item) => `
+        <li style="
+          margin-bottom:10px;
+          padding:10px;
+          border-bottom:1px solid rgba(255,255,255,0.12);
+        ">
+          🚨 <b>${escapeHTML(item.driver)}</b>
+          <br>
+          🚘 ${escapeHTML(item.kendaraan)}
+          <br>
+          📅 ${escapeHTML(formatDateTime(item.tanggal))}
+          <br>
+          <span style="color:#ff6b6b;">
+            Belum diperbarui
+          </span>
+        </li>
+      `
+      )
       .join("");
   } else {
     badge.style.display = "none";
-    messageList.innerHTML = "<li>✅ Semua data sudah diperbarui.</li>";
+
+    messageList.innerHTML = `
+      <li>✅ Semua data sudah diperbarui.</li>
+    `;
   }
 }
+document.addEventListener("DOMContentLoaded", () => {
+  checkUnupdatedData();
 
+  setInterval(() => {
+    checkUnupdatedData();
+  }, 30000);
+});
 /* =================================================
    FORMAT UTILITIES
 ================================================= */
@@ -875,6 +963,22 @@ function formatDateTime(dt) {
 }
 
 /* =================================================
+   SECURITY: ESCAPE HTML NOTIFICATION
+================================================= */
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, function (char) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[char];
+  });
+}
+
+/* =================================================
    HITUNG BBM
 ================================================= */
 function hitungBBM() {
@@ -901,9 +1005,8 @@ function hitungBBM() {
 
   const rasioDisplay = document.getElementById("rasioDisplay");
   if (rasioDisplay) {
-    rasioDisplay.textContent = (qty > 0 && real > 0)
-      ? `1:${rasioTerinput.toFixed(1)}`
-      : "1:0";
+    rasioDisplay.textContent =
+      qty > 0 && real > 0 ? `1:${rasioTerinput.toFixed(1)}` : "1:0";
   }
 
   updateRasioPembagi(real);
@@ -949,7 +1052,10 @@ async function compressImage(file, maxWidth = 1280, quality = 0.7) {
    BIODATA
 ================================================= */
 function normalisasiBiodata(value) {
-  return String(value || "").trim().toLowerCase().replace(/\s+/g, " ");
+  return String(value || "")
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, " ");
 }
 
 function tampilkanFotoBiodata(id, url) {
@@ -970,77 +1076,267 @@ function tampilkanFotoBiodata(id, url) {
   else img.removeAttribute("src");
 }
 
+/* =========================================================
+   SUPABASE DATABASE DRIVER & KENDARAAN
+   BBM KRP - PERTAMINA JAMBI
+========================================================= */
+
+var databaseBiodata = [];
+var databaseKendaraan = [];
+
+// =========================================================
+// NORMALISASI DATA
+// =========================================================
+
+function normalisasiBiodata(value) {
+  return String(value || "")
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, " ");
+}
+
+// =========================================================
+// TAMPILKAN FOTO
+// =========================================================
+
+function tampilkanFotoBiodata(id, url) {
+  const img = document.getElementById(id);
+  if (!img) return;
+
+  const container = img.parentElement;
+  const placeholder = container
+    ? container.querySelector(".photo-placeholder")
+    : null;
+
+  if (url && String(url).trim()) {
+    img.src = String(url).trim();
+    img.style.display = "block";
+
+    if (placeholder) placeholder.style.display = "none";
+
+    img.onerror = function () {
+      img.style.display = "none";
+      if (placeholder) placeholder.style.display = "flex";
+    };
+  } else {
+    img.removeAttribute("src");
+    img.style.display = "none";
+
+    if (placeholder) placeholder.style.display = "flex";
+  }
+}
+
+// =========================================================
+// FRAME DRIVER
+// =========================================================
+
 function tampilkanDriver(data) {
   tampilkanFotoBiodata("driverPhoto", data.photoDriver);
-  const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-  set("driverName", data.namaDriver || "-");
-  set("driverBadge", data.departement || "-");
-  set("driverFunction", data.lokasi || "-");
-  set("driverStatus", data.scedul || "-");
+
+  const set = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val || "-";
+  };
+
+  set("driverName", data.namaDriver);
+  set("driverBadge", data.departement);
+  set("driverFunction", data.lokasi);
+  set("driverStatus", data.scedul);
 }
+
+// =========================================================
+// FRAME KENDARAAN
+// =========================================================
 
 function tampilkanKendaraan(data) {
   tampilkanFotoBiodata("vehiclePhoto", data.photoKendaraan);
-  const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-  set("vehicleNumber", data.fleetCode || "-");
-  set("vehiclePlate", data.jenisKendaraan || "-");
-  set("vehicleType", data.kapasitasTanki || "-");
+
+  const set = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val || "-";
+  };
+
+  set("vehicleNumber", data.fleetCode);
+  set("vehiclePlate", data.jenisKendaraan);
+  set("vehicleType", data.kapasitasTanki);
 }
 
+// =========================================================
+// RESET FRAME
+// =========================================================
+
 function resetDriverBiodata() {
-  tampilkanDriver({ namaDriver: "-", photoDriver: "", departement: "-", lokasi: "-", scedul: "-" });
+  tampilkanDriver({
+    namaDriver: "-",
+    photoDriver: "",
+    departement: "-",
+    lokasi: "-",
+    scedul: "-"
+  });
 }
 
 function resetKendaraanBiodata() {
-  tampilkanKendaraan({ fleetCode: "-", photoKendaraan: "", jenisKendaraan: "-", kapasitasTanki: "-" });
+  tampilkanKendaraan({
+    fleetCode: "-",
+    photoKendaraan: "",
+    jenisKendaraan: "-",
+    kapasitasTanki: "-"
+  });
 }
 
+// =========================================================
+// CARI DRIVER DARI SUPABASE
+// =========================================================
+
 function cariDriverBiodata(nama) {
-  const hasil = databaseBiodata.find((item) =>
-    normalisasiBiodata(item.namaDriver) === normalisasiBiodata(nama)
+  const pilihan = normalisasiBiodata(nama);
+
+  const hasil = databaseBiodata.find(
+    (item) => normalisasiBiodata(item.namaDriver) === pilihan
   );
-  hasil ? tampilkanDriver(hasil) : resetDriverBiodata();
+
+  if (hasil) {
+    tampilkanDriver(hasil);
+  } else {
+    resetDriverBiodata();
+  }
 }
+
+// =========================================================
+// CARI KENDARAAN DARI SUPABASE
+// fleet_code = KRP-Nopol
+// =========================================================
 
 function cariKendaraanBiodata(nopol) {
   const pilihan = normalisasiBiodata(nopol);
-  const hasil = databaseBiodata.find((item) => {
-    const fleet = normalisasiBiodata(item.fleetCode);
-    return fleet && (pilihan === fleet || pilihan.startsWith(fleet + " "));
-  });
-  hasil ? tampilkanKendaraan(hasil) : resetKendaraanBiodata();
+
+  const hasil = databaseKendaraan.find(
+    (item) => normalisasiBiodata(item.fleetCode) === pilihan
+  );
+
+  if (hasil) {
+    tampilkanKendaraan(hasil);
+  } else {
+    resetKendaraanBiodata();
+  }
 }
+
+// =========================================================
+// SINKRONISASI DRIVER & KENDARAAN
+// =========================================================
 
 function sinkronisasiBiodataForm() {
   const driverSelect = document.querySelector('#myForm select[name="Driver"]');
-  const nopolSelect = document.querySelector('#myForm select[name="KRP-Nopol"]');
-  if (driverSelect) cariDriverBiodata(driverSelect.value);
-  if (nopolSelect) cariKendaraanBiodata(nopolSelect.value);
+
+  const nopolSelect = document.querySelector(
+    '#myForm select[name="KRP-Nopol"]'
+  );
+
+  if (driverSelect) {
+    cariDriverBiodata(driverSelect.value);
+  }
+
+  if (nopolSelect) {
+    cariKendaraanBiodata(nopolSelect.value);
+  }
 }
 
+// =========================================================
+// REFRESH SETELAH EDIT
+// =========================================================
+
 function refreshBiodataSetelahEdit() {
-  if (!databaseBiodata || databaseBiodata.length === 0) return;
+  if (databaseBiodata.length === 0 && databaseKendaraan.length === 0) return;
+
   sinkronisasiBiodataForm();
 }
 
+// =========================================================
+// LOAD DRIVER & KENDARAAN DARI SUPABASE
+// =========================================================
+
 async function muatBiodataBBM() {
   try {
-    const response = await fetch(BIODATA_API_URL + "?action=readBiodata", { cache: "no-store" });
-    if (!response.ok) throw new Error("Gagal mengambil Biodata");
-    const result = await response.json();
-    if (!result.success) throw new Error(result.message || "Biodata gagal dibaca");
+    console.log("Menghubungkan database Supabase...");
 
-    databaseBiodata = result.data || [];
-    console.log("Biodata berhasil dimuat:", databaseBiodata.length);
+    const [driverResult, kendaraanResult] = await Promise.all([
+      supabaseClient
+        .from("driver")
+        .select("*")
+        .order("nama_driver", { ascending: true }),
 
-    const driverSelect = document.querySelector('#myForm select[name="Driver"]');
-    const nopolSelect = document.querySelector('#myForm select[name="KRP-Nopol"]');
-    if (driverSelect) driverSelect.addEventListener("change", sinkronisasiBiodataForm);
-    if (nopolSelect) nopolSelect.addEventListener("change", sinkronisasiBiodataForm);
+      supabaseClient
+        .from("kendaraan")
+        .select("*")
+        .order("fleet_code", { ascending: true })
+    ]);
 
+    if (driverResult.error) {
+      throw driverResult.error;
+    }
+
+    if (kendaraanResult.error) {
+      throw kendaraanResult.error;
+    }
+
+    // Mapping tabel DRIVER
+    databaseBiodata = (driverResult.data || []).map((item) => ({
+      id: item.id,
+      namaDriver: item.nama_driver || "",
+      photoDriver: item.photo_driver || "",
+      fleetCode: item.fleet_code || "",
+      departement: item.departement || "",
+      lokasi: item.lokasi || "",
+      scedul: item.schedule || ""
+    }));
+
+    // Mapping tabel KENDARAAN
+    databaseKendaraan = (kendaraanResult.data || []).map((item) => ({
+      id: item.id,
+      photoKendaraan: item.photo_kendaraan || "",
+      jenisKendaraan: item.jenis_kendaraan || "",
+      kapasitasTanki: item.kapasitas_tanki_bbm || "",
+      tipeKendaraan: item.tipe_kendaraan || "",
+      lokasiKerja: item.lokasi_kerja || "",
+      fleetCode: item.fleet_code || ""
+    }));
+
+    console.log("DATABASE DRIVER:", databaseBiodata.length, "data");
+
+    console.log("DATABASE KENDARAAN:", databaseKendaraan.length, "data");
+
+    // Pasang event listener satu kali per elemen
+    const driverSelect = document.querySelector(
+      '#myForm select[name="Driver"]'
+    );
+
+    const nopolSelect = document.querySelector(
+      '#myForm select[name="KRP-Nopol"]'
+    );
+
+    if (driverSelect && !driverSelect.dataset.biodataListener) {
+      driverSelect.addEventListener("change", sinkronisasiBiodataForm);
+      driverSelect.dataset.biodataListener = "true";
+    }
+
+    if (nopolSelect && !nopolSelect.dataset.biodataListener) {
+      nopolSelect.addEventListener("change", sinkronisasiBiodataForm);
+      nopolSelect.dataset.biodataListener = "true";
+    }
+
+    // Tampilkan data sesuai pilihan form
     sinkronisasiBiodataForm();
+
+    console.log("Driver dan kendaraan berhasil disinkronkan dari Supabase.");
+
+    return true;
   } catch (error) {
-    console.error("Gagal memuat Biodata:", error);
+    console.error(
+      "Gagal memuat database Driver/Kendaraan:",
+      error.message || error
+    );
+
+    return false;
   }
 }
 
@@ -1067,22 +1363,6 @@ function updateReservation(recordId, data) {
    INIT (SEMUA DIPANGGIL SETELAH DOM READY)
 ================================================= */
 document.addEventListener("DOMContentLoaded", () => {
-  /* ---------- AUTO LOGIN / RESTORE SESSION ---------- */
-  const savedEmail = localStorage.getItem("loggedUser");
-  const savedName = localStorage.getItem("reservationName");
-
-  if (savedEmail) {
-    showDashboard({
-      email: savedEmail,
-      nama: savedName || savedEmail.split("@")[0],
-      foto: localStorage.getItem("userPhoto") || "",
-      role: localStorage.getItem("userRole") || "user"
-    });
-  } else {
-    const loginPage = document.getElementById("loginPage");
-    if (loginPage) loginPage.classList.remove("hidden");
-  }
-
   /* ---------- LOGIN FORM (HANYA SATU LISTENER) ---------- */
   const loginForm = document.getElementById("loginForm");
   if (loginForm) {
@@ -1127,8 +1407,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let activeTarget = null;
 
-  document.querySelector(".foto-km")?.addEventListener("click", () => { activeTarget = "km"; });
-  document.querySelector(".foto-bukti")?.addEventListener("click", () => { activeTarget = "bukti"; });
+  document.querySelector(".foto-km")?.addEventListener("click", () => {
+    activeTarget = "km";
+  });
+  document.querySelector(".foto-bukti")?.addEventListener("click", () => {
+    activeTarget = "bukti";
+  });
 
   function tampilkanFoto(base64, target) {
     if (target === "km" && previewKM && containerKM) {
@@ -1164,33 +1448,55 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     const reader = new FileReader();
     reader.onload = (e) => {
-      target === "km" ? simpanFotoKM(e.target.result) : simpanFotoBukti(e.target.result);
+      target === "km"
+        ? simpanFotoKM(e.target.result)
+        : simpanFotoBukti(e.target.result);
     };
     reader.onerror = () => alert("Gagal membaca foto.");
     reader.readAsDataURL(file);
   }
 
   inputKM?.addEventListener("change", function () {
-    if (this.files.length > 0) { activeTarget = "km"; bacaFoto(this.files[0], "km"); }
+    if (this.files.length > 0) {
+      activeTarget = "km";
+      bacaFoto(this.files[0], "km");
+    }
   });
   inputBukti?.addEventListener("change", function () {
-    if (this.files.length > 0) { activeTarget = "bukti"; bacaFoto(this.files[0], "bukti"); }
+    if (this.files.length > 0) {
+      activeTarget = "bukti";
+      bacaFoto(this.files[0], "bukti");
+    }
   });
 
   linkKM?.addEventListener("input", function () {
     const url = this.value.trim();
-    submitPhotoKMLink = url; submitPhotoKMBase64 = "";
-    updatedPhotoKMLink = url; updatedPhotoKMBase64 = "";
-    if (url) { previewKM.src = url; containerKM.style.display = "block"; }
-    else { previewKM.removeAttribute("src"); containerKM.style.display = "none"; }
+    submitPhotoKMLink = url;
+    submitPhotoKMBase64 = "";
+    updatedPhotoKMLink = url;
+    updatedPhotoKMBase64 = "";
+    if (url) {
+      previewKM.src = url;
+      containerKM.style.display = "block";
+    } else {
+      previewKM.removeAttribute("src");
+      containerKM.style.display = "none";
+    }
   });
 
   linkBukti?.addEventListener("input", function () {
     const url = this.value.trim();
-    submitPhotoBuktiLink = url; submitPhotoBuktiBase64 = "";
-    updatedPhotoLink = url; updatedPhotoBase64 = "";
-    if (url) { previewBukti.src = url; containerBukti.style.display = "block"; }
-    else { previewBukti.removeAttribute("src"); containerBukti.style.display = "none"; }
+    submitPhotoBuktiLink = url;
+    submitPhotoBuktiBase64 = "";
+    updatedPhotoLink = url;
+    updatedPhotoBase64 = "";
+    if (url) {
+      previewBukti.src = url;
+      containerBukti.style.display = "block";
+    } else {
+      previewBukti.removeAttribute("src");
+      containerBukti.style.display = "none";
+    }
   });
 
   document.addEventListener("paste", function (event) {
@@ -1210,243 +1516,991 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  /* ---------- SUBMIT FORM ---------- */
+  /* =========================================================
+   SUBMIT FORM: SUPABASE + GOOGLE DRIVE
+   DATA TRANSAKSI : SUPABASE
+   FOTO KM        : GOOGLE DRIVE
+   FOTO BBM       : GOOGLE DRIVE
+========================================================= */
+
   const myForm = document.getElementById("myForm");
+
   if (myForm) {
     myForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+
+      // CATAT WAKTU TEPAT SAAT TOMBOL SUBMIT DITEKAN
+      const submitTimeWIB = getWIBTimestamp();
+
+      console.log("WAKTU SUBMIT WIB:", submitTimeWIB);
+
       const submitBtn = document.getElementById("submitBtn");
       const loading = document.getElementById("loading");
+      const statusEl = document.getElementById("status");
 
-      if (submitBtn) { submitBtn.disabled = true; submitBtn.style.opacity = "0.6"; }
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = "0.6";
+      }
+
       if (loading) loading.style.display = "flex";
+
       await new Promise((r) => requestAnimationFrame(r));
 
       try {
-        const hasPhotoKM = submitPhotoKMBase64 || submitPhotoKMLink ||
-          (previewKM && previewKM.src);
-        if (!hasPhotoKM) throw new Error("📷 Foto KM wajib diupload.");
+        // =====================================
+        // 1. VALIDASI FORM
+        // =====================================
 
-        const krpNopol = document.querySelector('[name="KRP-Nopol"]')?.value.trim();
-        const kmAwalVal = document.querySelector('[name="KM awal"]')?.value.trim();
-        if (!krpNopol || !kmAwalVal) throw new Error("⚠️ KRP-Nopol dan KM Awal wajib diisi.");
+        if (!supabaseClient) {
+          throw new Error("Koneksi Supabase belum tersedia.");
+        }
+
+        if (!API_UPLOAD_PHOTO_BBM) {
+          throw new Error("API Upload Foto belum tersedia.");
+        }
 
         const formData = new FormData(e.target);
-        formData.set("action", "submit");
+
+        const krpNopol = String(formData.get("KRP-Nopol") || "").trim();
+
+        const kmAwalVal = String(formData.get("KM awal") || "").trim();
+
+        if (!krpNopol || !kmAwalVal) {
+          throw new Error("KRP-Nopol dan KM Awal wajib diisi.");
+        }
+
+        const kmAwalNumber = Number(kmAwalVal);
+
+        if (!Number.isFinite(kmAwalNumber)) {
+          throw new Error("KM Awal harus berupa angka.");
+        }
+
+        const hasPhotoKM =
+          submitPhotoKMBase64 ||
+          submitPhotoKMLink ||
+          (previewKM &&
+            previewKM.src &&
+            previewKM.src !== window.location.href);
+
+        if (!hasPhotoKM) {
+          throw new Error("📷 Foto KM wajib diupload.");
+        }
+
+        // =====================================
+        // 2. CEK DATA DUPLIKAT DI SUPABASE
+        // =====================================
+
+        const { data: duplicate, error: duplicateError } = await supabaseClient
+          .from("transaksi_bbm")
+          .select("id")
+          .eq("krp_nopol", krpNopol)
+          .eq("km_awal", kmAwalNumber)
+          .limit(1);
+
+        if (duplicateError) {
+          throw new Error(
+            "Gagal memeriksa data duplikat: " + duplicateError.message
+          );
+        }
+
+        if (duplicate && duplicate.length > 0) {
+          throw new Error(
+            "❌ Data sudah pernah disubmit! KRP-Nopol dan KM Awal sudah terdaftar."
+          );
+        }
+
+        // =====================================
+        // 3. SIAPKAN FOTO
+        // =====================================
+
+        let fotoKM = submitPhotoKMLink || "";
+        let fotoBukti = submitPhotoBuktiLink || "";
+
+        if (!fotoKM) {
+          fotoKM = submitPhotoKMBase64 || previewKM?.src || "";
+        }
+
+        if (!fotoBukti) {
+          fotoBukti = submitPhotoBuktiBase64 || "";
+        }
+
+        // =====================================
+        // 4. UPLOAD FOTO KE GOOGLE DRIVE
+        // =====================================
+
+        const photoForm = new FormData();
+
+        photoForm.set("action", "uploadphotos");
+        photoForm.set("KRP-Nopol", krpNopol);
+        photoForm.set("Foto KM", fotoKM);
+        photoForm.set("Foto Bukti", fotoBukti);
+
+        console.log("1. Mulai upload foto ke Google Drive...");
+        console.log("Endpoint:", API_UPLOAD_PHOTO_BBM);
+
+        let photoResponse;
+
+        try {
+          photoResponse = await fetch(API_UPLOAD_PHOTO_BBM, {
+            method: "POST",
+            body: photoForm
+          });
+
+          console.log("2. Respons upload foto:", photoResponse.status);
+        } catch (error) {
+          console.error("GAGAL PADA UPLOAD GOOGLE DRIVE:", error);
+          throw new Error(
+            "Koneksi upload foto Google Drive gagal. Periksa CORS atau URL Web App."
+          );
+        }
+
+        if (!photoResponse.ok) {
+          throw new Error("Gagal menghubungi server upload foto Google Drive.");
+        }
+
+        const responseText = await photoResponse.text();
+
+        console.log("RESPONS ASLI APPS SCRIPT:", responseText);
+
+        let photoResult;
+
+        try {
+          photoResult = JSON.parse(responseText);
+        } catch (error) {
+          throw new Error(
+            "Respons Apps Script bukan JSON: " + responseText.substring(0, 500)
+          );
+        }
+
+        console.log("HASIL UPLOAD FOTO:", photoResult);
+
+        if (!photoResult.success) {
+          throw new Error(
+            photoResult.message || "Gagal mengupload foto ke Google Drive."
+          );
+        }
+
+        fotoKM = photoResult.fotoKM || "";
+        fotoBukti = photoResult.fotoBukti || "";
+
+        if (!fotoKM) {
+          throw new Error("URL Foto KM dari Google Drive tidak ditemukan.");
+        }
+
+        // =====================================
+        // 5. SIAPKAN DATA TRANSAKSI
+        // =====================================
 
         const now = new Date();
-        formData.set("Date", formData.get("Date") || now.toISOString().split("T")[0]);
-        formData.set("Jam submit", now.toLocaleString("id-ID", { hour12: false }));
-        formData.set("Jam update", "");
 
-        if (submitPhotoKMLink) formData.set("Foto KM", submitPhotoKMLink);
-        else if (submitPhotoKMBase64) formData.set("Foto KM", submitPhotoKMBase64);
-        else if (previewKM?.src) formData.set("Foto KM", previewKM.src);
+        const pad = (n) => String(n).padStart(2, "0");
 
-        if (submitPhotoBuktiLink) formData.set("Foto Bukti", submitPhotoBuktiLink);
-        else if (submitPhotoBuktiBase64) formData.set("Foto Bukti", submitPhotoBuktiBase64);
+        const tanggal =
+          formData.get("Date") ||
+          `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(
+            now.getDate()
+          )}`;
 
-        const response = await fetch(scriptURL, { method: "POST", body: formData });
-        const msg = await response.text();
-        const statusEl = document.getElementById("status");
-        if (statusEl) statusEl.innerHTML = msg;
+        const toNumber = (value) => {
+          if (
+            value === null ||
+            value === undefined ||
+            String(value).trim() === ""
+          ) {
+            return null;
+          }
+
+          const number = Number(value);
+
+          return Number.isFinite(number) ? number : null;
+        };
+
+        const transaksi = {
+          tanggal: tanggal,
+
+          fungsi: formData.get("Fungsi") || "",
+
+          wkp: formData.get("WKP") || "",
+
+          discription: formData.get("Discription") || "",
+
+          driver: formData.get("Driver") || "",
+
+          krp_nopol: krpNopol,
+
+          km_awal: kmAwalNumber,
+
+          km_akhir: toNumber(formData.get("KM akhir")),
+
+          real_perjalanan: toNumber(formData.get("Real perjalanan")),
+
+          rasio_bbm: toNumber(formData.get("Rasio BBM (L)")),
+
+          qty: toNumber(formData.get("QTY (L)")),
+
+          create_reservation: formData.get("Create reservation") || "",
+
+          rasio_bbm_terinput: formData.get("Rasio BBM terinput") || "",
+
+          jam_submit_data: submitTimeWIB,
+
+          jam_update_data: null,
+
+          tempat_pengisian: formData.get("Tempat Pengisian") || "",
+
+          foto_km: fotoKM,
+
+          foto_bukti: fotoBukti || null
+        };
+
+        // =====================================
+        // 6. SIMPAN TRANSAKSI KE SUPABASE
+        // =====================================
+
+        console.log("DATA YANG AKAN DIKIRIM KE SUPABASE:", transaksi);
+
+        const { data: savedData, error: saveError } = await supabaseClient
+          .from("transaksi_bbm")
+          .insert([transaksi])
+          .select();
+
+        console.log("HASIL INSERT SUPABASE:", savedData);
+        console.log("ERROR INSERT SUPABASE:", saveError);
+
+        if (saveError) {
+          throw new Error(
+            "Gagal menyimpan transaksi Supabase: " +
+              saveError.message +
+              " | Code: " +
+              saveError.code +
+              " | Details: " +
+              saveError.details +
+              " | Hint: " +
+              saveError.hint
+          );
+        }
+
+        if (!savedData || savedData.length === 0) {
+          throw new Error("Supabase tidak mengembalikan data transaksi.");
+        }
+
+        // =====================================
+        // 7. NOTIFIKASI BERHASIL
+        // =====================================
+
+        if (statusEl) {
+          statusEl.textContent =
+            "✅ Submit sukses! Data tersimpan di Supabase dan foto di Google Drive.";
+        }
+
+        // =====================================
+        // 8. RESET FORM
+        // =====================================
 
         const savedName = localStorage.getItem("reservationName") || "";
+
         e.target.reset();
+
         const cr = document.getElementById("createReservation");
+
         if (cr) cr.value = savedName;
 
-        editRowIndex = null;
-        submitPhotoKMBase64 = ""; submitPhotoKMLink = "";
-        submitPhotoBuktiBase64 = ""; submitPhotoBuktiLink = "";
-        updatedPhotoKMBase64 = ""; updatedPhotoKMLink = "";
-        updatedPhotoBase64 = ""; updatedPhotoLink = "";
+        editSupabaseId = null;
+        editSupabaseData = null;
+
+        submitPhotoKMBase64 = "";
+        submitPhotoKMLink = "";
+
+        submitPhotoBuktiBase64 = "";
+        submitPhotoBuktiLink = "";
+
+        updatedPhotoKMBase64 = "";
+        updatedPhotoKMLink = "";
+
+        updatedPhotoBase64 = "";
+        updatedPhotoLink = "";
 
         if (previewKM) previewKM.src = "";
         if (previewBukti) previewBukti.src = "";
+
         if (containerKM) containerKM.style.display = "none";
         if (containerBukti) containerBukti.style.display = "none";
-
       } catch (err) {
+        console.error("Submit BBM Error:", err);
+
+        if (statusEl) {
+          statusEl.textContent = "❌ " + err.message;
+        }
+
         alert(err.message);
       } finally {
         if (loading) loading.style.display = "none";
-        if (submitBtn) { submitBtn.disabled = false; submitBtn.style.opacity = "1"; }
+
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.style.opacity = "1";
+        }
       }
     });
   }
 
-  /* ---------- EDIT BUTTON ---------- */
+  /* =====================================================
+   EDIT BUTTON - AMBIL TRANSAKSI TERAKHIR SUPABASE
+===================================================== */
+
   const editBtn = document.getElementById("editBtn");
+
   if (editBtn) {
-    editBtn.addEventListener("click", () => {
-      const nopol = document.querySelector('select[name="KRP-Nopol"]')?.value;
-      if (!nopol) { alert("Pilih KRP-Nopol dulu!"); return; }
+    editBtn.addEventListener("click", async () => {
+      const nopol = document.querySelector(
+        '#myForm select[name="KRP-Nopol"]'
+      )?.value;
 
-      const loading = document.getElementById("loading");
-      if (loading) loading.style.display = "flex";
-
-      fetch(`${scriptURL}?KRP-Nopol=${encodeURIComponent(nopol)}`)
-        .then((res) => res.json())
-        .then((res) => {
-          if (!res.success) { alert("❌ " + res.message); return; }
-
-          const data = res.data;
-          editRowIndex = data.rowIndex;
-
-          const form = document.getElementById("myForm")?.elements;
-          if (!form) return;
-
-          const currentEditor = localStorage.getItem("currentEditor") || "Unknown";
-          for (const key in data) {
-            if (form[key]) {
-              if (key === "CreateReservation" || key === "createReservation") continue;
-              form[key].value = key === "Date" ? formatDateForInput(data[key]) : data[key];
-            }
-          }
-          if (form["CreateReservation"]) form["CreateReservation"].value = currentEditor;
-          if (form["createReservation"]) form["createReservation"].value = currentEditor;
-
-         setTimeout(() => {
-  if (typeof sinkronisasiBiodataForm === "function") {
-    sinkronisasiBiodataForm();
-  }
-
-  if (typeof hitungBBM === "function") {
-    hitungBBM();
-  }
-
-  // Muat analisa riwayat kendaraan yang sedang diedit
-  if (typeof muatAnalisaBBMKendaraan === "function") {
-    muatAnalisaBBMKendaraan(nopol);
-  }
-
-}, 300);
-
-          alert(`✅ Data KRP ${nopol} dimuat (baris ${editRowIndex})`);
-        })
-        .catch((err) => alert("❌ Gagal ambil data: " + err.message))
-        .finally(() => { if (loading) loading.style.display = "none"; });
-    });
-  }
-
-  
-// ==========================================
-// MUAT RIWAYAT ANALISA BBM PER KENDARAAN
-// ==========================================
-function muatAnalisaBBMKendaraan(nopol) {
-
-  if (!nopol) return;
-
-  const drawer = document.getElementById("bbmAnalysisDrawer");
-
-  if (drawer) {
-    drawer.classList.add("active");
-  }
-
-  fetch(
-    `${scriptURL}?action=getvehiclehistory&KRP-Nopol=${encodeURIComponent(nopol)}`
-  )
-    .then(res => res.json())
-    .then(res => {
-
-      if (!res.success) {
-        console.error("Gagal mengambil riwayat:", res.message);
+      if (!nopol) {
+        alert("Pilih KRP-Nopol terlebih dahulu!");
         return;
       }
 
-      console.log("Riwayat BBM kendaraan:", res);
+      const loading = document.getElementById("loading");
+      const statusEl = document.getElementById("status");
 
-      // Data ini akan digunakan untuk:
-      // 1. Daftar riwayat pengisian
-      // 2. KPI kendaraan
-      // 3. Grafik analisa BBM
+      try {
+        if (loading) loading.style.display = "flex";
 
+        // Pastikan sesi Supabase masih aktif
+        const { data: sessionData, error: sessionError } =
+          await supabaseClient.auth.getSession();
+
+        if (sessionError) throw sessionError;
+
+        if (!sessionData.session) {
+          throw new Error(
+            "Sesi login Supabase tidak ditemukan. Silakan login kembali."
+          );
+        }
+
+        // Ambil transaksi terbaru berdasarkan kendaraan
+        const { data, error } = await supabaseClient
+          .from("transaksi_bbm")
+          .select("*")
+          .eq("krp_nopol", nopol)
+          .order("jam_submit_data", { ascending: false })
+          .order("id", { ascending: false })
+          .limit(1)
+          .maybeSingle();
+
+        if (error) throw error;
+
+        if (!data) {
+          alert("Belum ada transaksi untuk kendaraan " + nopol);
+          return;
+        }
+
+        // Simpan ID dan seluruh data transaksi
+        editSupabaseId = data.id;
+        editSupabaseData = data;
+
+        // Reset status foto agar tidak membawa foto dari edit sebelumnya
+        submitPhotoKMBase64 = "";
+        submitPhotoBuktiBase64 = "";
+        updatedPhotoKMBase64 = "";
+        updatedPhotoBase64 = "";
+
+        submitPhotoKMLink = data.foto_km || "";
+        submitPhotoBuktiLink = data.foto_bukti || "";
+
+        updatedPhotoKMLink = "";
+        updatedPhotoLink = "";
+
+        const form = document.getElementById("myForm");
+
+        if (!form) return;
+
+        // Pemetaan kolom Supabase ke nama field form
+        const fieldMap = {
+          tanggal: "Date",
+          fungsi: "Fungsi",
+          wkp: "WKP",
+          discription: "Discription",
+          driver: "Driver",
+          krp_nopol: "KRP-Nopol",
+          km_awal: "KM awal",
+          km_akhir: "KM akhir",
+          real_perjalanan: "Real perjalanan",
+          rasio_bbm: "Rasio BBM (L)",
+          qty: "QTY (L)",
+          create_reservation: "Create reservation",
+          rasio_bbm_terinput: "Rasio BBM terinput",
+          tempat_pengisian: "Tempat Pengisian"
+        };
+
+        Object.entries(fieldMap).forEach(([column, fieldName]) => {
+          const element = form.elements.namedItem(fieldName);
+
+          if (!element || data[column] == null) return;
+
+          element.value =
+            column === "tanggal"
+              ? String(data[column]).slice(0, 10)
+              : data[column];
+
+          element.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+
+        // Gunakan nama pengguna yang sedang login
+        const currentEditor =
+          localStorage.getItem("currentEditor") || "Unknown";
+
+        const reservation = form.elements.namedItem("Create reservation");
+
+        if (reservation) {
+          reservation.value = currentEditor;
+        }
+
+        // =====================================
+        // TAMPILKAN FOTO KM LAMA
+        // =====================================
+
+        const previewKM = document.getElementById("previewKM");
+        const containerKM = document.getElementById("previewKMContainer");
+
+        if (data.foto_km) {
+          if (previewKM) previewKM.src = data.foto_km;
+          if (containerKM) containerKM.style.display = "block";
+        } else {
+          if (previewKM) previewKM.removeAttribute("src");
+          if (containerKM) containerKM.style.display = "none";
+        }
+
+        // =====================================
+        // TAMPILKAN FOTO BUKTI LAMA
+        // =====================================
+
+        const previewBukti = document.getElementById("previewBukti");
+        const containerBukti = document.getElementById("previewBuktiContainer");
+
+        if (data.foto_bukti) {
+          if (previewBukti) previewBukti.src = data.foto_bukti;
+          if (containerBukti) containerBukti.style.display = "block";
+        } else {
+          if (previewBukti) previewBukti.removeAttribute("src");
+          if (containerBukti) containerBukti.style.display = "none";
+        }
+
+        // Bersihkan input file/link sebelumnya
+        const fileKM = document.getElementById("updatePhotoKM");
+        const fileBukti = document.getElementById("updatePhotoBukti");
+        const linkKM = document.getElementById("linkPhotoKM");
+        const linkBukti = document.getElementById("linkPhotoBukti");
+
+        if (fileKM) fileKM.value = "";
+        if (fileBukti) fileBukti.value = "";
+        if (linkKM) linkKM.value = "";
+        if (linkBukti) linkBukti.value = "";
+
+        // Sinkronisasi ulang form dan analisa
+        setTimeout(() => {
+          if (typeof sinkronisasiBiodataForm === "function") {
+            sinkronisasiBiodataForm();
+          }
+
+          if (typeof hitungBBM === "function") {
+            hitungBBM();
+          }
+
+          if (typeof muatAnalisaBBMKendaraan === "function") {
+            muatAnalisaBBMKendaraan(nopol);
+          }
+        }, 300);
+
+        if (statusEl) {
+          statusEl.textContent =
+            "Data transaksi berhasil dimuat dari Supabase. ID: " + data.id;
+        }
+
+        alert(
+          "Data terakhir kendaraan " +
+            nopol +
+            " berhasil dimuat!\nID transaksi: " +
+            data.id
+        );
+      } catch (err) {
+        console.error("Gagal mengambil transaksi Supabase:", err);
+
+        alert("Gagal mengambil data: " + err.message);
+      } finally {
+        if (loading) loading.style.display = "none";
+      }
+    });
+  }
+
+  /* =====================================================
+   RIWAYAT ANALISA BBM KENDARAAN - SUPABASE
+   HANYA BULAN BERJALAN
+   REKAP SATU BARIS PER TANGGAL
+===================================================== */
+
+  async function muatAnalisaBBMKendaraan(nopol) {
+    if (!nopol) return;
+
+    const drawer = document.getElementById("bbmAnalysisDrawer");
+    const tbody = document.querySelector("#analysisDriverTable tbody");
+
+    if (drawer) drawer.classList.add("active");
+
+    if (tbody) {
+      tbody.innerHTML = `
+      <tr>
+        <td colspan="9">Mengambil riwayat pengisian dari Supabase...</td>
+      </tr>
+    `;
+    }
+
+    try {
+      // Periode bulan berjalan berdasarkan WIB
+      const sekarang = new Date(
+        new Date().toLocaleString("en-US", {
+          timeZone: "Asia/Jakarta"
+        })
+      );
+
+      const tahun = sekarang.getFullYear();
+      const bulan = sekarang.getMonth();
+
+      const awalBulan = new Date(tahun, bulan, 1);
+      const awalBulanBerikutnya = new Date(tahun, bulan + 1, 1);
+
+      const formatTanggal = (tanggal) => {
+        const y = tanggal.getFullYear();
+        const m = String(tanggal.getMonth() + 1).padStart(2, "0");
+        const d = String(tanggal.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      };
+
+      const tanggalAwal = formatTanggal(awalBulan);
+      const tanggalAkhir = formatTanggal(awalBulanBerikutnya);
+
+      // Ambil seluruh transaksi kendaraan bulan berjalan
+      const { data, error } = await supabaseClient
+        .from("transaksi_bbm")
+        .select("*")
+        .eq("krp_nopol", nopol)
+        .gte("tanggal", tanggalAwal)
+        .lt("tanggal", tanggalAkhir)
+        .order("tanggal", { ascending: true })
+        .order("jam_submit_data", { ascending: true });
+
+      if (error) throw error;
+
+      // =====================================================
+      // KELOMPOKKAN TRANSAKSI BERDASARKAN TANGGAL
+      // SATU TANGGAL HANYA SATU BARIS
+      // =====================================================
+
+      const transaksiHarian = new Map();
+
+      (data || []).forEach((item) => {
+        const tanggal = String(item.tanggal || "").substring(0, 10);
+
+        if (!tanggal) return;
+
+        if (!transaksiHarian.has(tanggal)) {
+          transaksiHarian.set(tanggal, {
+            Tanggal: tanggal,
+            Driver: item.driver || "-",
+            "KRP-Nopol": item.krp_nopol || "-",
+            "KM awal": Number(item.km_awal) || 0,
+            "KM akhir": Number(item.km_akhir) || 0,
+            "Real perjalanan": 0,
+            "QTY (L)": 0,
+            "Rasio BBM terinput": [],
+            "Foto Driver": ""
+          });
+        }
+
+        const rekap = transaksiHarian.get(tanggal);
+
+        // Jumlahkan transaksi pada tanggal yang sama
+        rekap["Real perjalanan"] += Number(item.real_perjalanan) || 0;
+        rekap["QTY (L)"] += Number(item.qty) || 0;
+
+        // KM awal: ambil nilai terkecil
+        const kmAwal = Number(item.km_awal) || 0;
+
+        if (kmAwal && (!rekap["KM awal"] || kmAwal < rekap["KM awal"])) {
+          rekap["KM awal"] = kmAwal;
+        }
+
+        // KM akhir: ambil nilai terbesar
+        const kmAkhir = Number(item.km_akhir) || 0;
+
+        if (kmAkhir > rekap["KM akhir"]) {
+          rekap["KM akhir"] = kmAkhir;
+        }
+
+        // Simpan rasio BBM tanpa duplikasi
+        if (
+          item.rasio_bbm_terinput &&
+          !rekap["Rasio BBM terinput"].includes(item.rasio_bbm_terinput)
+        ) {
+          rekap["Rasio BBM terinput"].push(item.rasio_bbm_terinput);
+        }
+      });
+
+      // =====================================================
+      // KONVERSI HASIL REKAP KE FORMAT TABEL
+      // =====================================================
+
+      const history = Array.from(transaksiHarian.values())
+        .sort((a, b) => a["Tanggal"].localeCompare(b["Tanggal"]))
+        .map((item) => {
+          const biodata = (databaseBiodata || []).find(
+            (driver) =>
+              normalisasiBiodata(driver.namaDriver) ===
+              normalisasiBiodata(item["Driver"])
+          );
+
+          return {
+            ...item,
+            "Rasio BBM terinput": item["Rasio BBM terinput"].join(" / ") || "-",
+            "Foto Driver": biodata?.photoDriver || ""
+          };
+        });
+
+      // Nama bulan Indonesia
+      const namaBulan = new Intl.DateTimeFormat("id-ID", {
+        month: "long",
+        year: "numeric",
+        timeZone: "Asia/Jakarta"
+      }).format(sekarang);
+
+      // Render tabel dan KPI yang sudah tersedia
       if (typeof renderAnalisaBBMKendaraan === "function") {
-        renderAnalisaBBMKendaraan(res.data, res);
+        renderAnalisaBBMKendaraan(history, {
+          nopol: nopol,
+          periode: namaBulan
+        });
       }
 
-    })
-    .catch(err => {
-      console.error("Gagal memuat analisa BBM:", err);
-    });
-}
+      console.log("Riwayat BBM Supabase:", {
+        nopol,
+        periode: namaBulan,
+        totalTransaksi: (data || []).length,
+        totalTanggal: history.length,
+        data: history
+      });
+    } catch (err) {
+      console.error("Gagal mengambil riwayat BBM Supabase:", err);
 
-  
-  /* ---------- UPDATE BUTTON ---------- */
+      if (tbody) {
+        tbody.innerHTML = `
+        <tr>
+          <td colspan="9">
+            Gagal mengambil riwayat: ${err.message}
+          </td>
+        </tr>
+      `;
+      }
+    }
+  }
+
+  /* =====================================================
+   UPDATE BUTTON - SUPABASE + GOOGLE DRIVE
+   DATA TRANSAKSI : SUPABASE
+   FOTO KM        : GOOGLE DRIVE
+   FOTO BUKTI     : GOOGLE DRIVE
+===================================================== */
+
   const updateBtn = document.getElementById("updateBtn");
+
   if (updateBtn) {
-    updateBtn.addEventListener("click", () => {
-      if (!editRowIndex) { alert("Silakan tekan tombol Edit dulu!"); return; }
+    updateBtn.addEventListener("click", async () => {
+      // =====================================
+      // 1. VALIDASI DATA EDIT
+      // =====================================
+
+      if (!editSupabaseId || !editSupabaseData) {
+        alert("Silakan tekan tombol Edit terlebih dahulu!");
+        return;
+      }
 
       const form = document.getElementById("myForm");
       if (!form) return;
-      const formData = new FormData(form);
-
-      formData.set("action", "update");
-      formData.set("rowIndex", editRowIndex);
-      formData.set("Jam update", new Date().toLocaleString("id-ID", { hour12: false }));
-
-      if (updatedPhotoKMLink) formData.set("Foto KM", updatedPhotoKMLink);
-      else if (updatedPhotoKMBase64) formData.set("Foto KM", updatedPhotoKMBase64);
-
-      if (updatedPhotoLink) formData.set("Foto Bukti", updatedPhotoLink);
-      else if (updatedPhotoBase64) formData.set("Foto Bukti", updatedPhotoBase64);
-
-      const savedName = localStorage.getItem("reservationName") || "Unknown";
-      formData.set("CreateReservation", savedName);
 
       const loading = document.getElementById("loading");
-      if (loading) loading.style.display = "flex";
+      const statusEl = document.getElementById("status");
 
-      fetch(scriptURL, { method: "POST", body: formData })
-        .then((res) => res.text())
-        .then((msg) => {
-          const statusEl = document.getElementById("status");
-          if (statusEl) statusEl.innerHTML = msg;
+      try {
+        if (loading) loading.style.display = "flex";
 
-          form.reset();
-          const cr = document.getElementById("createReservation");
-          if (cr) cr.value = savedName;
+        // =====================================
+        // 2. CEK SESSION SUPABASE
+        // =====================================
 
-          updatedPhotoKMBase64 = ""; updatedPhotoKMLink = "";
-          updatedPhotoBase64 = ""; updatedPhotoLink = "";
-          submitPhotoKMBase64 = ""; submitPhotoKMLink = "";
-          submitPhotoBuktiBase64 = ""; submitPhotoBuktiLink = "";
-          editRowIndex = null;
+        const { data: sessionData, error: sessionError } =
+          await supabaseClient.auth.getSession();
 
-          const fileBukti = document.getElementById("updatePhotoBukti");
-          const linkBuktiEl = document.getElementById("linkPhotoBukti");
-          if (fileBukti) fileBukti.value = "";
-          if (linkBuktiEl) linkBuktiEl.value = "";
-          if (previewBukti) previewBukti.src = "";
-          if (containerBukti) containerBukti.style.display = "none";
+        if (sessionError) throw sessionError;
 
-          const fileKM = document.getElementById("updatePhotoKM");
-          const linkKMEl = document.getElementById("linkPhotoKM");
-          if (fileKM) fileKM.value = "";
-          if (linkKMEl) linkKMEl.value = "";
-          if (previewKM) previewKM.src = "";
-          if (containerKM) containerKM.style.display = "none";
-        })
-        .catch((err) => {
-          const statusEl = document.getElementById("status");
-          if (statusEl) statusEl.innerHTML = "❌ Gagal update: " + err.message;
-        })
-        .finally(() => { if (loading) loading.style.display = "none"; });
+        if (!sessionData.session) {
+          throw new Error(
+            "Sesi Supabase tidak ditemukan. Silakan login kembali."
+          );
+        }
+
+        // =====================================
+        // 3. AMBIL DATA FORM
+        // =====================================
+
+        const formData = new FormData(form);
+
+        const getField = (name) => String(formData.get(name) ?? "").trim();
+
+        const toNumber = (value) => {
+          if (
+            value === null ||
+            value === undefined ||
+            String(value).trim() === ""
+          ) {
+            return null;
+          }
+
+          const number = Number(value);
+          return Number.isFinite(number) ? number : null;
+        };
+
+        const savedName =
+          localStorage.getItem("currentEditor") ||
+          localStorage.getItem("reservationName") ||
+          "Unknown";
+
+        // =====================================
+        // 4. PERTAHANKAN FOTO LAMA
+        // =====================================
+
+        let fotoKM = editSupabaseData.foto_km || "";
+        let fotoBukti = editSupabaseData.foto_bukti || "";
+
+        const fotoKMBaru = updatedPhotoKMBase64 || updatedPhotoKMLink || "";
+
+        const fotoBuktiBaru = updatedPhotoBase64 || updatedPhotoLink || "";
+
+        // =====================================
+        // 5. UPLOAD FOTO BARU KE GOOGLE DRIVE
+        // =====================================
+
+        if (fotoKMBaru || fotoBuktiBaru) {
+          const photoForm = new FormData();
+
+          photoForm.set("action", "uploadphotos");
+          photoForm.set("KRP-Nopol", getField("KRP-Nopol"));
+
+          if (fotoKMBaru) {
+            photoForm.set("Foto KM", fotoKMBaru);
+          }
+
+          if (fotoBuktiBaru) {
+            photoForm.set("Foto Bukti", fotoBuktiBaru);
+          }
+
+          console.log("UPLOAD FOTO UPDATE KE GOOGLE DRIVE");
+          console.log("Endpoint:", API_UPLOAD_PHOTO_BBM);
+
+          const photoResponse = await fetch(API_UPLOAD_PHOTO_BBM, {
+            method: "POST",
+            body: photoForm
+          });
+
+          if (!photoResponse.ok) {
+            throw new Error("Server Google Drive gagal menerima foto.");
+          }
+
+          const responseText = await photoResponse.text();
+
+          console.log("RESPONS APPS SCRIPT:", responseText);
+
+          let photoResult;
+
+          try {
+            photoResult = JSON.parse(responseText);
+          } catch (error) {
+            throw new Error("Respons upload foto bukan JSON yang valid.");
+          }
+
+          if (!photoResult.success) {
+            throw new Error(
+              photoResult.message || "Upload foto ke Google Drive gagal."
+            );
+          }
+
+          // Ganti URL foto hanya jika foto baru berhasil diupload.
+          if (fotoKMBaru) {
+            if (!photoResult.fotoKM) {
+              throw new Error("URL Foto KM baru tidak ditemukan.");
+            }
+            fotoKM = photoResult.fotoKM;
+          }
+
+          if (fotoBuktiBaru) {
+            if (!photoResult.fotoBukti) {
+              throw new Error("URL Foto Bukti baru tidak ditemukan.");
+            }
+            fotoBukti = photoResult.fotoBukti;
+          }
+
+          console.log("FOTO KM TERBARU:", fotoKM);
+          console.log("FOTO BUKTI TERBARU:", fotoBukti);
+        }
+
+        // =====================================
+        // 6. SIAPKAN DATA UNTUK SUPABASE
+        // =====================================
+
+        const now = new Date();
+
+        const transaksiUpdate = {
+          tanggal: getField("Date"),
+
+          fungsi: getField("Fungsi"),
+
+          wkp: getField("WKP"),
+
+          discription: getField("Discription"),
+
+          driver: getField("Driver"),
+
+          krp_nopol: getField("KRP-Nopol"),
+
+          km_awal: toNumber(getField("KM awal")),
+
+          km_akhir: toNumber(getField("KM akhir")),
+
+          real_perjalanan: toNumber(getField("Real perjalanan")),
+
+          rasio_bbm: toNumber(getField("Rasio BBM (L)")),
+
+          qty: toNumber(getField("QTY (L)")),
+
+          create_reservation: savedName,
+
+          rasio_bbm_terinput: getField("Rasio BBM terinput"),
+
+          tempat_pengisian: getField("Tempat Pengisian"),
+
+          foto_km: fotoKM,
+
+          foto_bukti: fotoBukti || null,
+
+          jam_update_data: getWIBTimestamp(),
+
+          updated_at: now.toISOString()
+        };
+
+        // =====================================
+        // 7. UPDATE BARIS TRANSAKSI YANG SAMA
+        // =====================================
+
+        console.log("ID TRANSAKSI YANG DIUPDATE:", editSupabaseId);
+        console.log("DATA UPDATE SUPABASE:", transaksiUpdate);
+
+        const { data: updatedData, error: updateError } = await supabaseClient
+          .from("transaksi_bbm")
+          .update(transaksiUpdate)
+          .eq("id", editSupabaseId)
+          .select()
+          .maybeSingle();
+
+        if (updateError) {
+          throw new Error("Gagal memperbarui Supabase: " + updateError.message);
+        }
+
+        if (!updatedData) {
+          throw new Error(
+            "Transaksi tidak ditemukan atau tidak berhasil diperbarui."
+          );
+        }
+
+        console.log("UPDATE SUPABASE BERHASIL:", updatedData);
+
+        // =====================================
+        // 8. NOTIFIKASI BERHASIL
+        // =====================================
+
+        if (statusEl) {
+          statusEl.textContent =
+            "✅ Update berhasil! Data Supabase dan foto Google Drive telah diperbarui.";
+        }
+
+        // =====================================
+        // 9. RESET FORM DAN STATUS EDIT
+        // =====================================
+
+        form.reset();
+
+        const cr = document.getElementById("createReservation");
+        if (cr) cr.value = savedName;
+
+        updatedPhotoKMBase64 = "";
+        updatedPhotoKMLink = "";
+
+        updatedPhotoBase64 = "";
+        updatedPhotoLink = "";
+
+        submitPhotoKMBase64 = "";
+        submitPhotoKMLink = "";
+
+        submitPhotoBuktiBase64 = "";
+        submitPhotoBuktiLink = "";
+
+        editSupabaseId = null;
+        editSupabaseData = null;
+
+        // =====================================
+        // 10. BERSIHKAN INPUT FOTO DAN PREVIEW
+        // =====================================
+
+        const fileKM = document.getElementById("updatePhotoKM");
+        const fileBukti = document.getElementById("updatePhotoBukti");
+
+        const linkKM = document.getElementById("linkPhotoKM");
+        const linkBukti = document.getElementById("linkPhotoBukti");
+
+        if (fileKM) fileKM.value = "";
+        if (fileBukti) fileBukti.value = "";
+
+        if (linkKM) linkKM.value = "";
+        if (linkBukti) linkBukti.value = "";
+
+        if (previewKM) previewKM.removeAttribute("src");
+        if (previewBukti) previewBukti.removeAttribute("src");
+
+        if (containerKM) containerKM.style.display = "none";
+        if (containerBukti) containerBukti.style.display = "none";
+
+        alert("✅ Data berhasil diperbarui di Supabase!");
+      } catch (err) {
+        console.error("UPDATE BBM ERROR:", err);
+
+        if (statusEl) {
+          statusEl.textContent = "❌ Gagal update: " + err.message;
+        }
+
+        alert("Gagal update: " + err.message);
+      } finally {
+        if (loading) loading.style.display = "none";
+      }
     });
   }
 
- 
-/* ---------- MULAI POLLING ONLINE USERS ---------- */
-fetchOnlineUsers();
+  /* ---------- MULAI POLLING ONLINE USERS ---------- */
+  fetchOnlineUsers();
 
-setInterval(() => {
-  if (!document.hidden) {
-    fetchOnlineUsers();
-  }
-}, 15000);
-
+  setInterval(() => {
+    if (!document.hidden) {
+      fetchOnlineUsers();
+    }
+  }, 15000);
 
   /* ---------- MULAI CEK DATA BELUM UPDATE ---------- */
   checkUnupdatedData();
@@ -1455,7 +2509,6 @@ setInterval(() => {
   /* ---------- MUAT BIODATA ---------- */
   muatBiodataBBM();
 });
-
 
 /* =====================================================
    RENDER ANALISA BBM PER KENDARAAN
@@ -1499,18 +2552,21 @@ function angkaAnalisa(value) {
 
 // Pengaman teks sebelum dimasukkan ke HTML
 function escapeAnalisaHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[char]);
+  return String(value ?? "").replace(
+    /[&<>"']/g,
+    (char) =>
+      ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      }[char])
+  );
 }
 
 // Fungsi utama render
 function renderAnalisaBBMKendaraan(data, response) {
-
   const history = Array.isArray(data) ? data : [];
 
   const totalPengisian = history.length;
@@ -1526,9 +2582,7 @@ function renderAnalisaBBMKendaraan(data, response) {
   );
 
   // Rasio agregat: total perjalanan / total liter
-  const rasio = totalBBM > 0
-    ? totalKM / totalBBM
-    : 0;
+  const rasio = totalBBM > 0 ? totalKM / totalBBM : 0;
 
   // ==============================
   // UPDATE KPI
@@ -1551,9 +2605,7 @@ function renderAnalisaBBMKendaraan(data, response) {
   }
 
   if (elRasio) {
-    elRasio.textContent = rasio > 0
-      ? "1:" + formatAngkaAnalisa(rasio, 2)
-      : "0";
+    elRasio.textContent = rasio > 0 ? "1:" + formatAngkaAnalisa(rasio, 2) : "0";
   }
 
   // ==============================
@@ -1580,12 +2632,9 @@ function renderAnalisaBBMKendaraan(data, response) {
   // ==============================
   // UPDATE TABEL
   // ==============================
-  const tbody = document.querySelector(
-    "#analysisDriverTable tbody"
-  );
+  const tbody = document.querySelector("#analysisDriverTable tbody");
 
   if (tbody) {
-
     if (history.length === 0) {
       tbody.innerHTML = `
         <tr>
@@ -1596,38 +2645,40 @@ function renderAnalisaBBMKendaraan(data, response) {
         </tr>
       `;
     } else {
-
       // Terbaru ditampilkan paling atas
       const sortedHistory = [...history].reverse();
 
-      tbody.innerHTML = sortedHistory.map(item => {
+      tbody.innerHTML = sortedHistory
+        .map((item) => {
+          const foto = item["Foto Driver"] || "";
+          const nama = item["Driver"] || "-";
 
-        const foto = item["Foto Driver"] || "";
-        const nama = item["Driver"] || "-";
-
-        const fotoHTML = foto
-          ? `<img
+          const fotoHTML = foto
+            ? `<img
                src="${escapeAnalisaHTML(foto)}"
                alt="Foto ${escapeAnalisaHTML(nama)}"
                class="analysis-driver-photo"
                onerror="this.style.display='none';"
              >`
-          : `<div class="analysis-no-photo">No Photo</div>`;
+            : `<div class="analysis-no-photo">No Photo</div>`;
 
-        return `
+          return `
           <tr>
             <td>${fotoHTML}</td>
-            <td>${escapeAnalisaHTML(item["Date"] || "-")}</td>
+            <td>${escapeAnalisaHTML(item["Tanggal"] || "-")}</td>
             <td>${escapeAnalisaHTML(nama)}</td>
             <td>${escapeAnalisaHTML(item["KRP-Nopol"] || "-")}</td>
             <td>${formatAngkaAnalisa(angkaAnalisa(item["KM awal"]))}</td>
             <td>${formatAngkaAnalisa(angkaAnalisa(item["KM akhir"]))}</td>
-            <td>${formatAngkaAnalisa(angkaAnalisa(item["Real perjalanan"]))}</td>
+            <td>${formatAngkaAnalisa(
+              angkaAnalisa(item["Real perjalanan"])
+            )}</td>
             <td>${formatAngkaAnalisa(angkaAnalisa(item["QTY (L)"]), 2)}</td>
             <td>${escapeAnalisaHTML(item["Rasio BBM terinput"] || "-")}</td>
           </tr>
         `;
-      }).join("");
+        })
+        .join("");
     }
   }
 
@@ -1636,10 +2687,7 @@ function renderAnalisaBBMKendaraan(data, response) {
   // Grafik jumlah BBM per transaksi
   // ==============================
   renderGrafikAnalisaBBM(history);
-
 }
-
-
 
 // =====================================================
 // PROFESSIONAL LINE CHART - ANALISA BBM
@@ -1660,21 +2708,23 @@ function renderGrafikAnalisaBBM(history) {
 
   // Urutkan berdasarkan tanggal, lalu ambil 12 transaksi terbaru
   const chartData = [...history]
-    .sort((a, b) => String(a["Date"] || "").localeCompare(String(b["Date"] || "")))
+    .sort((a, b) =>
+      String(a["Tanggal"] || "").localeCompare(String(b["Tanggal"] || ""))
+    )
     .slice(-12);
 
-  const values = chartData.map(item => angkaAnalisa(item["QTY (L)"]));
-  
+  const values = chartData.map((item) => angkaAnalisa(item["QTY (L)"]));
+
   // --- UPGRADE: Skala Y-Axis Dinamis yang lebih rapi ---
   const maxBBM = Math.max(...values, 1);
   // Membulatkan ke atas ke kelipatan 10 terdekat agar angka rapi (misal 56 -> 60)
-  const yMax = Math.ceil(maxBBM / 10) * 10 || 10; 
+  const yMax = Math.ceil(maxBBM / 10) * 10 || 10;
   const yMin = 0;
 
   // Dimensi SVG
   const width = 900;
   const height = 320;
-  const left = 65;  // Padding kiri untuk sumbu Y
+  const left = 65; // Padding kiri untuk sumbu Y
   const right = 30; // Padding kanan
   const top = 30;
   const bottom = 60; // Padding bawah untuk tanggal
@@ -1685,24 +2735,31 @@ function renderGrafikAnalisaBBM(history) {
   // Posisi titik grafik
   const points = chartData.map((item, index) => {
     // Jika hanya 1 data, posisikan di tengah
-    const x = chartData.length === 1
-      ? left + chartWidth / 2
-      : left + (index / (chartData.length - 1)) * chartWidth;
+    const x =
+      chartData.length === 1
+        ? left + chartWidth / 2
+        : left + (index / (chartData.length - 1)) * chartWidth;
 
     const qty = angkaAnalisa(item["QTY (L)"]);
     const y = top + chartHeight - ((qty - yMin) / (yMax - yMin)) * chartHeight;
 
     return {
-      x, y, qty,
-      date: item["Date"] || "-",
+      x,
+      y,
+      qty,
+      date: item["Tanggal"] || "-",
       driver: item["Driver"] || "-",
       nopol: item["KRP-Nopol"] || "-"
     };
   });
 
   // Garis path
-  const linePath = points.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`).join(" ");
-  const areaPath = `${linePath} L ${points[points.length - 1].x} ${top + chartHeight} L ${points[0].x} ${top + chartHeight} Z`;
+  const linePath = points
+    .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`)
+    .join(" ");
+  const areaPath = `${linePath} L ${points[points.length - 1].x} ${
+    top + chartHeight
+  } L ${points[0].x} ${top + chartHeight} Z`;
 
   // --- UPGRADE: Grid Horizontal & Vertikal ---
   let gridHTML = "";
@@ -1711,17 +2768,28 @@ function renderGrafikAnalisaBBM(history) {
     const y = top + (chartHeight / 4) * i;
     const value = yMax - (yMax / 4) * i;
     gridHTML += `
-      <line x1="${left}" y1="${y}" x2="${width - right}" y2="${y}" class="line-chart-grid" />
-      <text x="${left - 15}" y="${y + 4}" text-anchor="end" class="line-chart-axis-text">${formatAngkaAnalisa(value, 0)}</text>
+      <line x1="${left}" y1="${y}" x2="${
+      width - right
+    }" y2="${y}" class="line-chart-grid" />
+      <text x="${left - 15}" y="${
+      y + 4
+    }" text-anchor="end" class="line-chart-axis-text">${formatAngkaAnalisa(
+      value,
+      0
+    )}</text>
     `;
   }
   // Vertical Lines (Mengikuti titik X)
-  points.forEach(p => {
-    gridHTML += `<line x1="${p.x}" y1="${top}" x2="${p.x}" y2="${top + chartHeight}" class="line-chart-grid-vertical" />`;
+  points.forEach((p) => {
+    gridHTML += `<line x1="${p.x}" y1="${top}" x2="${p.x}" y2="${
+      top + chartHeight
+    }" class="line-chart-grid-vertical" />`;
   });
 
   // --- UPGRADE: Titik dengan data-attribute untuk Tooltip ---
-  const circlesHTML = points.map(p => `
+  const circlesHTML = points
+    .map(
+      (p) => `
     <g class="line-chart-point-group">
       <circle cx="${p.x}" cy="${p.y}" r="11" class="line-chart-point-glow" />
       <circle 
@@ -1735,19 +2803,25 @@ function renderGrafikAnalisaBBM(history) {
         data-nopol="${escapeAnalisaHTML(p.nopol)}"
       />
     </g>
-  `).join("");
+  `
+    )
+    .join("");
 
   // --- UPGRADE: Anti Tumpukan Label Tanggal ---
   // Jika data > 7, tampilkan tanggal selang-seling
-  const labelInterval = chartData.length > 7 ? 2 : 1; 
-  const labelsHTML = points.map((p, i) => {
-    if (i % labelInterval !== 0 && i !== points.length - 1) return ""; 
-    return `
-      <text x="${p.x}" y="${height - 25}" text-anchor="middle" class="line-chart-date">
+  const labelInterval = chartData.length > 7 ? 2 : 1;
+  const labelsHTML = points
+    .map((p, i) => {
+      if (i % labelInterval !== 0 && i !== points.length - 1) return "";
+      return `
+      <text x="${p.x}" y="${
+        height - 25
+      }" text-anchor="middle" class="line-chart-date">
         ${escapeAnalisaHTML(String(p.date).slice(5))}
       </text>
     `;
-  }).join("");
+    })
+    .join("");
 
   const lastPoint = points[points.length - 1];
 
@@ -1819,7 +2893,7 @@ function renderGrafikAnalisaBBM(history) {
   const chartBox = container.querySelector(".professional-line-chart");
   const pointsList = container.querySelectorAll(".line-chart-point");
 
-  pointsList.forEach(point => {
+  pointsList.forEach((point) => {
     // Saat mouse masuk
     point.addEventListener("mouseenter", (e) => {
       const date = point.getAttribute("data-date");
@@ -1829,7 +2903,9 @@ function renderGrafikAnalisaBBM(history) {
 
       // Isi konten tooltip
       tooltip.querySelector(".tooltip-date").textContent = date;
-      tooltip.querySelector(".tooltip-val").innerHTML = `${qty} <span>Liter</span>`;
+      tooltip.querySelector(
+        ".tooltip-val"
+      ).innerHTML = `${qty} <span>Liter</span>`;
       tooltip.querySelector(".t-driver").textContent = `👤 ${driver}`;
       tooltip.querySelector(".t-nopol").textContent = `🚗 ${nopol}`;
 
@@ -1838,7 +2914,7 @@ function renderGrafikAnalisaBBM(history) {
       const chartRect = chartBox.getBoundingClientRect();
 
       // Posisi X & Y di dalam chart
-      let tooltipX = rect.left - chartRect.left + (rect.width / 2);
+      let tooltipX = rect.left - chartRect.left + rect.width / 2;
       let tooltipY = rect.top - chartRect.top;
 
       // Cegah tooltip keluar dari sisi kiri/kanan
@@ -1859,9 +2935,7 @@ function renderGrafikAnalisaBBM(history) {
   });
 }
 
-
 function toggleBBMAnalysis() {
-
   const drawer = document.getElementById("bbmAnalysisDrawer");
   const button = document.getElementById("bbmAnalysisToggle");
 
@@ -1876,10 +2950,7 @@ function toggleBBMAnalysis() {
   button.title = isOpen
     ? "Tutup Analisa Pengisian BBM"
     : "Buka Analisa Pengisian BBM";
-
 }
-
-
 
 function prepareBookClosing() {
   const wrapper = document.querySelector(".dashboard-wrapper");
@@ -1891,14 +2962,11 @@ function prepareBookClosing() {
 
   if (!left || !right || !center) return;
 
-  const centerX =
-    center.offsetLeft + center.offsetWidth / 2;
+  const centerX = center.offsetLeft + center.offsetWidth / 2;
 
-  const leftHinge =
-    left.offsetLeft + left.offsetWidth;
+  const leftHinge = left.offsetLeft + left.offsetWidth;
 
-  const rightHinge =
-    right.offsetLeft;
+  const rightHinge = right.offsetLeft;
 
   const leftWidth = left.offsetWidth;
   const rightWidth = right.offsetWidth;
@@ -1908,29 +2976,22 @@ function prepareBookClosing() {
     !rightWidth ||
     centerX <= leftHinge ||
     centerX >= rightHinge
-  ) return;
+  )
+    return;
 
-  const angle = 165 * Math.PI / 180;
+  const angle = (165 * Math.PI) / 180;
   const projection = Math.abs(Math.cos(angle));
 
   const leftDistance = centerX - leftHinge;
   const rightDistance = rightHinge - centerX;
 
-  const leftScale =
-    leftDistance / (leftWidth * projection);
+  const leftScale = leftDistance / (leftWidth * projection);
 
-  const rightScale =
-    rightDistance / (rightWidth * projection);
+  const rightScale = rightDistance / (rightWidth * projection);
 
-  wrapper.style.setProperty(
-    "--close-left-scale",
-    leftScale
-  );
+  wrapper.style.setProperty("--close-left-scale", leftScale);
 
-  wrapper.style.setProperty(
-    "--close-right-scale",
-    rightScale
-  );
+  wrapper.style.setProperty("--close-right-scale", rightScale);
 }
 
 window.addEventListener("load", prepareBookClosing);
