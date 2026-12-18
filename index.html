@@ -121,7 +121,10 @@
 
           <div class="frame-menu-title">NAVIGASI APLIKASI</div>
 
-          <button onclick="showSection('dashboardBBMSection', true)"><span class="nav-icon"></span><span>Dashboard BBM</span></button>
+         <button type="button" onclick="window.open('https://emd-syestem.github.io/DASBORD.KONSUMSI_BBM-KRP-/', '_blank')">
+            <span class="nav-icon"></span>
+            <span>Dashbord kunsumsi BBM</span>
+          </button>
 
           <button type="button" onclick="window.open('https://emd-syestem.github.io/Report.BBM/', '_blank')">
             <span class="nav-icon"></span>
@@ -153,8 +156,8 @@
             <span>Job Report VTS</span>
           </button>
 
-          <button onclick="showSection('vehicleChartSection', true)"><span class="nav-icon"></span><span>Report Grafik per Kendaraan</span></button>
-          <button onclick="showSection('driverChartSection', true)"><span class="nav-icon"></span><span>Report Grafik per Driver</span></button>
+          
+          
         </div>
       </div>
 
@@ -945,6 +948,7 @@
        SCRIPT UTAMA
   ========================================== -->
   <script src="./script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 </body>
 </html>
