@@ -11,7 +11,288 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="responsive-override.css"> 
+  <link rel="stylesheet" href="responsive-override.css">
+
+  <!-- ==========================================
+       CSS WIDGET WHATSAPP KRP + POPUP WHATSAPP WEB
+     ========================================== -->
+  <style id="wa-krp-style">
+    .wa-widget {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 999998;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .wa-toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Tombol kecil untuk buka daftar kontak cepat */
+    .wa-contacts-btn {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255,255,255,0.85);
+      background: linear-gradient(145deg, rgba(20,45,75,0.92), rgba(8,25,45,0.96));
+      color: #eaf6ff;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow:
+        0 6px 15px rgba(0,0,0,0.4),
+        0 0 10px rgba(37,211,102,0.35),
+        inset 0 1px 2px rgba(255,255,255,0.4);
+      transition: all 0.2s ease;
+    }
+
+    .wa-contacts-btn:hover {
+      transform: translateY(-2px);
+      border-color: #25D366;
+      box-shadow:
+        0 8px 20px rgba(0,0,0,0.5),
+        0 0 18px rgba(37,211,102,0.6);
+    }
+
+    .wa-toggle {
+      position: relative;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #25D366, #128C7E);
+      border: 2px solid rgba(255,255,255,0.9);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 8px 20px rgba(0,0,0,0.45),
+        0 0 15px rgba(37,211,102,0.6),
+        inset 0 2px 4px rgba(255,255,255,0.5);
+      transition: all 0.25s ease;
+    }
+
+    .wa-toggle:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow:
+        0 12px 28px rgba(0,0,0,0.55),
+        0 0 25px rgba(37,211,102,0.9),
+        inset 0 2px 4px rgba(255,255,255,0.6);
+    }
+
+    .wa-toggle::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2px solid rgba(37,211,102,0.5);
+      animation: wa-pulse 2s infinite;
+      pointer-events: none;
+    }
+
+    @keyframes wa-pulse {
+      0%   { transform: scale(0.9); opacity: 1; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+
+    .wa-panel {
+      position: absolute;
+      bottom: 76px;
+      right: 0;
+      width: 320px;
+      max-width: calc(100vw - 48px);
+      background: linear-gradient(145deg,
+        rgba(20, 45, 75, 0.95),
+        rgba(8, 25, 45, 0.98));
+      border: 2px solid rgba(150, 220, 255, 0.55);
+      border-top: 4px solid rgba(255, 255, 255, 0.85);
+      border-bottom: 8px solid rgba(0, 35, 65, 0.8);
+      border-radius: 20px;
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.7),
+        0 0 25px rgba(100, 200, 255, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      overflow: hidden;
+      transform-origin: bottom right;
+      animation: wa-panel-in 0.3s ease;
+      z-index: 999999;
+    }
+
+    @keyframes wa-panel-in {
+      from { opacity: 0; transform: scale(0.85) translateY(20px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .wa-panel.hidden { display: none; }
+
+    .wa-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 16px 18px;
+      background: linear-gradient(135deg,
+        rgba(37,211,102,0.25),
+        rgba(18,140,126,0.15));
+      border-bottom: 1px solid rgba(150, 220, 255, 0.25);
+    }
+
+    .wa-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    }
+
+    .wa-subtitle {
+      font-size: 10px;
+      color: #b8d8f0;
+      margin-top: 3px;
+    }
+
+    .wa-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #fff;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .wa-close:hover {
+      background: rgba(255, 80, 80, 0.35);
+      border-color: rgba(255, 120, 120, 0.6);
+    }
+
+    .wa-contacts {
+      max-height: 340px;
+      overflow-y: auto;
+      padding: 8px;
+    }
+
+    .wa-contacts::-webkit-scrollbar { width: 5px; }
+    .wa-contacts::-webkit-scrollbar-thumb {
+      background: rgba(150, 220, 255, 0.4);
+      border-radius: 10px;
+    }
+
+    .wa-contact {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      margin-bottom: 6px;
+      border-radius: 12px;
+      text-decoration: none;
+      background: linear-gradient(145deg,
+        rgba(255,255,255,0.08),
+        rgba(100,200,255,0.04));
+      border: 1px solid rgba(150, 220, 255, 0.2);
+      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wa-contact:hover {
+      background: linear-gradient(145deg,
+        rgba(37,211,102,0.25),
+        rgba(18,140,126,0.15));
+      border-color: rgba(37, 211, 102, 0.6);
+      transform: translateX(4px);
+      box-shadow: 0 4px 15px rgba(37,211,102,0.3);
+    }
+
+    .wa-contact:last-child { margin-bottom: 0; }
+
+    .wa-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #25D366, #128C7E);
+      border: 2px solid rgba(255,255,255,0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 900;
+      font-size: 16px;
+      flex-shrink: 0;
+      box-shadow:
+        0 3px 8px rgba(0,0,0,0.35),
+        inset 0 2px 3px rgba(255,255,255,0.5);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+    }
+
+    .wa-info { min-width: 0; flex: 1; }
+
+    .wa-name {
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+      margin-bottom: 3px;
+    }
+
+    .wa-desc {
+      font-size: 10px;
+      color: #a8c8e0;
+      font-weight: 500;
+    }
+
+    .wa-arrow {
+      color: #25D366;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .wa-web-btn {
+      margin: 10px 12px 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255,255,255,0.85);
+      background: linear-gradient(145deg, #25D366, #128C7E);
+      color: #fff;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 5px 14px rgba(0,0,0,0.35), inset 0 2px 3px rgba(255,255,255,0.45);
+      transition: 0.2s ease;
+    }
+
+    .wa-web-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 480px) {
+      .wa-widget { bottom: 16px; right: 16px; }
+      .wa-toggle { width: 52px; height: 52px; }
+      .wa-panel { width: 280px; bottom: 68px; }
+    }
+  </style>
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" sizes="32x32" href="https://i.postimg.cc/3rVQZSTb/Logo-pertamina-emd.jpg">
@@ -121,7 +402,13 @@
 
           <div class="frame-menu-title">NAVIGASI APLIKASI</div>
 
-         <button type="button" onclick="window.open('https://emd-syestem.github.io/DASBORD.KONSUMSI_BBM-KRP-/', '_blank')">
+          <!-- TOMBOL BARU: WHATSAPP WEB POPUP -->
+          <button type="button" onclick="bukaWhatsAppWeb()">
+            <span class="nav-icon"></span>
+            <span>WhatsApp Web (Chat Masuk)</span>
+          </button>
+
+          <button type="button" onclick="window.open('https://emd-syestem.github.io/DASBORD.KONSUMSI_BBM-KRP-/', '_blank')">
             <span class="nav-icon"></span>
             <span>Dashbord kunsumsi BBM</span>
           </button>
@@ -156,8 +443,6 @@
             <span>Job Report VTS</span>
           </button>
 
-          
-          
         </div>
       </div>
 
@@ -306,7 +591,6 @@
                       <option>Andi Jasa</option>
                       <option>Andi Susilo</option>
                       <option>Andika Saputra</option>
-                      <option>Agung Pratama</option>
                       <option>Andre Nova</option>
                       <option>Andrean Rudi</option>
                       <option>Andrian Abel Pratama</option>
@@ -594,7 +878,6 @@
                       <option>B.A.U-Adera 4</option>
                       <option>B.A.U-SKK</option>
                       <option>Mesin Rumput & chaiNsaw Gudang</option>
-
                     </select>
                   </div>
                   <div class="form-group">
@@ -639,7 +922,6 @@
                       <option>SPBU-Umum</option>
                     </select>
                   </div>
-
                 </div>
               </form>
 
@@ -649,15 +931,11 @@
                 <!-- FOTO KM -->
                 <div class="form-group foto-km">
                   <label>📷 Upload / Paste Foto KM (saat Submit):</label>
-
                   <input type="file" id="submitPhotoKM" accept="image/*">
-
                   <input type="text" id="linkPhotoKM" placeholder="Link foto KM (Drive atau lainnya)" style="margin-top:8px;">
-
                   <small style="color:gray;">
                     Upload file / paste link / klik area ini lalu Ctrl+V
                   </small>
-
                   <div id="previewKMContainer" style="display:none;margin-top:10px;">
                     <img id="previewKM" style="max-width:120px;border-radius:8px;">
                   </div>
@@ -666,15 +944,11 @@
                 <!-- FOTO BUKTI -->
                 <div class="form-group foto-bukti">
                   <label>📷 Upload / Paste Foto Bukti (saat Update):</label>
-
                   <input type="file" id="updatePhotoBukti" accept="image/*">
-
                   <input type="text" id="linkPhotoBukti" placeholder="Link foto Bukti (Drive atau lainnya)" style="margin-top:8px;">
-
                   <small style="color:gray;">
                     Upload file / paste link / klik area ini lalu Ctrl+V
                   </small>
-
                   <div id="previewBuktiContainer" style="display:none;margin-top:10px;">
                     <img id="previewBukti" style="max-width:120px;border-radius:8px;">
                   </div>
@@ -698,101 +972,73 @@
       <!-- ==========================================
            FRAME KANAN
       ========================================== -->
-
       <div class="frame-right">
-
         <div class="right-frame-content">
 
           <!-- PANEL ATAS: BIODATA DRIVER -->
           <div class="right-info-card driver-card">
-
             <div class="right-card-title">
               <span></span> IDENTITAS DRIVER
             </div>
 
             <div class="right-card-body">
-
               <div class="right-photo-box">
                 <img id="driverPhoto" src="" alt="Foto Driver" onerror="this.style.display='none'">
-                <div class="photo-placeholder">
-                  FOTO DRIVER
-                </div>
+                <div class="photo-placeholder">FOTO DRIVER</div>
               </div>
 
               <div class="right-biodata">
                 <div class="info-heading">BIODATA DRIVER</div>
-
                 <div class="info-item">
                   <span>Nama Driver</span>
                   <strong id="driverName">-</strong>
                 </div>
-
                 <div class="info-item">
                   <span>Departement</span>
                   <strong id="driverBadge">-</strong>
                 </div>
-
                 <div class="info-item">
                   <span>lokasi</span>
                   <strong id="driverFunction">-</strong>
                 </div>
-
                 <div class="info-item">
                   <span>Scedul</span>
                   <strong id="driverStatus">-</strong>
                 </div>
               </div>
-
             </div>
           </div>
 
           <!-- PANEL BAWAH: IDENTITAS KENDARAAN -->
           <div class="right-info-card vehicle-card">
-
-            <div class="right-card-title">
-              IDENTITAS KENDARAAN
-            </div>
+            <div class="right-card-title">IDENTITAS KENDARAAN</div>
 
             <div class="vehicle-photo-box">
               <img id="vehiclePhoto" src="" alt="Foto Kendaraan" onerror="this.style.display='none'">
-
-              <div class="photo-placeholder">
-                FOTO KENDARAAN
-              </div>
+              <div class="photo-placeholder">FOTO KENDARAAN</div>
             </div>
 
             <div class="vehicle-data">
-
-              <div class="info-heading">
-                DATA IDENTITAS KENDARAAN
-              </div>
-
+              <div class="info-heading">DATA IDENTITAS KENDARAAN</div>
               <div class="vehicle-data-grid">
-
                 <div class="info-item">
                   <span>Fleet Code</span>
                   <strong id="vehicleNumber">-</strong>
                 </div>
-
                 <div class="info-item">
                   <span>Jenis Kendaraan</span>
                   <strong id="vehiclePlate">-</strong>
                 </div>
-
                 <div class="info-item">
                   <span>Kapasitas Tanki BBM</span>
                   <strong id="vehicleType">-</strong>
                 </div>
-
               </div>
             </div>
           </div>
 
         </div>
-        <!-- /.right-frame-content -->
-
       </div>
-      <!-- /.frame-right -->
 
     </div>
     <!-- /.dashboard-wrapper -->
@@ -800,89 +1046,58 @@
     <!-- ==========================================
          SLIDE PANEL ANALISA PENGISIAN BBM DRIVER
     ========================================== -->
-
     <div id="bbmAnalysisDrawer" class="bbm-analysis-drawer">
-
-      <!-- TOMBOL SLIDE -->
       <button type="button" id="bbmAnalysisToggle" class="bbm-analysis-toggle" onclick="toggleBBMAnalysis()" aria-expanded="false" aria-controls="bbmAnalysisContent" title="Buka Analisa Pengisian BBM">
-
         <span class="slide-arrow">◀</span>
-
       </button>
 
-      <!-- KONTEN PANEL -->
       <div class="bbm-analysis-content" id="bbmAnalysisContent">
-
-        <!-- HEADER ANALISA -->
         <div class="bbm-analysis-header">
-
           <h2>ANALISA PENGISIAN BBM DRIVER</h2>
-
           <span class="analysis-header-subtitle">
             FUEL EFFICIENCY MONITORING SYSTEM
           </span>
-
         </div>
 
         <div class="bbm-analysis-body">
-
-          <!-- INFORMASI -->
           <div class="analysis-welcome">
-
             <h3>ANALISA PENGISIAN BBM</h3>
-
             <p>
               Monitoring dan evaluasi konsumsi BBM kendaraan
               berdasarkan data perjalanan dan pengisian BBM.
             </p>
-
           </div>
 
-          <!-- KPI ANALISA -->
           <div class="analysis-kpi-grid">
-
             <div class="analysis-kpi">
               <span>Total Pengisian</span>
               <strong id="analysisTotalPengisian">0</strong>
             </div>
-
             <div class="analysis-kpi">
               <span>Total BBM (Liter)</span>
               <strong id="analysisTotalBBM">0</strong>
             </div>
-
             <div class="analysis-kpi">
               <span>Total Perjalanan (KM)</span>
               <strong id="analysisTotalKM">0</strong>
             </div>
-
             <div class="analysis-kpi">
               <span>Rata-rata Rasio BBM</span>
               <strong id="analysisRasioBBM">0</strong>
             </div>
-
           </div>
 
-          <!-- GRAFIK ANALISA -->
           <div class="analysis-chart-box">
-
             <h3>GRAFIK ANALISA PENGISIAN BBM</h3>
-
             <div id="analysisChartContainer">
               <p>Grafik analisa akan ditampilkan di sini.</p>
             </div>
-
           </div>
 
-          <!-- TABEL ANALISA -->
           <div class="analysis-table-box">
-
             <h3>DETAIL ANALISA PENGISIAN DRIVER</h3>
-
             <div class="analysis-table-scroll">
-
               <table id="analysisDriverTable">
-
                 <thead>
                   <tr>
                     <th>Photo Driver</th>
@@ -896,41 +1111,24 @@
                     <th>Rasio BBM terinput</th>
                   </tr>
                 </thead>
-
                 <tbody>
                   <tr>
-                    <td colspan="9">
-                      Menunggu data analisa...
-                    </td>
+                    <td colspan="9">Menunggu data analisa...</td>
                   </tr>
                 </tbody>
-
               </table>
-
             </div>
           </div>
-
         </div>
-        <!-- /.bbm-analysis-body -->
-
       </div>
-      <!-- /.bbm-analysis-content -->
-
     </div>
-    <!-- /.bbm-analysis-drawer -->
 
     <!-- ==========================================
          PANEL NOTIFIKASI
     ========================================== -->
-
     <div id="messagePanel" class="message-panel hidden">
-
       <h3>Data Belum Diperbarui</h3>
-
-      <ul id="messageList">
-        <!-- Isi ini akan di-generate oleh JS -->
-      </ul>
-
+      <ul id="messageList"></ul>
     </div>
 
     <div id="loading" style="display:none;" class="loading-overlay">
@@ -944,18 +1142,239 @@
   </div>
   <!-- /.app-wrapper -->
 
-  
-<!-- ==========================================
-     LIBRARY SUPABASE
-========================================== -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- ==========================================
+       LIBRARY SUPABASE
+  ========================================== -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<!-- ==========================================
-     SCRIPT UTAMA APLIKASI
-========================================== -->
-<script src="./script.js"></script>
-</body>
-</html>
+  <!-- ==========================================
+       SCRIPT UTAMA APLIKASI
+  ========================================== -->
+  <script src="./script.js"></script>
+
+  <!-- ==========================================
+       WIDGET WHATSAPP KRP + POPUP WHATSAPP WEB
+  ========================================== -->
+  <div id="waWidget" class="wa-widget">
+
+    <div id="waPanel" class="wa-panel hidden">
+      <div class="wa-header">
+        <div>
+          <div class="wa-title">💬 Hubungi Tim KRP</div>
+          <div class="wa-subtitle">Kontak cepat via WhatsApp</div>
+        </div>
+        <button id="waClose" class="wa-close" aria-label="Tutup">×</button>
+      </div>
+
+      <div class="wa-contacts">
+  <a href="https://web.whatsapp.com/send?phone=628117481338&text=Halo%20Dispatcher%2C%20saya%20ingin%20bertanya%20tentang%20Monitoring%20BBM%20KRP."
+     class="wa-contact wa-contact-dynamic"
+     data-phone="628117481338"
+     data-text="Halo Dispatcher, saya ingin bertanya tentang Monitoring BBM KRP.">
+    <div class="wa-avatar">D</div>
+    <div class="wa-info">
+      <div class="wa-name">Dispatcher</div>
+      <div class="wa-desc">+62 811-7481-338</div>
+    </div>
+    <div class="wa-arrow">›</div>
+  </a>
+
+  <a href="https://web.whatsapp.com/send?phone=6281368880205&text=Halo%20HSE%20DV%20Field%2C%20saya%20ingin%20bertanya."
+     class="wa-contact wa-contact-dynamic"
+     data-phone="6281368880205"
+     data-text="Halo HSE DV Field, saya ingin bertanya.">
+    <div class="wa-avatar">H</div>
+    <div class="wa-info">
+      <div class="wa-name">HSE DV Field</div>
+      <div class="wa-desc">+62 813-6888-0205</div>
+    </div>
+    <div class="wa-arrow">›</div>
+  </a>
+
+  <a href="https://web.whatsapp.com/send?phone=6289988776655&text=Halo%20HSE%20DV%20Zona%2C%20saya%20ingin%20bertanya."
+     class="wa-contact wa-contact-dynamic"
+     data-phone="6289988776655"
+     data-text="Halo HSE DV Zona, saya ingin bertanya.">
+    <div class="wa-avatar">Z</div>
+    <div class="wa-info">
+      <div class="wa-name">HSE DV Zona</div>
+      <div class="wa-desc">+62 899-8877-6655</div>
+    </div>
+    <div class="wa-arrow">›</div>
+  </a>
+
+  <a href="https://web.whatsapp.com/send?phone=62895382281515&text=Halo%20Teknisi%20VTS%2C%20saya%20ingin%20bertanya."
+     class="wa-contact wa-contact-dynamic"
+     data-phone="62895382281515"
+     data-text="Halo Teknisi VTS, saya ingin bertanya.">
+    <div class="wa-avatar">T</div>
+    <div class="wa-info">
+      <div class="wa-name">Teknisi VTS</div>
+      <div class="wa-desc">+62 895-3822-81515</div>
+    </div>
+    <div class="wa-arrow">›</div>
+  </a>
+</div>
+
+      <button type="button" class="wa-web-btn" onclick="bukaWhatsAppWeb()">
+        <span>🌐</span> Buka WhatsApp Web (Chat Masuk)
+      </button>
+    </div>
+
+    <div class="wa-toggle-row">
+      <button type="button" id="waContactsBtn" class="wa-contacts-btn" title="Buka daftar kontak cepat">
+        <span>📋</span> Kontak
+      </button>
+
+      <button type="button" id="waToggle" class="wa-toggle" aria-label="Buka WhatsApp Web" title="Buka WhatsApp Web (lihat chat masuk)">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="white" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+ <script id="wa-krp-script">
+(function () {
+  const toggle      = document.getElementById('waToggle');
+  const contactsBtn = document.getElementById('waContactsBtn');
+  const panel       = document.getElementById('waPanel');
+  const closeBtn    = document.getElementById('waClose');
+  const widget      = document.getElementById('waWidget');
+  const loginPage   = document.getElementById('loginPage');
+
+  if (!toggle || !panel) return;
+
+  let waPopupWindow = null;
+
+  /* Hitung ukuran & posisi popup di tengah layar */
+  function getPopupFeatures() {
+    const width  = Math.min(1020, Math.max(360, window.screen.availWidth  * 0.62));
+    const height = Math.min(780,  Math.max(420, window.screen.availHeight * 0.85));
+    const screenLeft = window.screenLeft !== undefined ? window.screenLeft : window.screenX;
+    const screenTop  = window.screenTop  !== undefined ? window.screenTop  : window.screenY;
+    const viewW = window.innerWidth  || document.documentElement.clientWidth  || screen.width;
+    const viewH = window.innerHeight || document.documentElement.clientHeight || screen.height;
+    const left = Math.round(screenLeft + Math.max(0, (viewW - width)  / 2));
+    const top  = Math.round(screenTop  + Math.max(0, (viewH - height) / 2));
+    return [
+      'width='  + width,
+      'height=' + height,
+      'left='   + left,
+      'top='    + top,
+      'resizable=yes',
+      'scrollbars=yes',
+      'location=yes',
+      'toolbar=yes',
+      'menubar=no',
+      'status=no'
+    ].join(',');
+  }
+
+  /* Buka popup WA Web. Jika sudah terbuka, navigasikan ke URL baru & fokuskan. */
+  function openWaPopup(url) {
+    if (waPopupWindow && !waPopupWindow.closed) {
+      if (url) {
+        try { waPopupWindow.location.href = url; }
+        catch (err) { waPopupWindow.location = url; }
+      }
+      waPopupWindow.focus();
+      return waPopupWindow;
+    }
+
+    waPopupWindow = window.open(
+      url || 'https://web.whatsapp.com/',
+      'WhatsAppWebKRP',
+      getPopupFeatures()
+    );
+
+    if (!waPopupWindow || waPopupWindow.closed || typeof waPopupWindow.closed === 'undefined') {
+      return null;
+    }
+    return waPopupWindow;
+  }
+
+  /* Buka halaman utama WhatsApp Web (tombol hijau besar) */
+  window.bukaWhatsAppWeb = function () {
+    const win = openWaPopup('https://web.whatsapp.com/');
+    if (!win) {
+      alert('Popup diblokir browser. Izinkan popup untuk situs ini lalu coba lagi.');
+    }
+  };
+
+  /* Buka chat spesifik di kontak (langsung ke chat) */
+  window.bukaChatWA = function (phone, text) {
+    if (!phone) return;
+    const url = 'https://web.whatsapp.com/send?phone=' + encodeURIComponent(phone) +
+                (text ? '&text=' + encodeURIComponent(text) : '');
+
+    const win = openWaPopup(url);
+    if (!win) {
+      // Fallback: kalau popup diblokir, buka wa.me di tab baru
+      const fallback = 'https://wa.me/' + encodeURIComponent(phone) +
+                       (text ? '?text=' + encodeURIComponent(text) : '');
+      window.open(fallback, '_blank');
+    }
+  };
+
+  /* Tombol hijau besar -> buka WhatsApp Web (chat masuk) */
+  toggle.addEventListener('click', function (e) {
+    e.stopPropagation();
+    window.bukaWhatsAppWeb();
+  });
+
+  /* Klik kontak -> langsung buka chat di popup yang sudah login */
+  document.querySelectorAll('.wa-contact-dynamic').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      const phone = el.getAttribute('data-phone');
+      const text  = el.getAttribute('data-text');
+      window.bukaChatWA(phone, text);
+      panel.classList.add('hidden');
+    });
+  });
+
+  /* Tombol Kontak kecil -> toggle panel kontak cepat */
+  if (contactsBtn) {
+    contactsBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      panel.classList.contains('hidden')
+        ? panel.classList.remove('hidden')
+        : panel.classList.add('hidden');
+    });
+  }
+
+  /* Tombol close */
+  closeBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    panel.classList.add('hidden');
+  });
+
+  /* Klik di luar panel -> tutup */
+  document.addEventListener('click', function (e) {
+    if (!panel.classList.contains('hidden') && !e.target.closest('#waWidget')) {
+      panel.classList.add('hidden');
+    }
+  });
+
+  /* Tekan Esc -> tutup */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') panel.classList.add('hidden');
+  });
+
+  /* Sembunyikan widget saat halaman login masih tampil */
+  function updateWidgetVisibility() {
+    if (!widget || !loginPage) return;
+    const loginVisible = !loginPage.classList.contains('hidden');
+    widget.style.display = loginVisible ? 'none' : 'flex';
+  }
+  if (loginPage) {
+    new MutationObserver(updateWidgetVisibility)
+      .observe(loginPage, { attributes: true, attributeFilter: ['class'] });
+    updateWidgetVisibility();
+  }
+})();
+</script>
 
 </body>
 </html>
