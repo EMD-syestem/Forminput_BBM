@@ -920,87 +920,52 @@
     </button>
   </div>
 
-  <script id="wa-krp-script">
-    (function () {
-      const toggle    = document.getElementById('waToggle');
-      const widget    = document.getElementById('waWidget');
-      const loginPage = document.getElementById('loginPage');
+ <script id="wa-krp-script">
+(function () {
+  const toggle = document.getElementById("waToggle");
+  const widget = document.getElementById("waWidget");
+  const loginPage = document.getElementById("loginPage");
 
-      if (!toggle) return;
+  if (!toggle) return;
 
-      let waPopupWindow = null;
+  window.bukaWhatsAppWeb = function () {
+    window.postMessage(
+      {
+        source: "KRP_WA_PAGE",
+        action: "OPEN_WHATSAPP",
+        url: "https://web.whatsapp.com/"
+      },
+      "*"
+    );
+  };
 
-      function getPopupFeatures() {
-        const width  = Math.min(1020, Math.max(360, window.screen.availWidth  * 0.62));
-        const height = Math.min(780,  Math.max(420, window.screen.availHeight * 0.85));
-        const screenLeft = window.screenLeft !== undefined ? window.screenLeft : window.screenX;
-        const screenTop  = window.screenTop  !== undefined ? window.screenTop  : window.screenY;
-        const viewW = window.innerWidth  || document.documentElement.clientWidth  || screen.width;
-        const viewH = window.innerHeight || document.documentElement.clientHeight || screen.height;
-        const left = Math.round(screenLeft + Math.max(0, (viewW - width)  / 2));
-        const top  = Math.round(screenTop  + Math.max(0, (viewH - height) / 2));
-        return [
-          'width='  + width,
-          'height=' + height,
-          'left='   + left,
-          'top='    + top,
-          'resizable=yes',
-          'scrollbars=yes',
-          'location=yes',
-          'toolbar=yes',
-          'menubar=no',
-          'status=no'
-        ].join(',');
-      }
+  toggle.addEventListener("click", function (event) {
+    event.preventDefault();
+    event.stopPropagation();
+    window.bukaWhatsAppWeb();
+  });
 
-      function openWaPopup(url) {
-        if (waPopupWindow && !waPopupWindow.closed) {
-          if (url) {
-            try { waPopupWindow.location.href = url; }
-            catch (err) { waPopupWindow.location = url; }
-          }
-          waPopupWindow.focus();
-          return waPopupWindow;
-        }
+  function updateWidgetVisibility() {
+    if (!widget || !loginPage) return;
 
-        waPopupWindow = window.open(
-          url || 'https://web.whatsapp.com/',
-          'WhatsAppWebKRP',
-          getPopupFeatures()
-        );
+    const loginVisible =
+      !loginPage.classList.contains("hidden");
 
-        if (!waPopupWindow || waPopupWindow.closed || typeof waPopupWindow.closed === 'undefined') {
-          return null;
-        }
-        return waPopupWindow;
-      }
+    widget.style.display =
+      loginVisible ? "none" : "flex";
+  }
 
-      window.bukaWhatsAppWeb = function () {
-        const win = openWaPopup('https://web.whatsapp.com/');
-        if (!win) {
-          alert('Popup diblokir browser. Izinkan popup untuk situs ini lalu coba lagi.');
-        }
-      };
+  if (loginPage) {
+    const observer = new MutationObserver(updateWidgetVisibility);
 
-      toggle.addEventListener('click', function (e) {
-        e.stopPropagation();
-        window.bukaWhatsAppWeb();
-      });
+    observer.observe(loginPage, {
+      attributes: true,
+      attributeFilter: ["class"]
+    });
 
-      /* Sembunyikan tombol saat halaman login masih tampil */
-      function updateWidgetVisibility() {
-        if (!widget || !loginPage) return;
-        const loginVisible = !loginPage.classList.contains('hidden');
-        widget.style.display = loginVisible ? 'none' : 'flex';
-      }
-
-      if (loginPage) {
-        new MutationObserver(updateWidgetVisibility)
-          .observe(loginPage, { attributes: true, attributeFilter: ['class'] });
-        updateWidgetVisibility();
-      }
-    })();
-  </script>
-
+    updateWidgetVisibility();
+  }
+})();
+</script>
 </body>
 </html>
