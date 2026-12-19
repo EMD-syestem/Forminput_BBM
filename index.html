@@ -922,30 +922,174 @@
 
  <script id="wa-krp-script">
 (function () {
+
   const toggle = document.getElementById("waToggle");
   const widget = document.getElementById("waWidget");
   const loginPage = document.getElementById("loginPage");
 
   if (!toggle) return;
 
+  // ==================================================
+  // MEMBUAT BADGE NOTIFIKASI
+  // ==================================================
+
+  let badge = document.getElementById("waNotificationBadge");
+
+  if (!badge) {
+
+    badge = document.createElement("span");
+
+    badge.id = "waNotificationBadge";
+
+    badge.style.cssText = `
+      position: absolute;
+      top: -7px;
+      right: -7px;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 5px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: #ef233c;
+      color: white;
+      border: 2px solid white;
+      border-radius: 50px;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1;
+      z-index: 99999;
+      box-shadow: 0 2px 8px rgba(0,0,0,.3);
+      animation: waBadgePulse 1.5s infinite;
+    `;
+
+    toggle.appendChild(badge);
+
+  }
+
+  // Pastikan tombol menjadi acuan posisi badge.
+  if (getComputedStyle(toggle).position === "static") {
+    toggle.style.position = "relative";
+  }
+
+  // ==================================================
+  // ANIMASI NOTIFIKASI
+  // ==================================================
+
+  if (!document.getElementById("waBadgeStyle")) {
+
+    const style = document.createElement("style");
+
+    style.id = "waBadgeStyle";
+
+    style.textContent = `
+      @keyframes waBadgePulse {
+        0% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(239,35,60,.55);
+        }
+        70% {
+          transform: scale(1.12);
+          box-shadow: 0 0 0 7px rgba(239,35,60,0);
+        }
+        100% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(239,35,60,0);
+        }
+      }
+    `;
+
+    document.head.appendChild(style);
+
+  }
+
+  // ==================================================
+  // MEMBUKA WHATSAPP WEB
+  // ==================================================
+
   window.bukaWhatsAppWeb = function () {
-    window.postMessage(
-      {
-        source: "KRP_WA_PAGE",
-        action: "OPEN_WHATSAPP",
-        url: "https://web.whatsapp.com/"
-      },
-      "*"
-    );
+
+    window.postMessage({
+      source: "KRP_WA_PAGE",
+      action: "OPEN_WHATSAPP",
+      url: "https://web.whatsapp.com/"
+    }, "*");
+
   };
 
   toggle.addEventListener("click", function (event) {
+
     event.preventDefault();
     event.stopPropagation();
+
     window.bukaWhatsAppWeb();
+
   });
 
+  // ==================================================
+  // MEMPERBARUI BADGE NOTIFIKASI
+  // ==================================================
+
+  window.updateWhatsAppNotification = function (count) {
+
+    count = Math.max(0, Number(count) || 0);
+
+    if (count > 0) {
+
+      badge.textContent = count > 99 ? "99+" : count;
+      badge.style.display = "flex";
+
+      toggle.title =
+        count + " pesan WhatsApp belum dibaca";
+
+      toggle.setAttribute(
+        "aria-label",
+        count + " pesan WhatsApp belum dibaca"
+      );
+
+    } else {
+
+      badge.textContent = "";
+      badge.style.display = "none";
+
+      toggle.title = "Buka WhatsApp Web";
+      toggle.setAttribute(
+        "aria-label",
+        "Buka WhatsApp Web"
+      );
+
+    }
+
+  };
+
+  // ==================================================
+  // MENERIMA DATA DARI EKSTENSI
+  // ==================================================
+
+  window.addEventListener("message", function (event) {
+
+    if (event.source !== window) return;
+
+    const data = event.data;
+
+    if (
+      !data ||
+      data.source !== "KRP_WA_EXTENSION" ||
+      data.action !== "UNREAD_UPDATE"
+    ) {
+      return;
+    }
+
+    window.updateWhatsAppNotification(data.count);
+
+  });
+
+  // ==================================================
+  // SEMBUNYIKAN WIDGET SAAT LOGIN
+  // ==================================================
+
   function updateWidgetVisibility() {
+
     if (!widget || !loginPage) return;
 
     const loginVisible =
@@ -953,10 +1097,14 @@
 
     widget.style.display =
       loginVisible ? "none" : "flex";
+
   }
 
   if (loginPage) {
-    const observer = new MutationObserver(updateWidgetVisibility);
+
+    const observer = new MutationObserver(
+      updateWidgetVisibility
+    );
 
     observer.observe(loginPage, {
       attributes: true,
@@ -964,7 +1112,9 @@
     });
 
     updateWidgetVisibility();
+
   }
+
 })();
 </script>
 </body>
