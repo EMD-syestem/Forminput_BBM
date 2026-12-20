@@ -17,153 +17,67 @@
        CSS WIDGET WHATSAPP KRP (HANYA LOGO)
      ========================================== -->
   <style id="wa-krp-style">
-    .wa-widget {
-      position: fixed;
-      bottom: 10px;
-      left: calc(50% + 225px);
-      /* posisi di samping kanan footer */
-      right: auto;
-      z-index: 999998;
-      font-family: 'Inter', sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
+.wa-widget {
+  position: fixed;
+  bottom: 2px; /* sebelumnya 10px -> turun sedikit */
+  left: calc(50% + 225px);
+  right: auto;
+  z-index: 999998;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
 
-    .wa-toggle {
-      position: relative;
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #25D366, #128C7E);
-      border: 2px solid rgba(255, 255, 255, 0.9);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow:
-        0 6px 16px rgba(0, 0, 0, 0.45),
-        0 0 12px rgba(37, 211, 102, 0.6),
-        inset 0 2px 4px rgba(255, 255, 255, 0.5);
-      transition: all 0.25s ease;
-    }
+/* --- TOMBOL WHATSAPP --- */
+.wa-toggle {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #25D366, #128C7E);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 5px 12px rgba(0, 0, 0, 0.45),
+    0 0 10px rgba(37, 211, 102, 0.6),
+    inset 0 2px 4px rgba(255, 255, 255, 0.5);
+  transition: all 0.25s ease;
+}
 
-    .wa-toggle svg {
-      width: 24px !important;
-      height: 24px !important;
-    }
+.wa-toggle svg {
+  width: 20px !important;
+  height: 20px !important;
+}
 
-    .wa-toggle:hover {
-      transform: translateY(-3px) scale(1.05);
-      box-shadow:
-        0 10px 24px rgba(0, 0, 0, 0.55),
-        0 0 20px rgba(37, 211, 102, 0.9),
-        inset 0 2px 4px rgba(255, 255, 255, 0.6);
-    }
+.wa-toggle:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.55),
+    0 0 16px rgba(37, 211, 102, 0.9),
+    inset 0 2px 4px rgba(255, 255, 255, 0.6);
+}
 
-    .wa-toggle::before {
-      content: '';
-      position: absolute;
-      inset: -5px;
-      border-radius: 50%;
-      border: 2px solid rgba(37, 211, 102, 0.5);
-      animation: wa-pulse 2s infinite;
-      pointer-events: none;
-    }
+.wa-toggle::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid rgba(37, 211, 102, 0.5);
+  animation: wa-pulse 2s infinite;
+  pointer-events: none;
+}
 
-    @keyframes wa-pulse {
-      0% {
-        transform: scale(0.9);
-        opacity: 1;
-      }
-
-      100% {
-        transform: scale(1.45);
-        opacity: 0;
-      }
-    }
-
-    /* Responsive tablet / layar sedang: kembali ke pojok kanan bawah */
-    @media (max-width: 720px) {
-      .wa-widget {
-        left: auto;
-        right: 14px;
-        bottom: 14px;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .wa-widget {
-        bottom: 14px;
-        right: 14px;
-      }
-
-      .wa-toggle {
-        width: 44px;
-        height: 44px;
-      }
-
-      .wa-toggle svg {
-        width: 21px !important;
-        height: 21px !important;
-      }
-    }
-
-    /* ======================================
-   TOMBOL ARVENTO - LOGO TRANSPARAN
-   (DISAMAKAN DENGAN TOMBOL WHATSAPP)
-====================================== */
-    .arvento-toggle {
-      position: relative;
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      background: transparent;
-      border: none;
-      padding: 0;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: none;
-      transition: all 0.25s ease;
-      filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 12px rgba(37, 211, 102, 0.35));
-    }
-
-    .arvento-toggle img {
-      width: 50px !important;
-      /* paksa sama dengan tombol WA */
-      height: 50px !important;
-      object-fit: contain;
-      background: transparent;
-      border-radius: 50%;
-    }
-
-    .arvento-toggle:hover {
-      transform: translateY(-3px) scale(1.05);
-    }
-
-    @media (max-width: 480px) {
-      .arvento-toggle {
-        width: 44px;
-        height: 44px;
-      }
-
-      .arvento-toggle img {
-        width: 44px !important;
-        height: 44px !important;
-      }
-    }
-
-    /* ======================================
-   TOMBOL ARVENTO & VERONEST - DISAMAKAN
-====================================== */
+/* --- TOMBOL ARVENTO & VERONEST (DISAMAKAN) --- */
 .arvento-toggle,
 .veronest-toggle {
   position: relative;
-  width: 50px;
-  height: 50px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background: transparent;
   border: none;
@@ -175,14 +89,14 @@
   box-shadow: none;
   overflow: hidden;
   transition: all 0.25s ease;
-  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.45))
-          drop-shadow(0 0 12px rgba(37, 211, 102, 0.45));
+  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.45))
+          drop-shadow(0 0 10px rgba(37, 211, 102, 0.45));
 }
 
 .arvento-toggle img,
 .veronest-toggle img {
-  width: 50px !important;
-  height: 50px !important;
+  width: 40px !important;
+  height: 40px !important;
   object-fit: contain;
   background: transparent;
   border-radius: 50%;
@@ -191,22 +105,44 @@
 
 .arvento-toggle:hover,
 .veronest-toggle:hover {
-  transform: translateY(-3px) scale(1.05);
-  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.55))
-          drop-shadow(0 0 18px rgba(37, 211, 102, 0.8));
+  transform: translateY(-3px) scale(1.06);
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.55))
+          drop-shadow(0 0 16px rgba(37, 211, 102, 0.85));
 }
 
+/* --- RESPONSIVE TABLET --- */
+@media (max-width: 720px) {
+  .wa-widget {
+    left: auto;
+    right: 10px;
+    bottom: 6px;
+  }
+}
+
+/* --- RESPONSIVE MOBILE --- */
 @media (max-width: 480px) {
+  .wa-widget {
+    bottom: 6px;
+    right: 10px;
+    gap: 3px;
+  }
+
+  .wa-toggle,
   .arvento-toggle,
   .veronest-toggle {
-    width: 44px;
-    height: 44px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .wa-toggle svg {
+    width: 17px !important;
+    height: 17px !important;
   }
 
   .arvento-toggle img,
   .veronest-toggle img {
-    width: 44px !important;
-    height: 44px !important;
+    width: 34px !important;
+    height: 34px !important;
   }
 }
   </style>
