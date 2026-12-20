@@ -157,47 +157,58 @@
     }
 
     /* ======================================
-   TOMBOL VERONEST - LOGO TRANSPARAN
+   TOMBOL ARVENTO & VERONEST - DISAMAKAN
 ====================================== */
-    .veronest-toggle {
-      position: relative;
-      width: 50px;
-      height: 50px;
-      border: none;
-      border-radius: 50%;
-      background: transparent;
-      padding: 0;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: none;
-      transition: all 0.25s ease;
-    }
+.arvento-toggle,
+.veronest-toggle {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+  overflow: hidden;
+  transition: all 0.25s ease;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.45))
+          drop-shadow(0 0 12px rgba(37, 211, 102, 0.45));
+}
 
-    .veronest-toggle img {
-      width: 50px;
-      height: 50px;
-      object-fit: contain;
-      background: transparent;
-      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
-    }
+.arvento-toggle img,
+.veronest-toggle img {
+  width: 50px !important;
+  height: 50px !important;
+  object-fit: contain;
+  background: transparent;
+  border-radius: 50%;
+  display: block;
+}
 
-    .veronest-toggle:hover {
-      transform: translateY(-3px) scale(1.08);
-    }
+.arvento-toggle:hover,
+.veronest-toggle:hover {
+  transform: translateY(-3px) scale(1.05);
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.55))
+          drop-shadow(0 0 18px rgba(37, 211, 102, 0.8));
+}
 
-    @media (max-width: 480px) {
-      .veronest-toggle {
-        width: 44px;
-        height: 44px;
-      }
+@media (max-width: 480px) {
+  .arvento-toggle,
+  .veronest-toggle {
+    width: 44px;
+    height: 44px;
+  }
 
-      .veronest-toggle img {
-        width: 44px;
-        height: 44px;
-      }
-    }
+  .arvento-toggle img,
+  .veronest-toggle img {
+    width: 44px !important;
+    height: 44px !important;
+  }
+}
   </style>
   <!-- Favicon -->
   <link rel="icon" type="image/png" sizes="32x32" href="https://i.postimg.cc/3rVQZSTb/Logo-pertamina-emd.jpg">
