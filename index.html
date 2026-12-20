@@ -13,14 +13,15 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="responsive-override.css">
 
- <!-- ==========================================
+  <!-- ==========================================
        CSS WIDGET WHATSAPP KRP (HANYA LOGO)
      ========================================== -->
   <style id="wa-krp-style">
     .wa-widget {
       position: fixed;
       bottom: 10px;
-      left: calc(50% + 225px); /* posisi di samping kanan footer */
+      left: calc(50% + 225px);
+      /* posisi di samping kanan footer */
       right: auto;
       z-index: 999998;
       font-family: 'Inter', sans-serif;
@@ -36,15 +37,15 @@
       height: 50px;
       border-radius: 50%;
       background: linear-gradient(145deg, #25D366, #128C7E);
-      border: 2px solid rgba(255,255,255,0.9);
+      border: 2px solid rgba(255, 255, 255, 0.9);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       box-shadow:
-        0 6px 16px rgba(0,0,0,0.45),
-        0 0 12px rgba(37,211,102,0.6),
-        inset 0 2px 4px rgba(255,255,255,0.5);
+        0 6px 16px rgba(0, 0, 0, 0.45),
+        0 0 12px rgba(37, 211, 102, 0.6),
+        inset 0 2px 4px rgba(255, 255, 255, 0.5);
       transition: all 0.25s ease;
     }
 
@@ -56,9 +57,9 @@
     .wa-toggle:hover {
       transform: translateY(-3px) scale(1.05);
       box-shadow:
-        0 10px 24px rgba(0,0,0,0.55),
-        0 0 20px rgba(37,211,102,0.9),
-        inset 0 2px 4px rgba(255,255,255,0.6);
+        0 10px 24px rgba(0, 0, 0, 0.55),
+        0 0 20px rgba(37, 211, 102, 0.9),
+        inset 0 2px 4px rgba(255, 255, 255, 0.6);
     }
 
     .wa-toggle::before {
@@ -66,14 +67,21 @@
       position: absolute;
       inset: -5px;
       border-radius: 50%;
-      border: 2px solid rgba(37,211,102,0.5);
+      border: 2px solid rgba(37, 211, 102, 0.5);
       animation: wa-pulse 2s infinite;
       pointer-events: none;
     }
 
     @keyframes wa-pulse {
-      0%   { transform: scale(0.9); opacity: 1; }
-      100% { transform: scale(1.45); opacity: 0; }
+      0% {
+        transform: scale(0.9);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(1.45);
+        opacity: 0;
+      }
     }
 
     /* Responsive tablet / layar sedang: kembali ke pojok kanan bawah */
@@ -86,57 +94,110 @@
     }
 
     @media (max-width: 480px) {
-      .wa-widget { bottom: 14px; right: 14px; }
-      .wa-toggle { width: 44px; height: 44px; }
-      .wa-toggle svg { width: 21px !important; height: 21px !important; }
+      .wa-widget {
+        bottom: 14px;
+        right: 14px;
+      }
+
+      .wa-toggle {
+        width: 44px;
+        height: 44px;
+      }
+
+      .wa-toggle svg {
+        width: 21px !important;
+        height: 21px !important;
+      }
     }
 
-   /* ======================================
+    /* ======================================
    TOMBOL ARVENTO - LOGO TRANSPARAN
    (DISAMAKAN DENGAN TOMBOL WHATSAPP)
 ====================================== */
+    .arvento-toggle {
+      position: relative;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: none;
+      transition: all 0.25s ease;
+      filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 12px rgba(37, 211, 102, 0.35));
+    }
 
-.arvento-toggle {
-  position: relative;
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background: transparent;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: none;
-  transition: all 0.25s ease;
-  filter: drop-shadow(0 6px 16px rgba(0,0,0,0.45))
-          drop-shadow(0 0 12px rgba(37,211,102,0.35));
-}
+    .arvento-toggle img {
+      width: 50px !important;
+      /* paksa sama dengan tombol WA */
+      height: 50px !important;
+      object-fit: contain;
+      background: transparent;
+      border-radius: 50%;
+    }
 
-.arvento-toggle img {
-  width: 50px !important;   /* paksa sama dengan tombol WA */
-  height: 50px !important;
-  object-fit: contain;
-  background: transparent;
-  border-radius: 50%;
-}
+    .arvento-toggle:hover {
+      transform: translateY(-3px) scale(1.05);
+    }
 
-.arvento-toggle:hover {
-  transform: translateY(-3px) scale(1.05);
-}
+    @media (max-width: 480px) {
+      .arvento-toggle {
+        width: 44px;
+        height: 44px;
+      }
 
-@media (max-width: 480px) {
-  .arvento-toggle {
-    width: 44px;
-    height: 44px;
-  }
+      .arvento-toggle img {
+        width: 44px !important;
+        height: 44px !important;
+      }
+    }
 
-  .arvento-toggle img {
-    width: 44px !important;
-    height: 44px !important;
-  }
-}
+    /* ======================================
+   TOMBOL VERONEST - LOGO TRANSPARAN
+====================================== */
+    .veronest-toggle {
+      position: relative;
+      width: 50px;
+      height: 50px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: none;
+      transition: all 0.25s ease;
+    }
+
+    .veronest-toggle img {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+      background: transparent;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+    }
+
+    .veronest-toggle:hover {
+      transform: translateY(-3px) scale(1.08);
+    }
+
+    @media (max-width: 480px) {
+      .veronest-toggle {
+        width: 44px;
+        height: 44px;
+      }
+
+      .veronest-toggle img {
+        width: 44px;
+        height: 44px;
+      }
+    }
   </style>
   <!-- Favicon -->
   <link rel="icon" type="image/png" sizes="32x32" href="https://i.postimg.cc/3rVQZSTb/Logo-pertamina-emd.jpg">
@@ -966,62 +1027,50 @@
   <!-- SCRIPT UTAMA APLIKASI -->
   <script src="./script.js"></script>
 
-
-<!-- ==========================================
+  <!-- ==========================================
      TOMBOL MELAYANG WHATSAPP + ARVENTO
 ========================================== -->
-<div id="waWidget" class="wa-widget">
+  <div id="waWidget" class="wa-widget">
 
-  <!-- TOMBOL WHATSAPP ASLI - TIDAK DIUBAH -->
-  <button type="button" id="waToggle" class="wa-toggle"
-    aria-label="Buka WhatsApp Web"
-    title="Buka WhatsApp Web (lihat chat masuk)">
+    <!-- TOMBOL WHATSAPP ASLI - TIDAK DIUBAH -->
+    <button type="button" id="waToggle" class="wa-toggle" aria-label="Buka WhatsApp Web" title="Buka WhatsApp Web (lihat chat masuk)">
 
-    <svg viewBox="0 0 24 24" width="24" height="24"
-      fill="white" aria-hidden="true">
-      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495.001.16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-    </svg>
-  </button>
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="white" aria-hidden="true">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495.001.16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+      </svg>
+    </button>
 
-  <!-- TOMBOL ARVENTO BARU -->
-  <button type="button"
-    id="arventoToggle"
-    class="arvento-toggle"
-    aria-label="Buka Arvento"
-    title="Buka Arvento">
+    <!-- TOMBOL ARVENTO BARU -->
+    <button type="button" id="arventoToggle" class="arvento-toggle" aria-label="Buka Arvento" title="Buka Arvento">
 
-    <img
-      src="https://raw.githubusercontent.com/EMD-syestem/Forminput_BBM/main/arvento.png"
-      alt="Logo Arvento">
+      <img src="https://raw.githubusercontent.com/EMD-syestem/Forminput_BBM/main/arvento.png" alt="Logo Arvento">
 
-  </button>
+    </button>
 
-</div>
+    <button type="button" id="veronestToggle" class="veronest-toggle" aria-label="Buka Veronest" title="Buka Veronest">
+
+      <img src="https://raw.githubusercontent.com/EMD-syestem/Forminput_BBM/main/veronist.png" alt="Logo Veronest">
+
+    </button>
 
   </div>
 
- <script id="wa-krp-script">
-(function () {
+  </div>
 
-  const toggle = document.getElementById("waToggle");
-  const widget = document.getElementById("waWidget");
-  const loginPage = document.getElementById("loginPage");
-
-  if (!toggle) return;
-
-  // ==================================================
-  // MEMBUAT BADGE NOTIFIKASI
-  // ==================================================
-
-  let badge = document.getElementById("waNotificationBadge");
-
-  if (!badge) {
-
-    badge = document.createElement("span");
-
-    badge.id = "waNotificationBadge";
-
-    badge.style.cssText = `
+  <script id="wa-krp-script">
+    (function() {
+      const toggle = document.getElementById("waToggle");
+      const widget = document.getElementById("waWidget");
+      const loginPage = document.getElementById("loginPage");
+      if (!toggle) return;
+      // ==================================================
+      // MEMBUAT BADGE NOTIFIKASI
+      // ==================================================
+      let badge = document.getElementById("waNotificationBadge");
+      if (!badge) {
+        badge = document.createElement("span");
+        badge.id = "waNotificationBadge";
+        badge.style.cssText = `
       position: absolute;
       top: -7px;
       right: -7px;
@@ -1042,27 +1091,19 @@
       box-shadow: 0 2px 8px rgba(0,0,0,.3);
       animation: waBadgePulse 1.5s infinite;
     `;
-
-    toggle.appendChild(badge);
-
-  }
-
-  // Pastikan tombol menjadi acuan posisi badge.
-  if (getComputedStyle(toggle).position === "static") {
-    toggle.style.position = "relative";
-  }
-
-  // ==================================================
-  // ANIMASI NOTIFIKASI
-  // ==================================================
-
-  if (!document.getElementById("waBadgeStyle")) {
-
-    const style = document.createElement("style");
-
-    style.id = "waBadgeStyle";
-
-    style.textContent = `
+        toggle.appendChild(badge);
+      }
+      // Pastikan tombol menjadi acuan posisi badge.
+      if (getComputedStyle(toggle).position === "static") {
+        toggle.style.position = "relative";
+      }
+      // ==================================================
+      // ANIMASI NOTIFIKASI
+      // ==================================================
+      if (!document.getElementById("waBadgeStyle")) {
+        const style = document.createElement("style");
+        style.id = "waBadgeStyle";
+        style.textContent = `
       @keyframes waBadgePulse {
         0% {
           transform: scale(1);
@@ -1078,147 +1119,112 @@
         }
       }
     `;
-
-    document.head.appendChild(style);
-
-  }
-
-  // ==================================================
-  // MEMBUKA WHATSAPP WEB
-  // ==================================================
-
-  window.bukaWhatsAppWeb = function () {
-
-    window.postMessage({
-      source: "KRP_WA_PAGE",
-      action: "OPEN_WHATSAPP",
-      url: "https://web.whatsapp.com/"
-    }, "*");
-
-  };
-
-  toggle.addEventListener("click", function (event) {
-
-    event.preventDefault();
-    event.stopPropagation();
-
-    window.bukaWhatsAppWeb();
-
-  });
-
-  // ==================================================
-// MEMBUKA ARVENTO POPUP
-// ==================================================
-
-const arventoToggle =
-  document.getElementById("arventoToggle");
-
-if (arventoToggle) {
-
-  arventoToggle.addEventListener("click", function (event) {
-
-    event.preventDefault();
-    event.stopPropagation();
-
-    window.postMessage({
-      source: "KRP_WA_PAGE",
-      action: "OPEN_ARVENTO"
-    }, "*");
-
-  });
-
-}
-
-  // ==================================================
-  // MEMPERBARUI BADGE NOTIFIKASI
-  // ==================================================
-
-  window.updateWhatsAppNotification = function (count) {
-
-    count = Math.max(0, Number(count) || 0);
-
-    if (count > 0) {
-
-      badge.textContent = count > 99 ? "99+" : count;
-      badge.style.display = "flex";
-
-      toggle.title =
-        count + " pesan WhatsApp belum dibaca";
-
-      toggle.setAttribute(
-        "aria-label",
-        count + " pesan WhatsApp belum dibaca"
-      );
-
-    } else {
-
-      badge.textContent = "";
-      badge.style.display = "none";
-
-      toggle.title = "Buka WhatsApp Web";
-      toggle.setAttribute(
-        "aria-label",
-        "Buka WhatsApp Web"
-      );
-
-    }
-
-  };
-
-  // ==================================================
-  // MENERIMA DATA DARI EKSTENSI
-  // ==================================================
-
-  window.addEventListener("message", function (event) {
-
-    if (event.source !== window) return;
-
-    const data = event.data;
-
-    if (
-      !data ||
-      data.source !== "KRP_WA_EXTENSION" ||
-      data.action !== "UNREAD_UPDATE"
-    ) {
-      return;
-    }
-
-    window.updateWhatsAppNotification(data.count);
-
-  });
-
-  // ==================================================
-  // SEMBUNYIKAN WIDGET SAAT LOGIN
-  // ==================================================
-
-  function updateWidgetVisibility() {
-
-    if (!widget || !loginPage) return;
-
-    const loginVisible =
-      !loginPage.classList.contains("hidden");
-
-    widget.style.display =
-      loginVisible ? "none" : "flex";
-
-  }
-
-  if (loginPage) {
-
-    const observer = new MutationObserver(
-      updateWidgetVisibility
-    );
-
-    observer.observe(loginPage, {
-      attributes: true,
-      attributeFilter: ["class"]
-    });
-
-    updateWidgetVisibility();
-
-  }
-
-})();
-</script>
+        document.head.appendChild(style);
+      }
+      // ==================================================
+      // MEMBUKA WHATSAPP WEB
+      // ==================================================
+      window.bukaWhatsAppWeb = function() {
+        window.postMessage({
+          source: "KRP_WA_PAGE",
+          action: "OPEN_WHATSAPP",
+          url: "https://web.whatsapp.com/"
+        }, "*");
+      };
+      toggle.addEventListener("click", function(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        window.bukaWhatsAppWeb();
+      });
+      // ==================================================
+      // MEMBUKA ARVENTO POPUP
+      // ==================================================
+      const arventoToggle =
+        document.getElementById("arventoToggle");
+      if (arventoToggle) {
+        arventoToggle.addEventListener("click", function(event) {
+          event.preventDefault();
+          event.stopPropagation();
+          window.postMessage({
+            source: "KRP_WA_PAGE",
+            action: "OPEN_ARVENTO"
+          }, "*");
+        });
+      }
+      // ==================================================
+      // TOMBOL VERONEST
+      // ==================================================
+      const veronestToggle = document.getElementById("veronestToggle");
+      if (veronestToggle) {
+        veronestToggle.addEventListener("click", function(event) {
+          event.preventDefault();
+          event.stopPropagation();
+          window.postMessage({
+            source: "KRP_WA_PAGE",
+            action: "OPEN_VERONEST"
+          }, "*");
+        });
+      }
+      // ==================================================
+      // MEMPERBARUI BADGE NOTIFIKASI
+      // ==================================================
+      window.updateWhatsAppNotification = function(count) {
+        count = Math.max(0, Number(count) || 0);
+        if (count > 0) {
+          badge.textContent = count > 99 ? "99+" : count;
+          badge.style.display = "flex";
+          toggle.title =
+            count + " pesan WhatsApp belum dibaca";
+          toggle.setAttribute(
+            "aria-label",
+            count + " pesan WhatsApp belum dibaca"
+          );
+        } else {
+          badge.textContent = "";
+          badge.style.display = "none";
+          toggle.title = "Buka WhatsApp Web";
+          toggle.setAttribute(
+            "aria-label",
+            "Buka WhatsApp Web"
+          );
+        }
+      };
+      // ==================================================
+      // MENERIMA DATA DARI EKSTENSI
+      // ==================================================
+      window.addEventListener("message", function(event) {
+        if (event.source !== window) return;
+        const data = event.data;
+        if (
+          !data ||
+          data.source !== "KRP_WA_EXTENSION" ||
+          data.action !== "UNREAD_UPDATE"
+        ) {
+          return;
+        }
+        window.updateWhatsAppNotification(data.count);
+      });
+      // ==================================================
+      // SEMBUNYIKAN WIDGET SAAT LOGIN
+      // ==================================================
+      function updateWidgetVisibility() {
+        if (!widget || !loginPage) return;
+        const loginVisible = !loginPage.classList.contains("hidden");
+        widget.style.display =
+          loginVisible ? "none" : "flex";
+      }
+      if (loginPage) {
+        const observer = new MutationObserver(
+          updateWidgetVisibility
+        );
+        observer.observe(loginPage, {
+          attributes: true,
+          attributeFilter: ["class"]
+        });
+        updateWidgetVisibility();
+      }
+    })();
+  </script>
 </body>
+
 </html>
