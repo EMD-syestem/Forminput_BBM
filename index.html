@@ -8,137 +8,187 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="responsive-override.css">
 
-    <style id="wa-krp-style">
-.wa-widget {
-  position: fixed;
-  bottom: 2px;
-  left: calc(50% + 218px);
-  right: auto;
-  z-index: 999998;
-  font-family: 'Inter', sans-serif;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px; /* Jarak pas: tidak rapat, tidak terlalu lebar */
-}
+  <style id="wa-krp-style">
+    .wa-widget {
+      position: fixed;
+      bottom: 2px;
+      left: calc(50% + 218px);
+      right: auto;
+      z-index: 999998;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      /* Jarak pas: tidak rapat, tidak terlalu lebar */
+    }
 
-/* --- TOMBOL WHATSAPP --- */
-.wa-toggle {
-  position: relative;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: linear-gradient(145deg, #25D366, #128C7E);
-  border: 2px solid rgba(255, 255, 255, 0.9);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow:
-    0 5px 12px rgba(0, 0, 0, 0.45),
-    0 0 10px rgba(37, 211, 102, 0.6),
-    inset 0 2px 4px rgba(255, 255, 255, 0.5);
-  transition: all 0.25s ease;
-}
+    /* --- TOMBOL WHATSAPP --- */
+    .wa-toggle {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #25D366, #128C7E);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 5px 12px rgba(0, 0, 0, 0.45),
+        0 0 10px rgba(37, 211, 102, 0.6),
+        inset 0 2px 4px rgba(255, 255, 255, 0.5);
+      transition: all 0.25s ease;
+    }
 
-.wa-toggle svg {
-  width: 20px !important;
-  height: 20px !important;
-}
+    .wa-toggle svg {
+      width: 20px !important;
+      height: 20px !important;
+    }
 
-.wa-toggle:hover {
-  transform: translateY(-3px) scale(1.05);
-  box-shadow:
-    0 8px 20px rgba(0, 0, 0, 0.55),
-    0 0 16px rgba(37, 211, 102, 0.9),
-    inset 0 2px 4px rgba(255, 255, 255, 0.6);
-}
+    .wa-toggle:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.55),
+        0 0 16px rgba(37, 211, 102, 0.9),
+        inset 0 2px 4px rgba(255, 255, 255, 0.6);
+    }
 
-.wa-toggle::before {
-  content: '';
-  position: absolute;
-  inset: -3px;
-  border-radius: 50%;
-  border: 2px solid rgba(37, 211, 102, 0.5);
-  animation: wa-pulse 2s infinite;
-  pointer-events: none;
-}
+    .wa-toggle::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 2px solid rgba(37, 211, 102, 0.5);
+      animation: wa-pulse 2s infinite;
+      pointer-events: none;
+    }
 
-/* --- TOMBOL ARVENTO & VERONEST (DISAMAKAN) --- */
-.arvento-toggle,
-.veronest-toggle {
-  position: relative;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: transparent;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: none;
-  overflow: hidden;
-  transition: all 0.25s ease;
-  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.45))
-          drop-shadow(0 0 10px rgba(37, 211, 102, 0.45));
-}
+    /* --- TOMBOL ARVENTO & VERONEST (DISAMAKAN) --- */
+    .arvento-toggle,
+    .veronest-toggle {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: none;
+      overflow: hidden;
+      transition: all 0.25s ease;
+      filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 10px rgba(37, 211, 102, 0.45));
+    }
 
-.arvento-toggle img,
-.veronest-toggle img {
-  width: 40px !important;
-  height: 40px !important;
-  object-fit: contain;
-  background: transparent;
-  border-radius: 50%;
-  display: block;
-}
+    .arvento-toggle img,
+    .veronest-toggle img {
+      width: 40px !important;
+      height: 40px !important;
+      object-fit: contain;
+      background: transparent;
+      border-radius: 50%;
+      display: block;
+    }
 
-.arvento-toggle:hover,
-.veronest-toggle:hover {
-  transform: translateY(-3px) scale(1.06);
-  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.55))
-          drop-shadow(0 0 16px rgba(37, 211, 102, 0.85));
-}
+    .arvento-toggle:hover,
+    .veronest-toggle:hover {
+      transform: translateY(-3px) scale(1.06);
+      filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 16px rgba(37, 211, 102, 0.85));
+    }
 
-/* --- RESPONSIVE TABLET --- */
-@media (max-width: 720px) {
-  .wa-widget {
-    left: auto;
-    right: 10px;
-    bottom: 6px;
-    gap: 8px;
-  }
-}
+    /* --- RESPONSIVE TABLET --- */
+    @media (max-width: 720px) {
+      .wa-widget {
+        left: auto;
+        right: 10px;
+        bottom: 6px;
+        gap: 8px;
+      }
+    }
 
-/* --- RESPONSIVE MOBILE --- */
-@media (max-width: 480px) {
-  .wa-widget {
-    bottom: 6px;
-    right: 10px;
-    gap: 6px;
-  }
+    /* --- RESPONSIVE MOBILE --- */
+    @media (max-width: 480px) {
+      .wa-widget {
+        bottom: 6px;
+        right: 10px;
+        gap: 6px;
+      }
 
-  .wa-toggle,
-  .arvento-toggle,
-  .veronest-toggle {
-    width: 34px;
-    height: 34px;
-  }
+      .wa-toggle,
+      .arvento-toggle,
+      .veronest-toggle {
+        width: 34px;
+        height: 34px;
+      }
 
-  .wa-toggle svg {
-    width: 17px !important;
-    height: 17px !important;
-  }
+      .cctv-toggle svg {
+        width: 18px !important;
+        height: 18px !important;
+      }
 
-  .arvento-toggle img,
-  .veronest-toggle img {
-    width: 34px !important;
-    height: 34px !important;
-  }
-}
-  </style>  <!-- Favicon -->
+      .wa-toggle svg {
+        width: 17px !important;
+        height: 17px !important;
+      }
+
+      .arvento-toggle img,
+      .veronest-toggle img {
+        width: 34px !important;
+        height: 34px !important;
+      }
+    }
+
+    /* --- TOMBOL CCTV BANYUASIN --- */
+    .cctv-toggle {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ff6b6b, #c92a2a);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      box-shadow:
+        0 5px 12px rgba(0, 0, 0, 0.45),
+        0 0 10px rgba(255, 107, 107, 0.6),
+        inset 0 2px 4px rgba(255, 255, 255, 0.5);
+      transition: all 0.25s ease;
+    }
+
+    .cctv-toggle svg {
+      width: 22px !important;
+      height: 22px !important;
+    }
+
+    .cctv-toggle:hover {
+      transform: translateY(-3px) scale(1.06);
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.55),
+        0 0 16px rgba(255, 107, 107, 0.9),
+        inset 0 2px 4px rgba(255, 255, 255, 0.6);
+    }
+
+    /* Responsive modal + tombol */
+    @media (max-width: 720px) {
+      .cctv-modal {
+        padding: 0;
+      }
+
+      .cctv-modal-box {
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+      }
+    }
+  </style> <!-- Favicon -->
   <link rel="icon" type="image/png" sizes="32x32" href="https://i.postimg.cc/3rVQZSTb/Logo-pertamina-emd.jpg">
   <link rel="icon" type="image/png" sizes="180x180" href="https://i.postimg.cc/3rVQZSTb/Logo-pertamina-emd.jpg">
   <link rel="shortcut icon" href="https://i.postimg.cc/3rVQZSTb/Logo-pertamina-emd.jpg" type="image/png">
@@ -992,8 +1042,18 @@
 
     </button>
 
+    <!-- TOMBOL CCTV BANYUASIN -->
+    <button type="button" id="cctvToggle" class="cctv-toggle" aria-label="Buka CCTV Banyuasin" title="Buka CCTV Banyuasin">
+      <svg viewBox="0 0 24 24" fill="white" aria-hidden="true">
+        <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z" />
+      </svg>
+    </button>
+
   </div>
 
+  </div>
+
+  </div>
   </div>
 
   <script id="wa-krp-script">
@@ -1102,6 +1162,55 @@
             source: "KRP_WA_PAGE",
             action: "OPEN_VERONEST"
           }, "*");
+        });
+      }
+      // ==================================================
+      // TOMBOL CCTV BANYUASIN  →  POPUP WINDOW
+      // Pakai window.open(..., features) → buka jendela
+      // terpisah (bukan iframe) → aman dari X-Frame-Options
+      // ==================================================
+      const CCTV_URL = "https://cctv.banyuasinkab.go.id/#!";
+      const cctvToggle = document.getElementById("cctvToggle");
+      window.openCctv = function() {
+        // Ukuran & posisi popup
+        const w = 900;
+        const h = 600;
+        const dualLeft = (window.screenLeft !== undefined) ? window.screenLeft : window.screenX;
+        const dualTop = (window.screenTop !== undefined) ? window.screenTop : window.screenY;
+        const width = window.innerWidth || document.documentElement.clientWidth || screen.width;
+        const height = window.innerHeight || document.documentElement.clientHeight || screen.height;
+        const left = Math.max(0, dualLeft + (width - w) / 2);
+        const top = Math.max(0, dualTop + (height - h) / 2);
+        const features = [
+          "popup=yes",
+          "width=" + w,
+          "height=" + h,
+          "left=" + left,
+          "top=" + top,
+          "resizable=yes",
+          "scrollbars=yes",
+          "toolbar=no",
+          "menubar=no",
+          "location=yes",
+          "status=no"
+        ].join(",");
+        // Nama window konstan → klik berulang akan fokus ke
+        // popup yang sama (tidak numpuk jendela baru).
+        const win = window.open(CCTV_URL, "cctvBanyuasin", features);
+        if (win) {
+          try {
+            win.focus();
+          } catch (e) {}
+        } else {
+          // Fallback kalau popup diblokir browser
+          location.href = CCTV_URL;
+        }
+      };
+      if (cctvToggle) {
+        cctvToggle.addEventListener("click", function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          window.openCctv();
         });
       }
       // ==================================================
